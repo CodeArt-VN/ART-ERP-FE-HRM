@@ -10,6 +10,7 @@ import { environment } from 'src/environments/environment';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ApiSetting } from 'src/app/services/static/api-setting';
 import { CommonService } from 'src/app/services/core/common.service';
+import { BI_SchemaService } from 'src/app/pages/BI/.services/bi-schema.service';
 import { StaffAdvanceExportModalComponent } from 'src/app/modals/staff-advance-export-modal/staff-advance-export-modal.component';
 @Component({
 	selector: 'app-staff',
@@ -68,6 +69,7 @@ export class StaffPage extends PageBase {
 	constructor(
 		public pageProvider: HRM_StaffProvider,
 		public commonService: CommonService,
+		public schemaService: BI_SchemaService,
 		public branchProvider: BRA_BranchProvider,
 		public modalController: ModalController,
 		public popoverCtrl: PopoverController,
@@ -90,7 +92,7 @@ export class StaffPage extends PageBase {
 				AllChildren: true,
 				AllParent: true,
 			}),
-			this.pageProvider.commonService.connect('GET', 'BI/Schema/GetSchemaByCode', { Code: 'HRM_Staff', Type: 'DBTable' }).toPromise(),
+			this.schemaService.getSchemaByCode({ Code: 'HRM_Staff', Type: 'DBTable' }),
 			this.env.getStorage('ViewStaff'),
 		]).then((values) => {
 			this.branchList = values[0]['data'];

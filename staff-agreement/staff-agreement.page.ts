@@ -3,8 +3,8 @@ import { Component } from '@angular/core';
 import { AlertController, LoadingController, ModalController, NavController, PopoverController } from '@ionic/angular';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
-import { ApiSetting } from 'src/app/services/static/api-setting';
-import { HRM_StaffAgreementProvider } from 'src/app/services/static/services.service';
+
+import { HRM_StaffAgreementService } from '../.services/hrm-staff-agreement.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
@@ -17,7 +17,7 @@ export class StaffAgreementPage extends PageBase {
 	statusList = [];
 
 	constructor(
-		public pageProvider: HRM_StaffAgreementProvider,
+		public pageProvider: HRM_StaffAgreementService,
 		public modalController: ModalController,
 		public popoverCtrl: PopoverController,
 		public alertCtrl: AlertController,
@@ -66,22 +66,13 @@ export class StaffAgreementPage extends PageBase {
 						cssClass: 'danger-btn',
 						handler: () => {
 							let publishEventCode = this.pageConfig.pageName;
-							let apiPath = {
-								method: 'POST',
-								url: function () {
-									return ApiSetting.apiDomain('PR/Program/ChangeStatus/');
-								},
-							};
-
 							if (this.submitAttempt == false) {
 								this.submitAttempt = true;
 								let postDTO = {
 									Ids: this.selectedItems.map((e) => e.Id),
 									Status: Status,
 								};
-								this.pageProvider.commonService
-									.connect(apiPath.method, apiPath.url(), postDTO)
-									.toPromise()
+								this.pageProvider.changeStatus(postDTO)
 									.then((savedItem: any) => {
 										if (publishEventCode) {
 											this.env.publishEvent({

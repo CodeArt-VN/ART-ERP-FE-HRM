@@ -1,13 +1,11 @@
+import { HRM_StaffService } from '../.services/hrm-staff.service';
 import { Component } from '@angular/core';
 import { Location } from '@angular/common';
 import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
-import { BRA_BranchProvider, HRM_StaffProvider } from 'src/app/services/static/services.service';
+import { BRA_BranchProvider } from 'src/app/services/static/services.service';
 import { environment } from 'src/environments/environment';
-import { CommonService } from 'src/app/services/core/common.service';
-import { ApiSetting } from 'src/app/services/static/api-setting';
-
 @Component({
 	selector: 'app-leave-statistics',
 	templateUrl: 'leave-statistics.page.html',
@@ -16,8 +14,7 @@ import { ApiSetting } from 'src/app/services/static/api-setting';
 })
 export class LeaveStatisticsPage extends PageBase {
 	constructor(
-		public pageProvider: HRM_StaffProvider,
-		public commonService: CommonService,
+		public pageProvider: HRM_StaffService,
 		public branchProvider: BRA_BranchProvider,
 		public modalController: ModalController,
 		public popoverCtrl: PopoverController,
@@ -39,9 +36,7 @@ export class LeaveStatisticsPage extends PageBase {
 
 		if (this.pageProvider && !this.pageConfig.isEndOfData) {
 			if (event == 'search') {
-				this.pageProvider.commonService
-					.connect('GET', 'HRM/Staff/GetLeaveStatistics', this.query)
-					.toPromise()
+				this.pageProvider.getLeaveStatistics(this.query)
 					.then((result: any) => {
 						if (result.data.length == 0) {
 							this.pageConfig.isEndOfData = true;
@@ -51,9 +46,7 @@ export class LeaveStatisticsPage extends PageBase {
 					});
 			} else {
 				this.query.Skip = this.items.length;
-				this.pageProvider.commonService
-					.connect('GET', 'HRM/Staff/GetLeaveStatistics', this.query)
-					.toPromise()
+				this.pageProvider.getLeaveStatistics(this.query)
 					.then((result: any) => {
 						if (result.data.length == 0) {
 							this.pageConfig.isEndOfData = true;
@@ -89,15 +82,6 @@ export class LeaveStatisticsPage extends PageBase {
 	}
 
 	async export() {
-		let apiPath = {
-			getExport: {
-				method: 'DOWNLOAD',
-				url: function () {
-					return ApiSetting.apiDomain('HRM/Staff/ExportLeaveBalance/');
-				},
-			},
-		};
-
 		this.loadingController
 			.create({
 				cssClass: 'my-custom-class',
@@ -105,8 +89,7 @@ export class LeaveStatisticsPage extends PageBase {
 			})
 			.then((loading) => {
 				loading.present();
-				this.commonService
-					.export(apiPath, this.query)
+				this.pageProvider.exportLeaveBalance(this.query)
 					.then((response: any) => {
 						this.submitAttempt = false;
 						if (loading) loading.dismiss();

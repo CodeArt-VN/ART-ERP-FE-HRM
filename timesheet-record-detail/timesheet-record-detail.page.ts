@@ -17,7 +17,8 @@ import { FormArray, FormBuilder, FormControl, Validators } from '@angular/forms'
 import { ActivatedRoute } from '@angular/router';
 import { environment } from 'src/environments/environment';
 import { lib } from 'src/app/services/static/global-functions';
-import { HRM_TimesheetRecordService } from '../staff-timesheet-record.service';
+import { HRM_TimesheetRecordService } from '../.services/staff-timesheet-record.service';
+import { HRM_TimesheetCycleService } from '../.services/hrm-timesheet-cycle.service';
 import { StaffTimesheetCalculationModalPage } from '../staff-timesheet-calculation-modal/staff-timesheet-calculation-modal.page';
 import { StaffPayrollModalPage } from '../staff-payroll-modal/staff-payroll-modal.page';
 
@@ -37,6 +38,7 @@ export class TimesheetRecordDetailPage extends PageBase {
 		public pageProvider: HRM_TimesheetRecordProvider,
 		public staffTimesheetRecordProvider: HRM_TimesheetRecordService,
 		public timesheetCycleProvider: HRM_TimesheetCycleProvider,
+		public timesheetCycleService: HRM_TimesheetCycleService,
 		public modalController: ModalController,
 		public formBuilder: FormBuilder,
 		public popoverCtrl: PopoverController,
@@ -245,7 +247,7 @@ export class TimesheetRecordDetailPage extends PageBase {
 			data.IDTimesheet = this.IDTimesheet;
 			data.WaitReturn = true;
 			this.env
-				.showLoading('Loading...', this.pageProvider.commonService.connect('POST', 'HRM/TimesheetCycle/CalculationTimesheet', data).toPromise())
+				.showLoading('Loading...', this.timesheetCycleService.calculationTimesheet(data))
 				.then((resp) => {
 					this.refresh();
 				})

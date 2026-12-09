@@ -23,4 +23,28 @@ export class HRM_TimesheetCycleService extends HRM_TimesheetCycleProvider {
 	reopen(ids: number[]) {
 		return this.commonService.connect('POST', 'HRM/TimesheetCycle/Reopen', { Ids: ids }).toPromise();
 	}
+
+	submit(ids: number[]) {
+		return this.commonService.connect('POST', 'HRM/TimesheetCycle/Submit', { Ids: ids }).toPromise();
+	}
+
+	approve(ids: number[]) {
+		return this.commonService.connect('POST', 'HRM/TimesheetCycle/Approve', { Ids: ids }).toPromise();
+	}
+
+	disapprove(ids: number[]) {
+		return this.commonService.connect('POST', 'HRM/TimesheetCycle/Disapprove', { Ids: ids }).toPromise();
+	}
+
+	cancel(ids: number[]) {
+		return this.commonService.connect('POST', 'HRM/TimesheetCycle/Cancel', { Ids: ids }).toPromise();
+	}
+
+	calculationTimesheet(data: any) {
+		return this.commonService.connect('POST', 'HRM/TimesheetCycle/CalculationTimesheet', data).toPromise();
+	}
+
+	calculationPayroll(data: any) {
+		return this.commonService.connect('POST', 'HRM/TimesheetCycle/CalculationPayroll', data).toPromise();
+	}
 }

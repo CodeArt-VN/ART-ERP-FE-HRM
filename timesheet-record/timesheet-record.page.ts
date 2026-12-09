@@ -3,6 +3,7 @@ import { NavController, ModalController, AlertController, LoadingController, Pop
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { HRM_TimesheetCycleDetailProvider, HRM_TimesheetCycleProvider, HRM_TimesheetProvider } from 'src/app/services/static/services.service';
+import { HRM_TimesheetCycleService } from '../.services/hrm-timesheet-cycle.service';
 import { Location } from '@angular/common';
 import { TimesheetCycleModalPage } from '../timesheet-cycle-modal/timesheet-cycle-modal.page';
 import { lib } from 'src/app/services/static/global-functions';
@@ -22,6 +23,7 @@ export class TimesheetRecordPage extends PageBase {
 	isAllRowOpened = true;
 	constructor(
 		public pageProvider: HRM_TimesheetCycleProvider,
+		public timesheetCycleService: HRM_TimesheetCycleService,
 		public pageDetailProvider: HRM_TimesheetCycleDetailProvider,
 		public timesheetProvider: HRM_TimesheetProvider,
 
@@ -125,7 +127,7 @@ export class TimesheetRecordPage extends PageBase {
 
 		this.env
 			.actionConfirm('submit', ids.length, this.item?.Name, this.pageConfig.pageTitle, () =>
-				this.pageProvider.commonService.connect('POST', 'HRM/TimesheetCycle/Submit', { Ids: ids }).toPromise()
+				this.timesheetCycleService.submit(ids)
 			)
 			.then((_) => {
 				this.env.publishEvent({
@@ -146,7 +148,7 @@ export class TimesheetRecordPage extends PageBase {
 		if (!this.pageConfig.canApprove || !this.pageConfig.ShowApprove || this.submitAttempt) return;
 		this.env
 			.actionConfirm('approve', ids.length, this.item?.Name, this.pageConfig.pageTitle, () =>
-				this.pageProvider.commonService.connect('POST', 'HRM/TimesheetCycle/Approve', { Ids: ids }).toPromise()
+				this.timesheetCycleService.approve(ids)
 			)
 			.then((_) => {
 				this.env.publishEvent({
@@ -167,7 +169,7 @@ export class TimesheetRecordPage extends PageBase {
 		if (!this.pageConfig.canApprove || !this.pageConfig.ShowDisapprove || this.submitAttempt) return;
 		this.env
 			.actionConfirm('disapprove', ids.length, this.item?.Name, this.pageConfig.pageTitle, () =>
-				this.pageProvider.commonService.connect('POST', 'HRM/TimesheetCycle/Disapprove', { Ids: ids }).toPromise()
+				this.timesheetCycleService.disapprove(ids)
 			)
 			.then((_) => {
 				this.env.publishEvent({
@@ -187,7 +189,7 @@ export class TimesheetRecordPage extends PageBase {
 		if (!this.pageConfig.canApprove || !this.pageConfig.ShowDisapprove || this.submitAttempt) return;
 		this.env
 			.actionConfirm('disapprove', ids.length, this.item?.Name, this.pageConfig.pageTitle, () =>
-				this.pageProvider.commonService.connect('POST', 'HRM/TimesheetCycle/Cancel', { Ids: ids }).toPromise()
+				this.timesheetCycleService.cancel(ids)
 			)
 			.then((_) => {
 				this.env.publishEvent({

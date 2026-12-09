@@ -8,7 +8,8 @@ import { FormBuilder } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { environment } from 'src/environments/environment';
 import { lib } from 'src/app/services/static/global-functions';
-import { HRM_TimesheetRecordService } from '../staff-timesheet-record.service';
+import { HRM_TimesheetRecordService } from '../.services/staff-timesheet-record.service';
+import { HRM_TimesheetCycleService } from '../.services/hrm-timesheet-cycle.service';
 import {
 	buildDetailColumns,
 	buildSummaryColumnsFromHeaders,
@@ -51,6 +52,7 @@ export class StaffTimesheetPage extends PageBase {
 	constructor(
 		public pageProvider: HRM_TimesheetRecordProvider,
 		public timesheetCycleProvider: HRM_TimesheetCycleProvider,
+		public timesheetCycleService: HRM_TimesheetCycleService,
 		public staffTimesheetRecordProvider: HRM_TimesheetRecordService,
 		public modalController: ModalController,
 		public formBuilder: FormBuilder,
@@ -320,7 +322,7 @@ export class StaffTimesheetPage extends PageBase {
 		this.env
 			.showLoading(
 				'Loading...',
-				this.pageProvider.commonService.connect('POST', 'HRM/TimesheetCycle/CalculationTimesheet', data).toPromise()
+				this.timesheetCycleService.calculationTimesheet(data)
 			)
 			.then(() => this.refresh())
 			.catch((err) => {

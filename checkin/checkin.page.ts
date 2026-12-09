@@ -8,7 +8,7 @@ import { BarcodeScannerService } from 'src/app/services/util/barcode-scanner.ser
 import { Capacitor } from '@capacitor/core';
 import { Device } from '@capacitor/device';
 import { Geolocation } from '@capacitor/geolocation';
-import { ApiSetting } from 'src/app/services/static/api-setting';
+import { ApplicationUserService } from 'src/app/pages/ADMIN/.services/application-user.service';
 import { CateringVoucherModalPage } from '../catering-voucher-modal/catering-voucher-modal.page';
 import { HttpClient } from '@angular/common/http';
 import { ScanCheckinModalPage } from '../scan-checkin-modal/scan-checkin-modal.page';
@@ -31,7 +31,8 @@ export class CheckinPage extends PageBase {
 		public loadingController: LoadingController,
 		public env: EnvService,
 		private http: HttpClient,
-		public navCtrl: NavController
+		public navCtrl: NavController,
+		public applicationUserService: ApplicationUserService
 	) {
 		super();
 
@@ -63,9 +64,8 @@ export class CheckinPage extends PageBase {
 			super.preLoadData(event);
 		});
 
-		this.pageProvider.commonService
-			.connect('GET', ApiSetting.apiDomain('Account/MyIP'), null)
-			.toPromise()
+		this.applicationUserService
+			.getMyIP()
 			.then((resp: any) => {
 				this.myIP = resp;
 				console.log(this.myIP);

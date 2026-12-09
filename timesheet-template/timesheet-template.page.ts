@@ -5,6 +5,7 @@ import { PageBase } from 'src/app/page-base';
 import { Location } from '@angular/common';
 import { FormBuilder } from '@angular/forms';
 import { HRM_TimesheetTemplateProvider } from 'src/app/services/static/services.service';
+import { HRM_TimesheetTemplateService } from '../.services/hrm-timesheet-template.service';
 import { s } from '@fullcalendar/core/internal-common';
 
 @Component({
@@ -16,6 +17,7 @@ import { s } from '@fullcalendar/core/internal-common';
 export class TimesheetTemplatePage extends PageBase {
 	constructor(
 		public pageProvider: HRM_TimesheetTemplateProvider,
+		public timesheetTemplateService: HRM_TimesheetTemplateService,
 		public modalController: ModalController,
 		public formBuilder: FormBuilder,
 		public popoverCtrl: PopoverController,
@@ -31,9 +33,8 @@ export class TimesheetTemplatePage extends PageBase {
 
 	async copy() {
 		let ids = this.selectedItems.map((i) => i.Id);
-		this.pageProvider.commonService
-			.connect('POST', 'HRM/TimesheetTemplate/CopyTimesheetTemplate', ids)
-			.toPromise()
+		this.timesheetTemplateService
+			.copyTimesheetTemplate(ids)
 			.then((res) => {
 				this.env.showMessage('Copy succesfully', 'success');
 				super.refresh();

@@ -5,7 +5,7 @@ import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { HRM_StaffScheduleProvider, HRM_TimesheetLogProvider, OST_OfficeGateProvider } from 'src/app/services/static/services.service';
 import { lib } from 'src/app/services/static/global-functions';
-import { ApiSetting } from 'src/app/services/static/api-setting';
+import { ApplicationUserService } from 'src/app/pages/ADMIN/.services/application-user.service';
 import { Capacitor } from '@capacitor/core';
 import { BarcodeScannerService } from 'src/app/services/util/barcode-scanner.service';
 import { Device } from '@capacitor/device';
@@ -40,6 +40,7 @@ export class ScanCheckinModalPage extends PageBase {
 		public timesheetLogProvider: HRM_TimesheetLogProvider,
 		public staffScheduleProvider: HRM_StaffScheduleProvider,
 		public sysConfigProvider: SYS_ConfigService,
+		public applicationUserService: ApplicationUserService,
 
 		public modalController: ModalController,
 		public loadingController: LoadingController,
@@ -99,7 +100,7 @@ export class ScanCheckinModalPage extends PageBase {
 
 	preLoadData(event?: any): void {
 		Promise.all([
-			this.pageProvider.commonService.connect('GET', ApiSetting.apiDomain('Account/MyIP'), null).toPromise(),
+			this.applicationUserService.getMyIP(),
 			this.pageProvider.read(),
 			this.sysConfigProvider.getConfig(this.env.selectedBranch, Object.keys(this.hrmConfig)),
 		]).then((resp: any) => {

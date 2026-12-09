@@ -7,16 +7,15 @@ import {
 	BRA_BranchProvider,
 	CRM_ContactProvider,
 	HRM_PolicyPaidTimeOffGrantsByLengthOfServicesProvider,
-	HRM_StaffAgreementProvider,
 	HRM_StaffProvider,
 	HRM_UDFProvider,
 	SYS_ConfigProvider,
 	WMS_ItemProvider,
 } from 'src/app/services/static/services.service';
+import { HRM_StaffAgreementService } from '../.services/hrm-staff-agreement.service';
 import { FormBuilder, Validators, FormControl, FormArray, FormGroup } from '@angular/forms';
 import { CommonService } from 'src/app/services/core/common.service';
 import { lib } from 'src/app/services/static/global-functions';
-import { ApiSetting } from 'src/app/services/static/api-setting';
 
 @Component({
 	selector: 'app-staff-agreement-detail',
@@ -43,7 +42,7 @@ export class StaffAgreementDetailPage extends PageBase {
 	UDFList = [];
 
 	constructor(
-		public pageProvider: HRM_StaffAgreementProvider,
+		public pageProvider: HRM_StaffAgreementService,
 		public udfProvider: HRM_UDFProvider,
 		public contactProvider: CRM_ContactProvider,
 		public branchProvider: BRA_BranchProvider,
@@ -267,22 +266,13 @@ export class StaffAgreementDetailPage extends PageBase {
 						cssClass: 'danger-btn',
 						handler: () => {
 							let publishEventCode = this.pageConfig.pageName;
-							let apiPath = {
-								method: 'POST',
-								url: function () {
-									return ApiSetting.apiDomain('HRM/StaffAgreement/ChangeStatus/');
-								},
-							};
-
 							if (this.submitAttempt == false) {
 								this.submitAttempt = true;
 								let postDTO = {
 									Ids: [this.id],
 									Status: Status,
 								};
-								this.pageProvider.commonService
-									.connect(apiPath.method, apiPath.url(), postDTO)
-									.toPromise()
+								this.pageProvider.changeStatus(postDTO)
 									.then((savedItem: any) => {
 										if (publishEventCode) {
 											this.env.publishEvent({

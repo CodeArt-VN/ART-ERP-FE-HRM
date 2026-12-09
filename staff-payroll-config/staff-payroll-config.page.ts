@@ -12,7 +12,7 @@ import {
 import { Location } from '@angular/common';
 import { FormArray, FormBuilder, FormControl, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { HRM_StaffPayrollService } from '../hrm-staff-payroll.service';
+import { HRM_StaffPayrollService } from '../.services/hrm-staff-payroll.service';
 
 @Component({
 	selector: 'app-staff-payroll-config',

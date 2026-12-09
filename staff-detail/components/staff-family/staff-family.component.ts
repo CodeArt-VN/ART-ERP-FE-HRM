@@ -6,9 +6,9 @@ import { concat, of, Subject } from 'rxjs';
 import { catchError, distinctUntilChanged, switchMap, tap } from 'rxjs/operators';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
-import { ApiSetting } from 'src/app/services/static/api-setting';
 import { lib } from 'src/app/services/static/global-functions';
-import { CRM_ContactProvider, CRM_PersonInfoProvider, HRM_StaffFamilyProvider, HRM_StaffStaffAndFamilyJobProvider } from 'src/app/services/static/services.service';
+import { CRM_ContactProvider, CRM_PersonInfoProvider, HRM_StaffStaffAndFamilyJobProvider } from 'src/app/services/static/services.service';
+import { HRM_StaffFamilyService } from '../../../.services/hrm-staff-family.service';
 
 @Component({
 	selector: 'app-staff-family',
@@ -23,7 +23,7 @@ export class StaffFamilyComponent extends PageBase {
 	}
 
 	constructor(
-		public pageProvider: HRM_StaffFamilyProvider,
+		public pageProvider: HRM_StaffFamilyService,
 		public env: EnvService,
 		public route: ActivatedRoute,
 		public alertCtrl: AlertController,
@@ -171,7 +171,7 @@ export class StaffFamilyComponent extends PageBase {
 	}
 
 	searchConnect(query) {
-		return this.pageProvider.commonService.connect('GET', ApiSetting.apiDomain('HRM/StaffFamily'), query);
+		return this.pageProvider.search(query);
 	}
 
 	addContactLine(name) {

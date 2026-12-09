@@ -15,7 +15,8 @@ import { FormArray, FormBuilder, FormControl, Validators } from '@angular/forms'
 import { ActivatedRoute } from '@angular/router';
 import { environment } from 'src/environments/environment';
 import { lib } from 'src/app/services/static/global-functions';
-import { HRM_StaffRecordPayrollService } from '../staff-recordpayroll.service';
+import { HRM_StaffRecordPayrollService } from '../.services/staff-recordpayroll.service';
+import { HRM_TimesheetCycleService } from '../.services/hrm-timesheet-cycle.service';
 
 @Component({
 	selector: 'app-staff-payroll-detail',
@@ -29,6 +30,7 @@ export class StaffPayrollDetailPage extends PageBase {
 	constructor(
 		public pageProvider: HRM_StaffPayrollProvider,
 		public staffRecordPayrollProvider: HRM_StaffRecordPayrollService,
+		public timesheetCycleService: HRM_TimesheetCycleService,
 		public modalController: ModalController,
 		public formBuilder: FormBuilder,
 		public popoverCtrl: PopoverController,
@@ -186,7 +188,7 @@ export class StaffPayrollDetailPage extends PageBase {
 			IDPayrollTemplate : this.item.IDPayrollTemplate,
 		}
 		this.env
-			.showLoading('Loading...', this.pageProvider.commonService.connect('POST', 'HRM/TimesheetCycle/CalculationPayroll', data).toPromise())
+			.showLoading('Loading...', this.timesheetCycleService.calculationPayroll(data))
 			.then((resp) => {
 				this.refresh();
 			})

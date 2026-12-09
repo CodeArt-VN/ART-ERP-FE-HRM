@@ -8,7 +8,8 @@ import { catchError, distinctUntilChanged, switchMap, tap } from 'rxjs/operators
 import { HRM_StaffIdentityCardAndPIT } from 'src/app/models/model-list-interface';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
-import { HRM_StaffFamilyProvider, HRM_StaffIdentityCardAndPITProvider, LIST_CountryProvider } from 'src/app/services/static/services.service';
+import { HRM_StaffFamilyProvider, LIST_CountryProvider } from 'src/app/services/static/services.service';
+import { HRM_StaffIdentityCardAndPITService } from '../../../../.services/hrm-staff-identity-card.service';
 
 @Component({
 	selector: 'app-staff-personnel-identity-card-and-PIT',
@@ -23,7 +24,7 @@ export class StaffPersonnelIdentityCardAndPITComponent extends PageBase {
 	@Input() idStaff;
 
 	constructor(
-		public pageProvider: HRM_StaffIdentityCardAndPITProvider,
+		public pageProvider: HRM_StaffIdentityCardAndPITService,
 		public countryProvider: LIST_CountryProvider,
 		public env: EnvService,
 		public route: ActivatedRoute,
@@ -121,9 +122,8 @@ export class StaffPersonnelIdentityCardAndPITComponent extends PageBase {
 	}
 
 	active(id) {
-		this.pageProvider.commonService
-			.connect('PUT', 'HRM/StaffIdentityCardAndPIT/Activate/'+ parseInt(id),null)
-			.toPromise()
+		this.pageProvider
+			.activate(parseInt(id, 10))
 			.then((resp) => {
 				this.refresh();
 			});

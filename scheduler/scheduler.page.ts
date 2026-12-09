@@ -33,6 +33,8 @@ import { TimesheetCycleDetailComponent } from './timesheet-cycle/timesheet-cycle
 import { TimesheetCycleSelectModalComponent } from './timesheet-cycle-select-modal/timesheet-cycle-select-modal.page';
 import { LogGeneratorPage } from '../log-generator/log-generator.page';
 import { PointModalPage } from '../point-modal/point-modal.page';
+import { HRM_TimesheetCycleService } from '../.services/hrm-timesheet-cycle.service';
+import { HRM_StaffScheduleService } from '../.services/hrm-staff-schedule.service';
 import { resolveTimesheetPointCard } from '../point-modal/point-modal.staff';
 import { TimesheetLogPage } from './timesheet-log/timesheet-log.page';
 import { StaffPayrollModalPage } from '../staff-payroll-modal/staff-payroll-modal.page';
@@ -129,6 +131,8 @@ export class SchedulerPage extends PageBase {
 
 	constructor(
 		public pageProvider: HRM_StaffScheduleProvider,
+		public staffScheduleService: HRM_StaffScheduleService,
+		public timesheetCycleService: HRM_TimesheetCycleService,
 		public timesheetLogProvider: HRM_TimesheetLogProvider,
 		public timesheetCycleProvider: HRM_TimesheetCycleProvider,
 		public timesheetRecordProvider: HRM_TimesheetRecordProvider,
@@ -1089,9 +1093,8 @@ export class SchedulerPage extends PageBase {
 								.finally(() => (that.submitAttempt = false));
 						} else {
 							let ids = `[${parseInt(arg.event.id)}]`;
-							that.pageProvider.commonService
-								.connect('PUT', 'HRM/StaffSchedule/DeleteSchedule/' + ids, null)
-								.toPromise()
+							that.staffScheduleService
+								.deleteSchedule(ids)
 								.then((savedItem: any) => {
 									try {
 										let obj = JSON.parse(savedItem);
@@ -1438,7 +1441,7 @@ export class SchedulerPage extends PageBase {
 			FromDate: this.query.WorkingDateFrom,
 			idStaffList: this.staffList,
 		};
-		this.env.showLoading('Calculating...', this.pageProvider.commonService.connect('POST', 'HRM/StaffSchedule/CalculationTimeoff', postDTO).toPromise()).then((_) => {
+		this.env.showLoading('Calculating...', this.staffScheduleService.calculationTimeoff(postDTO)).then((_) => {
 			this.env.showMessage('Calculation completed', 'success');
 		});
 	}
@@ -1847,7 +1850,7 @@ export class SchedulerPage extends PageBase {
 		this.env
 			.showLoading(
 				'Loading...',
-				this.pageProvider.commonService.connect('POST', 'HRM/TimesheetCycle/CalculationTimesheet', data).toPromise()
+				this.timesheetCycleService.calculationTimesheet(data)
 			)
 			.then(() => this.refresh())
 			.catch((err) => this.env.showErrorMessage(err));

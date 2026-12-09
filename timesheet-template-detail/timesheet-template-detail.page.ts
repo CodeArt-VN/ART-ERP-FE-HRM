@@ -8,7 +8,8 @@ import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@ang
 import { ActivatedRoute } from '@angular/router';
 import { lib } from 'src/app/services/static/global-functions';
 import { buildResetTemplatePromptInputs, resolveResetTemplateId } from './timesheet-template-detail.cycle';
-import { HRM_TimesheetCycleService } from '../hrm-timesheet-cycle.service';
+import { HRM_TimesheetCycleService } from '../.services/hrm-timesheet-cycle.service';
+import { HRM_TimesheetTemplateService } from '../.services/hrm-timesheet-template.service';
 
 @Component({
 	selector: 'app-timesheet-template-detail',
@@ -47,6 +48,7 @@ export class TimesheetTemplateDetailPage extends PageBase {
 
 	constructor(
 		public pageProvider: HRM_TimesheetTemplateProvider,
+		public timesheetTemplateService: HRM_TimesheetTemplateService,
 		public timesheetCycleProvider: HRM_TimesheetCycleService,
 		public udfProvider: HRM_UDFProvider,
 		public modalController: ModalController,
@@ -705,7 +707,7 @@ export class TimesheetTemplateDetailPage extends PageBase {
 		if (this.isCycleConfigMode || !this.item?.Id) return;
 		this.env.showPrompt('Do you want to add all timesheet template detail?', 'Add all timesheet template detail to this template.', 'Add').then(() => {
 			this.env
-				.showLoading('Please wait for a few moments', this.pageProvider.commonService.connect('GET', 'HRM/TimesheetTemplate/AddAllDetail/' + this.item.Id, {}).toPromise())
+				.showLoading('Please wait for a few moments', this.timesheetTemplateService.addAllDetail(this.item.Id))
 				.then((res) => {
 					if (res) {
 						this.isOpenPopover = false;

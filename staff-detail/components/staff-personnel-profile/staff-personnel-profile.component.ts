@@ -4,6 +4,7 @@ import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@ang
 import { ActivatedRoute } from '@angular/router';
 import { AlertController, LoadingController, NavController, PopoverController } from '@ionic/angular';
 import { PageBase } from 'src/app/page-base';
+import { ApplicationUserService } from 'src/app/pages/ADMIN/.services/application-user.service';
 import { CommonService } from 'src/app/services/core/common.service';
 import { EnvService } from 'src/app/services/core/env.service';
 import { CompareValidator } from 'src/app/services/util/validators';
@@ -80,6 +81,7 @@ export class StaffPersonnelProfileComponent extends PageBase {
 		public cdr: ChangeDetectorRef,
 		public loadingController: LoadingController,
 		public commonService: CommonService,
+		public applicationUserService: ApplicationUserService,
 		public addressService: AddressService
 	) {
 		super();
@@ -529,7 +531,7 @@ export class StaffPersonnelProfileComponent extends PageBase {
 	async changeEmail() {
 		this.env.showPrompt('Changing the staff email will delete their account. Do you want to continue?', null, 'Delete').then((_) => {
 			this.env
-				.showLoading('Please wait for a few moments', this.commonService.connect('PUT', 'Account/DeleteAccount/' + this.userAccount.Id, {}).toPromise())
+				.showLoading('Please wait for a few moments', this.applicationUserService.deleteAccount(this.userAccount.Id))
 				.then((_) => {
 					this.env.showMessage('Saved changed', 'success');
 					this.refresh();

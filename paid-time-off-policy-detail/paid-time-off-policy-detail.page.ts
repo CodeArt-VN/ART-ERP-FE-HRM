@@ -10,7 +10,7 @@ import {
 	HRM_PolicyPaidTimeOffProvider,
 } from 'src/app/services/static/services.service';
 import { FormBuilder, Validators, FormControl, FormArray, FormGroup } from '@angular/forms';
-import { CommonService } from 'src/app/services/core/common.service';
+import { HRM_PolicyPaidTimeOffService } from '../.services/hrm-policy-paid-time-off.service';
 
 @Component({
 	selector: 'app-paid-time-off-policy-detail',
@@ -50,7 +50,7 @@ export class PaidTimeOffPolicyDetailPage extends PageBase {
 	_description = '';
 
 	constructor(
-		public pageProvider: HRM_PolicyPaidTimeOffProvider,
+		public pageProvider: HRM_PolicyPaidTimeOffService,
 		public ptoGrandByLengthOfServices: HRM_PolicyPaidTimeOffGrantsByLengthOfServicesProvider,
 		public leaveTypeProvider: HRM_LeaveTypeProvider,
 		public branchProvider: BRA_BranchProvider,
@@ -60,8 +60,7 @@ export class PaidTimeOffPolicyDetailPage extends PageBase {
 		public alertCtrl: AlertController,
 		public formBuilder: FormBuilder,
 		public cdr: ChangeDetectorRef,
-		public loadingController: LoadingController,
-		public commonService: CommonService
+		public loadingController: LoadingController
 	) {
 		super();
 		this.pageConfig.isDetailPage = true;
@@ -200,7 +199,7 @@ export class PaidTimeOffPolicyDetailPage extends PageBase {
 			this.env
 				.showLoading(
 					'Generate monthly leave ...',
-					this.pageProvider.commonService.connect('POST', 'HRM/PolicyPaidTimeOff/GenerateMonthlyLeave', { Id: this.id }).toPromise()
+					this.pageProvider.generateMonthlyLeave(parseInt(this.id, 10))
 				)
 				.then((_) => {
 					this.env.showMessage('Generated success','success');
@@ -209,7 +208,7 @@ export class PaidTimeOffPolicyDetailPage extends PageBase {
 			this.env
 				.showLoading(
 					'Generate annual leave ...',
-					this.pageProvider.commonService.connect('POST', 'HRM/PolicyPaidTimeOff/GenerateAnnualLeave', { Id: this.id }).toPromise()
+					this.pageProvider.generateAnnualLeave(parseInt(this.id, 10))
 				)
 				.then((_) => {
 					this.env.showMessage('Generated success','success');

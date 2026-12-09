@@ -4,7 +4,7 @@ import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { Location } from '@angular/common';
 import { FormBuilder } from '@angular/forms';
-import { HRM_PayrollTemplateProvider} from 'src/app/services/static/services.service';
+import { HRM_PayrollTemplateService } from '../.services/hrm-payroll-template.service';
 
 @Component({
 	selector: 'app-payroll-template',
@@ -14,7 +14,7 @@ import { HRM_PayrollTemplateProvider} from 'src/app/services/static/services.ser
 })
 export class PayrollTemplatePage extends PageBase {
 	constructor(
-		public pageProvider: HRM_PayrollTemplateProvider,
+		public pageProvider: HRM_PayrollTemplateService,
 		public modalController: ModalController,
 		public formBuilder: FormBuilder,
 		public popoverCtrl: PopoverController,
@@ -32,9 +32,8 @@ export class PayrollTemplatePage extends PageBase {
 	
 	async copy() {
 		let ids = this.selectedItems.map((i) => i.Id);
-		this.pageProvider.commonService
-			.connect('POST', 'HRM/PayrollTemplate/CopyPayrollTemplate', ids)
-			.toPromise()
+		this.pageProvider
+			.copyPayrollTemplate(ids)
 			.then((res) => {
 				this.env.showMessage('Copy succesfully', 'success');
 				super.refresh();
