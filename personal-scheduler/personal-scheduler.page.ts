@@ -1,5 +1,5 @@
-import { Component, ViewChild } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import {
@@ -18,9 +18,9 @@ import {
 } from 'src/app/services/static/services.service';
 import { ActivatedRoute } from '@angular/router';
 import { FullCalendarComponent } from '@fullcalendar/angular'; // useful for typecateringg
-import dayGridPlugin from '@fullcalendar/daygrid';
-import timeGridPlugin from '@fullcalendar/timegrid';
-import listPlugin from '@fullcalendar/list';
+import dayGridPlugin from '@fullcalendar/angular/daygrid';
+import timeGridPlugin from '@fullcalendar/angular/timegrid';
+import listPlugin from '@fullcalendar/angular/list';
 import { lib } from 'src/app/services/static/global-functions';
 import { PersonalSchedulerGeneratorPage } from '../personal-scheduler-generator/personal-scheduler-generator.page';
 import { PopoverPage } from '../../SYS/popover/popover.page';
@@ -38,6 +38,7 @@ import { TranslateService } from '@ngx-translate/core';
 	selector: 'app-personal-scheduler',
 	templateUrl: 'personal-scheduler.page.html',
 	styleUrls: ['personal-scheduler.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class PersonalSchedulerPage extends PageBase {
@@ -377,7 +378,7 @@ export class PersonalSchedulerPage extends PageBase {
 				noEventsContent: 'There is no schedule',
 				eventTimeFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
 				listDaySideFormat: { weekday: 'long' }, // phải
-            	listDayFormat: { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }, // trái
+				listDayFormat: { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }, // trái
 				displayEventEnd: true, // Giờ kết thúc
 				eventOrder: 'title', // Sắp xếp
 			},
@@ -423,7 +424,7 @@ export class PersonalSchedulerPage extends PageBase {
 				let badge = `${arg.event.extendedProps.Badge ? '<ion-badge color="' + arg.event.extendedProps.Color + '" class="float-right">' + arg.event.extendedProps.Badge + '</ion-badge>' : ''}`;
 				if (arg.event.extendedProps.ShiftType == 'WorkFromHomeShift') {
 					html += `<br>${icon}${badge}`;
-				}else {
+				} else {
 					html += `<br>${icon}${checkData}${badge}`;
 				}
 			}

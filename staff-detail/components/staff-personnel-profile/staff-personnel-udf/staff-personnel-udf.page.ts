@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef, Input } from '@angular/core';
-import { NavController, LoadingController, AlertController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, Input, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -11,6 +11,7 @@ import { CommonService } from 'src/app/services/core/common.service';
 	selector: 'app-staff-personnel-udf',
 	templateUrl: './staff-personnel-udf.page.html',
 	styleUrls: ['./staff-personnel-udf.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffPersonnelUDFComponent extends PageBase {
@@ -55,7 +56,7 @@ export class StaffPersonnelUDFComponent extends PageBase {
 				}
 				this.subGroup = this.items.reduce(
 					(acc, row) => {
-						if(row.IsSystem){
+						if (row.IsSystem) {
 							return acc;
 						}
 						const key = row.SubGroup || 'Others';

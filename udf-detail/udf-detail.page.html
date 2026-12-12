@@ -22,15 +22,14 @@
 						[field]="{id:'Group', type: 'ng-select',dataSource:groupList, bindLabel:'Name',bindValue:'Code', form : formGroup, appendTo: '#detail-page'
 						 }"
 					></app-form-control>
+					@if (formGroup.get('IsSystem').value != true) {
 					<app-form-control
-						*ngIf="formGroup.get('IsSystem').value != true"
 						(change)="saveChange2()"
 						[field]="{id:'SubGroup', type: 'ng-select',dataSource:subGroupList, bindLabel:'Name',bindValue:'Code', form : formGroup,appendTo: '#detail-page' }"
 					></app-form-control>
-					<app-form-control
-						*ngIf="formGroup.get('IsSystem').value == true"
-						[field]="{id:'SubGroup', label: 'Sub group', type : 'text', form: formGroup}"
-					></app-form-control>
+					} @if (formGroup.get('IsSystem').value == true) {
+					<app-form-control [field]="{id:'SubGroup', label: 'Sub group', type : 'text', form: formGroup}"></app-form-control>
+					}
 				</ion-col>
 				<ion-col>
 					<app-form-control
@@ -41,11 +40,12 @@
 						(change)="saveChange2()"
 						[field]="{id:'ControlType',label:'Control type',  type: 'ng-select', dataSource:controlTypeList, bindLabel:'Name',bindValue:'Code',  form : formGroup,appendTo: '#detail-page' }"
 					></app-form-control>
+					@if (formGroup.get('ControlType').value) {
 					<app-form-control
-						*ngIf="formGroup.get('ControlType').value"
 						(change)="saveChange2()"
 						[field]="{id:'DefaultValue', label:'Default value', type: formGroup.get('ControlType').value,dataSource:UDFList, form : formGroup}"
 					></app-form-control>
+					}
 					<app-form-control (change)="saveChange2()" [field]="{id:'IsSystem', label:'System', type: 'checkbox', form : formGroup}"></app-form-control>
 					<app-form-control (change)="saveChange2()" [field]="{id:'IsActive', label:'Active', type: 'checkbox', form : formGroup}"></app-form-control>
 				</ion-col>
@@ -64,17 +64,19 @@
 <ion-footer collapse="fade">
 	<ion-toolbar>
 		<div slot="start">
-			<ion-button fill="outline" *ngIf="item.Id && pageConfig.canDelete" (click)="delete()" color="danger"> {{'Delete' | translate}} </ion-button>
+			@if (item.Id && pageConfig.canDelete) {
+			<ion-button fill="outline" (click)="delete()" color="danger"> {{'Delete' | translate}} </ion-button>
+			}
 		</div>
 
 		<div slot="end">
-			<ion-button fill="outline" *ngIf="!item.Id" color="warning" (click)="closeModal()"> {{'Cancel' | translate}} </ion-button>
-			<ion-button fill="outline" *ngIf="item.Id && pageConfig.canEdit" (click)="refresh()" color="warning" [disabled]="!formGroup.dirty">
-				{{'Discard changes' | translate}}
-			</ion-button>
-			<ion-button [strong]="true" *ngIf="(pageConfig.canAdd || pageConfig.canEdit)" (click)="saveChange2()" [disabled]="!formGroup.dirty">
-				{{'Save' | translate}}
-			</ion-button>
+			@if (!item.Id) {
+			<ion-button fill="outline" color="warning" (click)="closeModal()"> {{'Cancel' | translate}} </ion-button>
+			} @if (item.Id && pageConfig.canEdit) {
+			<ion-button fill="outline" (click)="refresh()" color="warning" [disabled]="!formGroup.dirty"> {{'Discard changes' | translate}} </ion-button>
+			} @if ((pageConfig.canAdd || pageConfig.canEdit)) {
+			<ion-button [strong]="true" (click)="saveChange2()" [disabled]="!formGroup.dirty"> {{'Save' | translate}} </ion-button>
+			}
 		</div>
 	</ion-toolbar>
 </ion-footer>

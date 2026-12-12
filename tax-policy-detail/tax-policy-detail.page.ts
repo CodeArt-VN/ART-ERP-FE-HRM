@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { ChangeDetectorRef, Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { HRM_PolTaxProvider } from 'src/app/services/static/services.service';
@@ -11,6 +11,7 @@ import { CommonService } from 'src/app/services/core/common.service';
 	selector: 'app-tax-policy-detail',
 	templateUrl: 'tax-policy-detail.page.html',
 	styleUrls: ['tax-policy-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class TaxPolicyDetailPage extends PageBase {
@@ -54,7 +55,7 @@ export class TaxPolicyDetailPage extends PageBase {
 	}
 
 	preLoadData() {
-		Promise.all([this.env.getType('HRPolicyTaxType'),this.env.getStatus('StandardApprovalStatus')]).then((values : any) => {
+		Promise.all([this.env.getType('HRPolicyTaxType'), this.env.getStatus('StandardApprovalStatus')]).then((values: any) => {
 			this.typeList = values[0];
 			this.statusList = values[1];
 		});

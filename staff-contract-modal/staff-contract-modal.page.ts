@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -19,6 +19,7 @@ import { CommonService } from 'src/app/services/core/common.service';
 	selector: 'app-staff-contract-modal',
 	templateUrl: './staff-contract-modal.page.html',
 	styleUrls: ['./staff-contract-modal.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffContractModalPage extends PageBase {
@@ -35,7 +36,7 @@ export class StaffContractModalPage extends PageBase {
 	// isCustomTemplate = false;
 	trackingTemplate;
 	Items;
-	
+
 	constructor(
 		public pageProvider: HRM_StaffContractProvider,
 		public staffProvider: HRM_StaffProvider,
@@ -77,13 +78,13 @@ export class StaffContractModalPage extends PageBase {
 				Remark: [],
 			}),
 			PolBenefit: this.formBuilder.array([]),
-			UDFConfig:  this.formBuilder.group({}), // From config of Contact template
+			UDFConfig: this.formBuilder.group({}), // From config of Contact template
 			_ContractContent: [],
 		});
 	}
 
 	staffDataSource = this.buildSelectDataSource((term) => {
-		return this.staffProvider.search({ Take: 20, Skip: 0, Keyword: term  });
+		return this.staffProvider.search({ Take: 20, Skip: 0, Keyword: term });
 	});
 
 	preLoadData(event?: any): void {
@@ -107,7 +108,7 @@ export class StaffContractModalPage extends PageBase {
 
 	loadedData(event?: any, ignoredFromGroup?: boolean): void {
 		super.loadedData(event, ignoredFromGroup);
-		if(this.Items.length){
+		if (this.Items.length) {
 			this.formGroup.controls.IDStaffList.setValue(this.Items.map((e) => e.Id));
 			this.Items.forEach((e) => {
 				this.staffDataSource.selected.push(e);
@@ -119,6 +120,6 @@ export class StaffContractModalPage extends PageBase {
 	}
 
 	async saveChange() {
-		return super.saveChange2().then((_)=> this.closeModal());
+		return super.saveChange2().then((_) => this.closeModal());
 	}
 }

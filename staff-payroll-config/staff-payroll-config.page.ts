@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { ChangeDetectorRef, Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import {
@@ -18,6 +18,7 @@ import { HRM_StaffPayrollService } from '../.services/hrm-staff-payroll.service'
 	selector: 'app-staff-payroll-config',
 	templateUrl: 'staff-payroll-config.page.html',
 	styleUrls: ['staff-payroll-config.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffPayrollConfigPage extends PageBase {
@@ -283,11 +284,7 @@ export class StaffPayrollConfigPage extends PageBase {
 
 	resetFromTemplate() {
 		this.env
-			.showPrompt(
-				'Reset will reload columns from the current payroll template. Existing values stay in UDF slots. Continue?',
-				null,
-				'Reset from template'
-			)
+			.showPrompt('Reset will reload columns from the current payroll template. Existing values stay in UDF slots. Continue?', null, 'Reset from template')
 			.then(() => {
 				this.pageProvider.resetConfig(this.item.Id).then((res: any) => {
 					this.item = res;
@@ -321,7 +318,7 @@ export class StaffPayrollConfigPage extends PageBase {
 		this.saveChange2();
 	}
 
-		savedChange(savedItem = null, form = this.formGroup) {
+	savedChange(savedItem = null, form = this.formGroup) {
 		super.savedChange(savedItem);
 		let groups = this.formGroup.get('StaffPayrollConfig') as FormArray;
 		let idsBeforeSaving = new Set(groups.controls.map((g) => g.get('Id').value));

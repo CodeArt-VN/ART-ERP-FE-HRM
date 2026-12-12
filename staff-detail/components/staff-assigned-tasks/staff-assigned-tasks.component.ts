@@ -1,7 +1,7 @@
-import { ChangeDetectorRef, Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { AlertController, LoadingController, NavController } from '@ionic/angular';
+import { AlertController, LoadingController, NavController } from '@ionic/angular/lazy';
 import { concat, of, Subject } from 'rxjs';
 import { catchError, distinctUntilChanged, switchMap, tap } from 'rxjs/operators';
 import { PageBase } from 'src/app/page-base';
@@ -14,6 +14,7 @@ import { CRM_ContactProvider, CRM_PersonInfoProvider } from 'src/app/services/st
 	selector: 'app-staff-assigned-tasks',
 	templateUrl: './staff-assigned-tasks.component.html',
 	styleUrls: ['./staff-assigned-tasks.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffAssignedTasksComponent extends PageBase {

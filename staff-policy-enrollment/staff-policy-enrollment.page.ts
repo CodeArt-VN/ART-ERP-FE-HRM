@@ -1,6 +1,6 @@
 import { Location } from '@angular/common';
-import { Component, ViewChild } from '@angular/core';
-import { AlertController, ItemReorderEventDetail, LoadingController, ModalController, NavController, PopoverController } from '@ionic/angular';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { AlertController, ItemReorderEventDetail, LoadingController, ModalController, NavController, PopoverController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import {
@@ -20,6 +20,7 @@ import { lib } from 'src/app/services/static/global-functions';
 	selector: 'app-staff-policy-enrollment',
 	templateUrl: 'staff-policy-enrollment.page.html',
 	styleUrls: ['staff-policy-enrollment.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffPolicyEnrollmentPage extends PageBase {

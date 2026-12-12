@@ -1,7 +1,7 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { AlertController, LoadingController, NavController } from '@ionic/angular';
+import { AlertController, LoadingController, NavController } from '@ionic/angular/lazy';
 import { concat, of, Subject } from 'rxjs';
 import { catchError, distinctUntilChanged, switchMap, tap } from 'rxjs/operators';
 import { PageBase } from 'src/app/page-base';
@@ -12,6 +12,7 @@ import { HRM_StaffFamilyProvider, LIST_CountryProvider } from 'src/app/services/
 	selector: 'app-staff-personnel-family',
 	templateUrl: './staff-personnel-family.component.html',
 	styleUrls: ['./staff-personnel-family.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffPersonnelFamilyComponent extends PageBase {
@@ -65,7 +66,7 @@ export class StaffPersonnelFamilyComponent extends PageBase {
 			HomeAddress: [row.HomeAddress],
 			IsEmergencyContact: [row.IsEmergencyContact],
 			TaxIdentificationNumber: [row.TaxIdentificationNumber],
-			Job : [row.Job]
+			Job: [row.Job],
 		});
 	}
 
@@ -95,8 +96,6 @@ export class StaffPersonnelFamilyComponent extends PageBase {
 		}
 	}
 
-
-
 	addRow() {
 		this.buildFormGroup({});
 		this.formGroup.controls.IDStaff.markAsDirty();
@@ -117,7 +116,7 @@ export class StaffPersonnelFamilyComponent extends PageBase {
 		this.env.showPrompt(null, 'Are you sure you want to delete?').then((_) => {
 			this.pageProvider.delete(Ids).then((resp) => {
 				this.items.splice(this.items.indexOf(row), 1);
-				this.env.showMessage('Deleted','success');
+				this.env.showMessage('Deleted', 'success');
 			});
 		});
 	}

@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { BRA_BranchProvider, HRM_StaffProvider } from 'src/app/services/static/services.service';
@@ -10,6 +10,7 @@ import { lib } from 'src/app/services/static/global-functions';
 	selector: 'app-staff-picker-enrollment',
 	templateUrl: 'staff-picker-enrollment.page.html',
 	styleUrls: ['staff-picker-enrollment.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffPickerEnrollmentPage extends PageBase {
@@ -135,7 +136,7 @@ export class StaffPickerEnrollmentPage extends PageBase {
 	}
 
 	SaveSelectedStaff() {
-		this.modalController.dismiss({ IDPol: this.idPol, StaffList: this.selectedItems.map((d) => ({ IDStaff: d.Id, _Staff:d })) });
+		this.modalController.dismiss({ IDPol: this.idPol, StaffList: this.selectedItems.map((d) => ({ IDStaff: d.Id, _Staff: d })) });
 	}
 
 	isAllChecked = false;

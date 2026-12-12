@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { ChangeDetectorRef, Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { BRA_BranchProvider, HRM_PolInsuranceProvider, HRM_StaffProvider } from 'src/app/services/static/services.service';
@@ -12,6 +12,7 @@ import { InsurancePolicyDetailModalPage } from './insurance-policy-detail-modal/
 	selector: 'app-insurance-policy-detail',
 	templateUrl: 'insurance-policy-detail.page.html',
 	styleUrls: ['insurance-policy-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class InsurancePolicyDetailPage extends PageBase {
@@ -39,7 +40,7 @@ export class InsurancePolicyDetailPage extends PageBase {
 	buildFormGroup() {
 		this.formGroup = this.formBuilder.group({
 			Id: new FormControl({ value: '', disabled: true }),
-			Name: ['',Validators.required],
+			Name: ['', Validators.required],
 			Code: ['', Validators.pattern('^[a-zA-Z0-9.\\-]+$')],
 			Remark: [''],
 			IsDisabled: new FormControl({ value: '', disabled: true }),
@@ -109,7 +110,6 @@ export class InsurancePolicyDetailPage extends PageBase {
 		});
 	}
 
-	
 	editLine(i) {
 		const groups = <FormArray>this.formGroup.controls.Lines;
 		const group = groups.controls.find((x) => x.get('Id').value === i.Id);
@@ -141,7 +141,7 @@ export class InsurancePolicyDetailPage extends PageBase {
 				this.addLine(data);
 			}
 			this.saveChange().then(() => {
-				if(!data.Id){
+				if (!data.Id) {
 					this.loadedData();
 				}
 			});

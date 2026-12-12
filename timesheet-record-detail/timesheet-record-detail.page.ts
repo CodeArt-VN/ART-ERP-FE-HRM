@@ -1,6 +1,6 @@
 //TODO: payslip
-import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { ChangeDetectorRef, Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import {
@@ -26,6 +26,7 @@ import { StaffPayrollModalPage } from '../staff-payroll-modal/staff-payroll-moda
 	selector: 'app-timesheet-record-detail',
 	templateUrl: 'timesheet-record-detail.page.html',
 	styleUrls: ['timesheet-record-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class TimesheetRecordDetailPage extends PageBase {

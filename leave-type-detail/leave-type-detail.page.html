@@ -4,7 +4,8 @@
 
 <ion-content [fullscreen]="true" appScrollbarTheme class="ion-padding">
 	<div id="leave-type-detail-page" style="position: absolute"></div>
-	<div class="main-view" *ngIf="item && pageConfig.showSpinner==false">
+	@if (item && pageConfig.showSpinner==false) {
+	<div class="main-view">
 		<div class="row-full shadow full-screen">
 			<div class="ion-padding">
 				<ion-grid fixed>
@@ -46,7 +47,6 @@
 									(change)="changeApplicableGender()"
 								>
 								</app-form-control>
-
 								<app-form-control
 									[field]="{id: 'MinAge', label: 'Min age', type: 'number', form: formGroup}"
 									(change)="changeValueInt('MinAge')"
@@ -72,7 +72,8 @@
 						</ion-row>
 					</form>
 					<!-- Other information -->
-					<ion-row class="hr-group" *ngIf="item.Id">
+					@if (item.Id) {
+					<ion-row class="hr-group">
 						<ion-col size="12" size-sm="12" size-md="12" size-xl="3">
 							<ion-list-header class="ion-no-padding">
 								<ion-label color="primary">{{'Other information' | translate}}</ion-label>
@@ -91,9 +92,11 @@
 							<app-form-control [field]="{id: 'Remark', type: 'textarea', form: formGroup }" (change)="saveChange()"></app-form-control>
 						</ion-col>
 					</ion-row>
+					}
 				</ion-grid>
 			</div>
 		</div>
 	</div>
+	}
 	<app-page-message [itemsLength]="item? 1: 0" [showSpinner]="pageConfig.showSpinner"></app-page-message>
 </ion-content>

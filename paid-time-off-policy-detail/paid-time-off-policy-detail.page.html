@@ -1,16 +1,20 @@
 <ion-header [translucent]="true">
 	<app-toolbar [page]="this">
-		<ion-button *ngIf="!pageConfig.showSpinner" title="{{'Calculation accrual leave monthly' | translate}}" (click)="calculationLeave('monthly')">
+		@if (!pageConfig.showSpinner) {
+		<ion-button title="{{'Calculation accrual leave monthly' | translate}}" (click)="calculationLeave('monthly')">
 			<ion-icon slot="icon-only" name="calculator-outline"></ion-icon>
 		</ion-button>
-		<ion-button *ngIf="!pageConfig.showSpinner" title="{{'Calculation accrual leave yearly' | translate}}" (click)="calculationLeave('yearly')">
+		} @if (!pageConfig.showSpinner) {
+		<ion-button title="{{'Calculation accrual leave yearly' | translate}}" (click)="calculationLeave('yearly')">
 			<ion-icon slot="icon-only" name="calculator-outline"></ion-icon>
 		</ion-button>
+		}
 	</app-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" appScrollbarTheme class="ion-padding">
-	<div class="main-view" *ngIf="pageConfig.showSpinner==false">
+	@if (pageConfig.showSpinner==false) {
+	<div class="main-view">
 		<div class="row-full shadow full-screen">
 			<div class="ion-padding">
 				<ion-grid fixed>
@@ -22,10 +26,12 @@
 								</ion-list-header>
 							</ion-col>
 							<ion-col size="12" size-md="12" size-lg="12" size-xl="6">
-								<div class="c-control" *ngIf="item.Id">
+								@if (item.Id) {
+								<div class="c-control">
 									<label class="c-label" for="Id">{{'Id' | translate}}</label>
 									<input class="c-input" id="Id" formControlName="Id" type="number" />
 								</div>
+								}
 								<app-form-control (change)="saveChange()" [field]="{id:'Code',label:'Code',type:'text',form: formGroup}"></app-form-control>
 								<app-form-control (change)="saveChange()" [field]="{id:'Name',label:'Policy name',type:'text',form: formGroup}"></app-form-control>
 								<app-form-control
@@ -53,57 +59,48 @@
 									[field]="{id:'IsGrantsByLengthOfServices',label:'Rewarded leaves by senority',type:'checkbox', form: formGroup}"
 								></app-form-control>
 							</ion-col>
-
-							<ion-col size="12" size-md="12" size-lg="12" size-xl="4" *ngIf="this.formGroup.get('Type').value">
+							@if (this.formGroup.get('Type').value) {
+							<ion-col size="12" size-md="12" size-lg="12" size-xl="4">
 								<ion-list-header class="ion-no-padding">
 									<ion-label color="primary">{{'Leave accrual setup ' | translate}}</ion-label>
 								</ion-list-header>
 							</ion-col>
-							<ion-col size="12" size-md="12" size-lg="12" size-xl="4" *ngIf="this.formGroup.get('Type').value ">
+							} @if (this.formGroup.get('Type').value ) {
+							<ion-col size="12" size-md="12" size-lg="12" size-xl="4">
 								<app-form-control
 									(change)="saveChange()"
 									[field]="{id:'ConfigRunOnDay',label:'Day',type:'ng-select', dataSource: dayList, bindLabel:'Name', bindValue:'Code',form: formGroup}"
 								></app-form-control>
-
+								@if (this.formGroup.get('ConfigRunMonthlyMethod').value == 'DirectAccrual' && this.formGroup.get('Type').value == 'MonthlyIncrement' ) {
 								<app-form-control
-									*ngIf="this.formGroup.get('ConfigRunMonthlyMethod').value == 'DirectAccrual' && this.formGroup.get('Type').value == 'MonthlyIncrement' "
 									(change)="saveChange()"
 									[field]="{id:'ConfigRunMonthlySelectedMonth',label:'Selected month',type:'ng-select', dataSource: monthList, bindLabel:'Name', bindValue:'Code',form: formGroup}"
 								></app-form-control>
+								}
 							</ion-col>
-							<ion-col
-								size="12"
-								size-md="12"
-								size-lg="12"
-								size-xl="4"
-								*ngIf="this.formGroup.get('Type').value && this.formGroup.get('Type').value == 'FixedNumberOfDaysPerYear'"
-							>
+							} @if (this.formGroup.get('Type').value && this.formGroup.get('Type').value == 'FixedNumberOfDaysPerYear') {
+							<ion-col size="12" size-md="12" size-lg="12" size-xl="4">
 								<app-form-control
 									(change)="saveChange()"
 									[field]="{id:'ConfigRunOnMonth',label:'Month',type:'ng-select', dataSource: monthList, bindLabel:'Name', bindValue:'Code',form: formGroup}"
 								></app-form-control>
 							</ion-col>
-
-							<ion-col
-								size="12"
-								size-md="12"
-								size-lg="12"
-								size-xl="4"
-								*ngIf="this.formGroup.get('Type').value && this.formGroup.get('Type').value == 'MonthlyIncrement'"
-							>
+							} @if (this.formGroup.get('Type').value && this.formGroup.get('Type').value == 'MonthlyIncrement') {
+							<ion-col size="12" size-md="12" size-lg="12" size-xl="4">
 								<app-form-control
 									(change)="monthlyMethodChange()"
 									[field]="{id:'ConfigRunMonthlyMethod',label:'Monthly method',type:'ng-select', dataSource: configRunMonthlyMethodList, bindLabel:'Name', bindValue:'Code',form: formGroup}"
 								></app-form-control>
 								<span>{{_description | translate}}</span>
 							</ion-col>
-
-							<ion-col size="12" size-md="12" size-lg="12" size-xl="4" *ngIf="formGroup.controls.IsGrantsByLengthOfServices.value">
+							} @if (formGroup.controls.IsGrantsByLengthOfServices.value) {
+							<ion-col size="12" size-md="12" size-lg="12" size-xl="4">
 								<ion-list-header class="ion-no-padding">
 									<ion-label color="primary">{{'Rewarded leaves by senority' | translate}}</ion-label>
 								</ion-list-header>
 							</ion-col>
-							<ion-col size="12" size-md="12" size-lg="12" size-xl="6" *ngIf="formGroup.controls.IsGrantsByLengthOfServices.value">
+							} @if (formGroup.controls.IsGrantsByLengthOfServices.value) {
+							<ion-col size="12" size-md="12" size-lg="12" size-xl="6">
 								<div class="row-full shadow">
 									<form [formGroup]="formGroup">
 										<ng-container formArrayName="Lines">
@@ -113,71 +110,80 @@
 														<div class="col-id cell" style="min-width: 95px !important; padding-left: 41px">#</div>
 														<div class="col-qty cell">{{'Number of months' | translate}}</div>
 														<div class="col-name cell">{{'Quantity of rewarded leaves' | translate}}</div>
-														<div class="col-del cell" *ngIf="pageConfig.canEdit"></div>
+														@if (pageConfig.canEdit) {
+														<div class="col-del cell"></div>
+														}
 													</header>
 													<ion-reorder-group (ionItemReorder)="doReorder($event, formGroup.get('Lines')['controls'])" [disabled]="!pageConfig.canEdit">
-														<ng-container *ngFor="let g of formGroup.get('Lines')['controls']; let idx = index;">
-															<ng-container [formGroup]="g">
-																<div class="row">
-																	<ion-reorder slot="start"></ion-reorder>
-																	<div class="col-id cell">{{idx+1}}</div>
-
-																	<div class="col-qty cell">
-																		<input
-																			formControlName="MonthsOfServices"
-																			[readonly]="!pageConfig.canEdit || submitAttempt"
-																			(focus)="$event.target.select()"
-																			(change)="saveChange()"
-																			class="c-input"
-																			type="number"
-																			[min]="1"
-																			[max]="99999"
-																			onkeydown="return event.keyCode !== 190"
-																		/>
-																	</div>
-																	<div class="col-name cell">
-																		<input
-																			formControlName="DaysGranted"
-																			[readonly]="!pageConfig.canEdit || submitAttempt"
-																			(focus)="$event.target.select()"
-																			(change)="saveChange()"
-																			class="c-input"
-																			type="number"
-																			[min]="0"
-																			[max]="99999"
-																			onkeydown="return event.keyCode !== 190"
-																		/>
-																	</div>
-
-																	<div class="col-del cell" *ngIf="pageConfig.canEdit" (click)="removeLine(idx, true)">
-																		<ion-icon color="danger" class="min-btn" name="trash-outline"></ion-icon>
-																	</div>
+														@for (g of formGroup.get('Lines')['controls']; track g; let idx = $index) {
+														<ng-container [formGroup]="g">
+															<div class="row">
+																<ion-reorder slot="start"></ion-reorder>
+																<div class="col-id cell">{{idx+1}}</div>
+																<div class="col-qty cell">
+																	<input
+																		formControlName="MonthsOfServices"
+																		[readonly]="!pageConfig.canEdit || submitAttempt"
+																		(focus)="$event.target.select()"
+																		(change)="saveChange()"
+																		class="c-input"
+																		type="number"
+																		[min]="1"
+																		[max]="99999"
+																		onkeydown="return event.keyCode !== 190;"
+																	/>
 																</div>
-															</ng-container>
+																<div class="col-name cell">
+																	<input
+																		formControlName="DaysGranted"
+																		[readonly]="!pageConfig.canEdit || submitAttempt"
+																		(focus)="$event.target.select()"
+																		(change)="saveChange()"
+																		class="c-input"
+																		type="number"
+																		[min]="0"
+																		[max]="99999"
+																		onkeydown="return event.keyCode !== 190;"
+																	/>
+																</div>
+																@if (pageConfig.canEdit) {
+																<div class="col-del cell" (click)="removeLine(idx, true)">
+																	<ion-icon color="danger" class="min-btn" name="trash-outline"></ion-icon>
+																</div>
+																}
+															</div>
 														</ng-container>
+														}
 													</ion-reorder-group>
-													<div class="row" *ngIf="pageConfig.canEdit && item?.Lines?.length > 1">
-														<div class="col-id cell" *ngIf="pageConfig.canEdit" (click)="addLine({ IDPTO: item.Id, Id: 0})">
+													@if (pageConfig.canEdit && item?.Lines?.length > 1) {
+													<div class="row">
+														@if (pageConfig.canEdit) {
+														<div class="col-id cell" (click)="addLine({ IDPTO: item.Id, Id: 0})">
 															<ion-icon class="min-btn" title="{{'Add rewarded leaves' | translate}}" name="add-circle-outline"></ion-icon>
 														</div>
-														<div class="col-id cell" *ngIf="!pageConfig.canEdit"></div>
+														} @if (!pageConfig.canEdit) {
+														<div class="col-id cell"></div>
+														}
 														<div class="col-remark cell">
 															<div class="col-remark cell">
-																<b *ngIf="pageConfig.canEdit && this.id" (click)="addLine({ IDPTO: item.Id, Id: 0})"
-																	>{{'Add rewarded leaves' | translate}}</b
-																>
+																@if (pageConfig.canEdit && this.id) {
+																<b (click)="addLine({ IDPTO: item.Id, Id: 0})">{{'Add rewarded leaves' | translate}}</b>
+																}
 															</div>
 														</div>
-
-														<div class="col-del cell disable" *ngIf="pageConfig.canEdit"></div>
+														@if (pageConfig.canEdit) {
+														<div class="col-del cell disable"></div>
+														}
 													</div>
+													}
 												</section>
 											</div>
 										</ng-container>
 									</form>
 								</div>
 								<div class="table-contain">
-									<div class="row" *ngIf="pageConfig.canEdit && this.id && item?.Lines?.length < 2">
+									@if (pageConfig.canEdit && this.id && item?.Lines?.length < 2) {
+									<div class="row">
 										<div class="cell">
 											<ion-button fill="clear" size="small" (click)="addLine({ IDPTO: item.Id, Id: 0})">
 												<ion-icon slot="start" name="add-circle"></ion-icon>
@@ -185,13 +191,16 @@
 											</ion-button>
 										</div>
 									</div>
+									}
 								</div>
 							</ion-col>
+							}
 						</ion-row>
 					</form>
 				</ion-grid>
 			</div>
 		</div>
 	</div>
+	}
 	<app-page-message [itemsLength]="item? 1: 0" [showSpinner]="pageConfig.showSpinner"></app-page-message>
 </ion-content>

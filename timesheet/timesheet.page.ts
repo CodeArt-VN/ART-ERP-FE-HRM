@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { AlertController, LoadingController, PopoverController, ModalController, NavController } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { AlertController, LoadingController, PopoverController, ModalController, NavController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { BRA_BranchProvider, HRM_TimesheetProvider } from 'src/app/services/static/services.service';
@@ -8,6 +8,7 @@ import { BRA_BranchProvider, HRM_TimesheetProvider } from 'src/app/services/stat
 	selector: 'app-timesheet',
 	templateUrl: './timesheet.page.html',
 	styleUrls: ['./timesheet.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class TimesheetPage extends PageBase {

@@ -3,7 +3,8 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" appScrollbarTheme class="ion-padding">
-	<div class="main-view" *ngIf="item && pageConfig.showSpinner==false">
+	@if (item && pageConfig.showSpinner==false) {
+	<div class="main-view">
 		<div class="row-full shadow full-screen">
 			<div class="ion-padding">
 				<ion-grid fixed>
@@ -15,22 +16,17 @@
 									<ion-label color="primary">{{'Equipment information' | translate}}</ion-label>
 								</ion-list-header>
 							</ion-col>
-
 							<ion-col size="12" size-md="12" size-lg="12" size-xl="6">
 								<!-- <div class="c-control">
-                                    <label class="c-label" for="Id">Id</label>
-                                    <input class="c-input" id="Id" formControlName="Id" type="number">
-                                </div> -->
-
+                  <label class="c-label" for="Id">Id</label>
+                  <input class="c-input" id="Id" formControlName="Id" type="number">
+                </div> -->
 								<div class="c-control">
 									<label class="c-label" for="IDStaff"
-										>{{'Staff' | translate}}
-										<span
-											*ngIf="!formGroup.controls.IDStaff.valid && !formGroup.controls.IDStaff.pending && (formGroup.controls.IDStaff.dirty || submitAttempt)"
-											ion-text
-											color="danger"
-											>(*)</span
-										>
+										>{{'Staff' | translate}} @if (!formGroup.controls.IDStaff.valid && !formGroup.controls.IDStaff.pending && (formGroup.controls.IDStaff.dirty
+										|| submitAttempt)) {
+										<span ion-text color="danger">(*)</span>
+										}
 									</label>
 									<ng-select
 										(change)="saveChange()"
@@ -47,22 +43,29 @@
 										placeholder="{{'Search for name, code or phone number' | translate}}"
 									>
 										<ng-template ng-option-tmp let-i="item" let-search="searchTerm">
-											<div *ngIf="i">
+											@if (i) {
+											<div>
 												<div>
 													<span [ngOptionHighlight]="search">{{i.FullName}}</span>
 												</div>
 												<small
-													>#<b><span class="important" [ngOptionHighlight]="search">{{i.Id}}</span> <span *ngIf="i.Code"> - {{i.Code}}</span></b>
-													<span *ngIf="i.Phone">
+													>#<b
+														><span class="important" [ngOptionHighlight]="search">{{i.Id}}</span> @if (i.Code) {
+														<span> - {{i.Code}}</span>
+														}</b
+													>
+													@if (i.Phone) {
+													<span>
 														| {{'Telephone' | translate}}:
 														<b [ngOptionHighlight]="search">{{i.Phone}}</b></span
-													></small
+													>
+													}</small
 												>
 											</div>
+											}
 										</ng-template>
 									</ng-select>
 								</div>
-
 								<div class="c-control">
 									<label class="c-label" for="Name">{{'Name' | translate}}</label>
 									<input (change)="saveChange()" class="c-input" id="Name" formControlName="Name" type="text" />
@@ -83,7 +86,6 @@
 									<label class="c-label" for="OperatingSystem">{{'OperatingSystem' | translate}}</label>
 									<input (change)="saveChange()" class="c-input" id="OperatingSystem" formControlName="OperatingSystem" type="text" />
 								</div>
-
 								<div class="c-control">
 									<label class="c-label" for="OsVersion">{{'OsVersion' | translate}}</label>
 									<input (change)="saveChange()" class="c-input" id="OsVersion" formControlName="OsVersion" type="text" />
@@ -96,16 +98,12 @@
 									<label class="c-label" for="WebViewVersion">{{'WebViewVersion' | translate}}</label>
 									<input (change)="saveChange()" class="c-input" id="WebViewVersion" formControlName="WebViewVersion" type="text" />
 								</div>
-
 								<div class="c-control">
 									<label class="c-label" for="Remark"
-										>{{'Description' | translate}}
-										<span
-											*ngIf="!formGroup.controls.Remark.valid && !formGroup.controls.Remark.pending && (formGroup.controls.Remark.dirty || submitAttempt)"
-											ion-text
-											color="danger"
-											>(*)</span
-										>
+										>{{'Description' | translate}} @if (!formGroup.controls.Remark.valid && !formGroup.controls.Remark.pending &&
+										(formGroup.controls.Remark.dirty || submitAttempt)) {
+										<span ion-text color="danger">(*)</span>
+										}
 									</label>
 									<textarea rows="3" class="c-input remark" id="Remark" formControlName="Remark" type="textarea"></textarea>
 								</div>
@@ -132,5 +130,6 @@
 			</div>
 		</div>
 	</div>
+	}
 	<app-page-message [itemsLength]="item? 1: 0" [showSpinner]="pageConfig.showSpinner"></app-page-message>
 </ion-content>

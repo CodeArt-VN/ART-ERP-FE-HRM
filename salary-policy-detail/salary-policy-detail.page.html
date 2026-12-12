@@ -5,7 +5,8 @@
 <ion-content [fullscreen]="true" appScrollbarTheme class="header-table">
 	<app-page-title class="ion-padding safe-max-width" [pageConfig]="pageConfig"></app-page-title>
 	<div id="detail-page" style="position: absolute"></div>
-	<div class="main-view safe-max-width" *ngIf="item && pageConfig.showSpinner==false">
+	@if (item && pageConfig.showSpinner==false) {
+	<div class="main-view safe-max-width">
 		<ion-grid fixed>
 			<form [formGroup]="formGroup">
 				<ion-row class="hr-group">
@@ -16,15 +17,19 @@
 					</ion-col>
 					<ion-col size="12" size-sm size-xl="4">
 						<!-- <div class="c-control" *ngIf="item.Id">
-                            <label class="c-label" for="Id"># Id</label>
-                            <input class="c-input" id="Id" formControlName="Id" type="number">
-                        </div> -->
-						<app-form-control (change)="saveChange2()" [field]="{ branchConfig:{selectedBranch:this.env.selectedBranch},
-							id: 'IDBranch', label: 'Branch', type: 'ng-select-branch',dataSource:branchList,bindLabel:'Name',bindValue:'Id', form: formGroup,appendTo:'#detail-page'}">
+              <label class="c-label" for="Id"># Id</label>
+              <input class="c-input" id="Id" formControlName="Id" type="number">
+            </div> -->
+						<app-form-control
+							(change)="saveChange2()"
+							[field]="{ branchConfig:{selectedBranch:this.env.selectedBranch},
+							id: 'IDBranch', label: 'Branch', type: 'ng-select-branch',dataSource:branchList,bindLabel:'Name',bindValue:'Id', form: formGroup,appendTo:'#detail-page'}"
+						>
 						</app-form-control>
-
 						<app-form-control (change)="saveChange2()" [field]="{id: 'Name', label: 'Name', type: 'text', form: formGroup}">
-							<small label *ngIf="item?.Id">Id: {{item.Id}}</small>
+							@if (item?.Id) {
+							<small label>Id: {{item.Id}}</small>
+							}
 						</app-form-control>
 						<app-form-control (change)="saveChange2()" [field]="{id: 'Code', label: 'Code', type: 'text', form: formGroup}"> </app-form-control>
 					</ion-col>
@@ -34,7 +39,6 @@
 				</ion-row>
 			</form>
 		</ion-grid>
-
 		<div class="row-full shadow full-screen">
 			<ion-toolbar color="primary">
 				<ion-segment scrollable="true" (ionChange)="segmentChanged($event)" [value]="segmentView">
@@ -46,7 +50,8 @@
 					</ion-segment-button>
 				</ion-segment>
 			</ion-toolbar>
-			<div *ngIf="segmentView == 's1'">
+			@if (segmentView == 's1') {
+			<div>
 				<form [formGroup]="formGroup">
 					<div class="table-contain">
 						<app-data-table
@@ -63,38 +68,30 @@
 							(sort)="onSort($event)"
 						>
 							<datatable-column [checkbox]="true"></datatable-column>
-
 							<datatable-column class="col-name" name="Group" property="Group"> </datatable-column>
-
 							<datatable-column class="col-name" name="Name" property="Name"> </datatable-column>
-
 							<datatable-column class="col-code" name="Code" property="Code"> </datatable-column>
-
 							<datatable-column class="col-code" name="Data type" property="DataType"> </datatable-column>
-
 							<datatable-column class="col-code" name="Control type" property="ControlType"> </datatable-column>
 						</app-data-table>
 						<!-- <app-data-table [rows]="formGroup.get('UDFListArray')['controls']" [showSpinner]="pageConfig.showSpinner">
-							<datatable-column class="col-checkbox"></datatable-column>
-							<datatable-column class="col-name" name="Group" property="Group"></datatable-column>
-
-							<datatable-column class="col-name" name="Name" property="Name"></datatable-column>
-
-							<datatable-column class="col-code" name="Code" property="Code"></datatable-column>
-
-							<datatable-column class="col-code" name="Data type" property="DataType"></datatable-column>
-
-							<datatable-column class="col-code" name="Control type" property="ControlType"></datatable-column>
-
-							<datatable-column class="col-code" name="UDF" property="UDF"></datatable-column>
-						</app-data-table> -->
+              <datatable-column class="col-checkbox"></datatable-column>
+              <datatable-column class="col-name" name="Group" property="Group"></datatable-column>
+              <datatable-column class="col-name" name="Name" property="Name"></datatable-column>
+              <datatable-column class="col-code" name="Code" property="Code"></datatable-column>
+              <datatable-column class="col-code" name="Data type" property="DataType"></datatable-column>
+              <datatable-column class="col-code" name="Control type" property="ControlType"></datatable-column>
+              <datatable-column class="col-code" name="UDF" property="UDF"></datatable-column>
+            </app-data-table> -->
 					</div>
 				</form>
 			</div>
-			<div *ngIf="segmentView == 's2'">
+			} @if (segmentView == 's2') {
+			<div>
 				<div class="ion-padding">
 					<ion-grid fixed>
-						<ion-row class="hr-group" *ngIf="item?.Id">
+						@if (item?.Id) {
+						<ion-row class="hr-group">
 							<ion-col size="12" size-sm="12" size-md="12" size-xl="3">
 								<ion-list-header class="ion-no-padding">
 									<ion-label color="primary">{{'Other information' | translate}}</ion-label>
@@ -107,14 +104,15 @@
 								<app-form-control [field]="{id: 'ModifiedDate', type: 'span-datetime', label: 'Last modified date', form: formGroup }"></app-form-control>
 							</ion-col>
 							<ion-col size="12" size-sm size-xl="4">
-							
 								<app-form-control [field]="{id: 'Remark', type: 'textarea', form: formGroup }" (change)="saveChange2()"></app-form-control>
 							</ion-col>
 						</ion-row>
+						}
 					</ion-grid>
 				</div>
 			</div>
-		
+			}
 		</div>
 	</div>
+	}
 </ion-content>

@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { ChangeDetectorRef, Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { Location } from '@angular/common';
@@ -11,6 +11,7 @@ import { HRM_PolSalaryProvider } from 'src/app/services/static/services.service'
 	selector: 'app-salary-policy',
 	templateUrl: 'salary-policy.page.html',
 	styleUrls: ['salary-policy.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class SalaryPolicyPage extends PageBase {

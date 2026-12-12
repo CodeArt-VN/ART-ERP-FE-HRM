@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef, Input } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, Input, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -11,6 +11,7 @@ import { CommonService } from 'src/app/services/core/common.service';
 	selector: 'app-staff-benefit-enrollment-detail-modal',
 	templateUrl: './staff-benefit-enrollment-detail-modal.page.html',
 	styleUrls: ['./staff-benefit-enrollment-detail-modal.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffBenefitEnrollmentDetailModalPage extends PageBase {
@@ -41,7 +42,7 @@ export class StaffBenefitEnrollmentDetailModalPage extends PageBase {
 		});
 	}
 	staffDataSource = this.buildSelectDataSource((term) => {
-		return this.staffProvider.search({ Take: 20, Skip: 0, Keyword: term  });
+		return this.staffProvider.search({ Take: 20, Skip: 0, Keyword: term });
 	});
 
 	preLoadData(event?: any): void {

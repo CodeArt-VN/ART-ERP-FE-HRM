@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { HRM_TimesheetCycleDetailProvider, HRM_TimesheetCycleProvider, HRM_TimesheetProvider } from 'src/app/services/static/services.service';
@@ -13,6 +13,7 @@ import { NavigationExtras } from '@angular/router';
 	selector: 'app-timesheet-cycle',
 	templateUrl: 'timesheet-cycle.page.html',
 	styleUrls: ['timesheet-cycle.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class TimesheetCyclePage extends PageBase {
@@ -128,9 +129,7 @@ export class TimesheetCyclePage extends PageBase {
 		if (!this.pageConfig.canSubmit || !this.pageConfig.ShowSubmit || this.submitAttempt) return;
 
 		this.env
-			.actionConfirm('submit', ids.length, this.item?.Name, this.pageConfig.pageTitle, () =>
-				this.timesheetCycleService.submit(ids)
-			)
+			.actionConfirm('submit', ids.length, this.item?.Name, this.pageConfig.pageTitle, () => this.timesheetCycleService.submit(ids))
 			.then((_) => {
 				this.env.publishEvent({
 					Code: this.pageConfig.pageName,
@@ -149,9 +148,7 @@ export class TimesheetCyclePage extends PageBase {
 		let ids = this.selectedItems.filter((d) => d.IDDetail).map((i) => i.IDDetail);
 		if (!this.pageConfig.canApprove || !this.pageConfig.ShowApprove || this.submitAttempt) return;
 		this.env
-			.actionConfirm('approve', ids.length, this.item?.Name, this.pageConfig.pageTitle, () =>
-				this.timesheetCycleService.approve(ids)
-			)
+			.actionConfirm('approve', ids.length, this.item?.Name, this.pageConfig.pageTitle, () => this.timesheetCycleService.approve(ids))
 			.then((_) => {
 				this.env.publishEvent({
 					Code: this.pageConfig.pageName,
@@ -170,9 +167,7 @@ export class TimesheetCyclePage extends PageBase {
 		let ids = this.selectedItems.filter((d) => d.IDDetail).map((i) => i.IDDetail);
 		if (!this.pageConfig.canApprove || !this.pageConfig.ShowDisapprove || this.submitAttempt) return;
 		this.env
-			.actionConfirm('disapprove', ids.length, this.item?.Name, this.pageConfig.pageTitle, () =>
-				this.timesheetCycleService.disapprove(ids)
-			)
+			.actionConfirm('disapprove', ids.length, this.item?.Name, this.pageConfig.pageTitle, () => this.timesheetCycleService.disapprove(ids))
 			.then((_) => {
 				this.env.publishEvent({
 					Code: this.pageConfig.pageName,
@@ -190,9 +185,7 @@ export class TimesheetCyclePage extends PageBase {
 		let ids = this.selectedItems.filter((d) => d.IDDetail).map((i) => i.IDDetail);
 		if (!this.pageConfig.canApprove || !this.pageConfig.ShowDisapprove || this.submitAttempt) return;
 		this.env
-			.actionConfirm('disapprove', ids.length, this.item?.Name, this.pageConfig.pageTitle, () =>
-				this.timesheetCycleService.cancel(ids)
-			)
+			.actionConfirm('disapprove', ids.length, this.item?.Name, this.pageConfig.pageTitle, () => this.timesheetCycleService.cancel(ids))
 			.then((_) => {
 				this.env.publishEvent({
 					Code: this.pageConfig.pageName,
@@ -299,7 +292,7 @@ export class TimesheetCyclePage extends PageBase {
 		let parents = this.selectedItems.filter((d) => !d.IDParent);
 		let children = this.selectedItems.filter((d) => d.IDParent && parents.map((i) => i.Id).includes(d.IDParent));
 		let notParent = [...this.selectedItems.filter((d) => d.IDParent && !children.map((d) => d.Id).includes(d.Id))];
-		notParent.forEach((d=> d.Id = d.IDDetail));
+		notParent.forEach((d) => (d.Id = d.IDDetail));
 		let provider = parents.length > 0 && notParent.length == 0 ? this.pageProvider : parents.length == 0 && notParent.length > 0 ? this.pageDetailProvider : null;
 		let itemsDelete = [...parents, ...notParent];
 		if (this.pageConfig.ShowDelete) {
@@ -322,7 +315,8 @@ export class TimesheetCyclePage extends PageBase {
 							this.env.showMessage('DELETE_RESULT_SUCCESS', 'success');
 							this.env.publishEvent({ Code: publishEventCode });
 						});
-					}).catch((err: any) => {
+					})
+					.catch((err: any) => {
 						if (err != 'User abort action') this.env.showMessage('DELETE_RESULT_FAIL', 'danger');
 						console.log(err);
 					});

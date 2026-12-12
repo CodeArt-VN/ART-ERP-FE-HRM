@@ -7,11 +7,13 @@
 			<ng-template>
 				<ion-content scroll-y="false">
 					<ion-list lines="none">
-						<ion-item lines="full" class="clickable" *ngFor="let g of HRPolicyTypeList" (click)="isOpenAddNewPopover=false; HRPolicyTypeClick(g)">
+						@for (g of HRPolicyTypeList; track g) {
+						<ion-item lines="full" class="clickable" (click)="isOpenAddNewPopover=false; HRPolicyTypeClick(g)">
 							<ion-icon aria-hidden="true" [name]="g.Icon || 'layers'" slot="start"></ion-icon>
 							<ion-label [title]="g.Id">{{g.Name | translate}}</ion-label>
 							<!-- <ion-reorder slot="end"></ion-reorder> -->
 						</ion-item>
+						}
 					</ion-list>
 				</ion-content>
 			</ng-template>
@@ -43,12 +45,15 @@
 			<datatable-column class="col-id" name="#" property="Id" [navLink]="pageConfig.pageName"></datatable-column>
 			<datatable-column class="col-name" name="Requester" property="Id">
 				<ng-template let-i="row" datatable-cell-template>
-					<ion-avatar *ngIf="i._Requester" class="avatar" slot="start" [title]="i._Requester.FullName">
+					@if (i._Requester) {
+					<ion-avatar class="avatar" slot="start" [title]="i._Requester.FullName">
 						<ion-img #img [src]="imgPath + i._Requester.Code + '.jpg'" (ionError)="img.src = 'assets/avartar-empty.jpg'"></ion-img>
 					</ion-avatar>
-					<div *ngIf="i._Requester">
+					} @if (i._Requester) {
+					<div>
 						<span class="bold">{{i._Requester.FullName}}</span>
 					</div>
+					}
 				</ng-template>
 			</datatable-column>
 			<datatable-column class="col-date" format="yyyy-MM-dd" name="Effective date" property="DecisionEffectiveDate" filterControlType="date"></datatable-column>
@@ -57,7 +62,9 @@
 			<datatable-column class="col-custom" name="Employee policy" property="Id">
 				<ng-template let-i="row" datatable-cell-template>
 					<span class="sp-custom">{{'Employee policy' | translate}}:&nbsp;</span>
-					<span *ngIf="i._PolEmployee">{{i._PolEmployee.Name}}</span>
+					@if (i._PolEmployee) {
+					<span>{{i._PolEmployee.Name}}</span>
+					}
 				</ng-template>
 			</datatable-column>
 

@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Location } from '@angular/common';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 
 import { SortConfig } from 'src/app/interfaces/options-interface';
 import { PageBase } from 'src/app/page-base';
@@ -11,10 +11,10 @@ import { BRA_BranchProvider, HRM_LeaveTypeProvider } from 'src/app/services/stat
 	selector: 'app-leave-type',
 	templateUrl: 'leave-type.page.html',
 	styleUrls: ['leave-type.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class LeaveTypePage extends PageBase {
-
 	constructor(
 		public pageProvider: HRM_LeaveTypeProvider,
 
@@ -36,6 +36,4 @@ export class LeaveTypePage extends PageBase {
 		//this.pageConfig.pageIcon = 'flash-outline';
 		super.preLoadData(event);
 	}
-
-	
 }

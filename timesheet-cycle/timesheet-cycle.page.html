@@ -34,23 +34,19 @@
 					<span (click)="toggleRowAll()">{{'Name' | translate}}</span>
 				</ng-template>
 				<ng-template let-i="row" datatable-cell-template>
-					<ng-container *ngFor="let w of i.levels; let k = index;"><span class="spacing" *ngIf="k>0"></span></ng-container>
-					<ion-icon
-						(click)="toggleRow(items, i, true);"
-						class="min-btn clickable"
-						[name]="!i.showdetail? 'chevron-forward-outline':'chevron-down-outline'"
-						*ngIf="i.HasChild"
-					></ion-icon>
-					<ion-icon class="min-btn clickable" [name]="''" *ngIf="!i.HasChild"></ion-icon>
-					<ng-container *ngIf="!i.IDParent ">
-						<ion-text *ngIf="i.HasChild && !i.IDParent" (click)="showModal(i);" class="clickable" [ngClass]="i.HasChild? ('bold ') : ('')" [color]="i.Color"
-							>{{i.Name | translate}}</ion-text
-						>
-						<ion-text *ngIf="!i.HasChild" (click)="showModal( i);" class="clickable" [ngClass]="i.HasChild? ('bold ') : ('')" [color]="i.Color"
-							>{{i.Name | translate}}</ion-text
-						>
-					</ng-container>
-					<ion-text *ngIf="i.IDParent" (click)="navTo(i)">{{i.Name | translate}}</ion-text>
+					@for (w of i.levels; track w; let k = $index) { @if (k>0) {
+					<span class="spacing"></span>
+					} } @if (i.HasChild) {
+					<ion-icon (click)="toggleRow(items, i, true);" class="min-btn clickable" [name]="!i.showdetail? 'chevron-forward-outline':'chevron-down-outline'"></ion-icon>
+					} @if (!i.HasChild) {
+					<ion-icon class="min-btn clickable" [name]="''"></ion-icon>
+					} @if (!i.IDParent ) { @if (i.HasChild && !i.IDParent) {
+					<ion-text (click)="showModal(i);" class="clickable" [ngClass]="i.HasChild? ('bold ') : ('')" [color]="i.Color">{{i.Name | translate}}</ion-text>
+					} @if (!i.HasChild) {
+					<ion-text (click)="showModal( i);" class="clickable" [ngClass]="i.HasChild? ('bold ') : ('')" [color]="i.Color">{{i.Name | translate}}</ion-text>
+					} } @if (i.IDParent) {
+					<ion-text (click)="navTo(i)">{{i.Name | translate}}</ion-text>
+					}
 				</ng-template>
 				<!-- <ng-template let-i="row" datatable-cell-template> {{i._Timesheet.TimesheetName | translate}} </ng-template> -->
 			</datatable-column>
@@ -67,7 +63,9 @@
 				filterBindLabel="Name"
 			>
 				<ng-template let-i="row" datatable-cell-template>
-					<ion-badge *ngIf="i.IDParent" [color]="i.StatusColor" [title]="i.StatusText"> {{i.StatusText | translate}} </ion-badge>
+					@if (i.IDParent) {
+					<ion-badge [color]="i.StatusColor" [title]="i.StatusText"> {{i.StatusText | translate}} </ion-badge>
+					}
 				</ng-template>
 			</datatable-column>
 		</app-data-table>

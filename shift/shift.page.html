@@ -2,17 +2,23 @@
 	<app-toolbar [page]="this"></app-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" appScrollbarTheme class="left scrollx" [ngClass]="{withFeature: pageConfig.isShowFeature}"
-	forceOverscroll="false">
-
-
+<ion-content [fullscreen]="true" appScrollbarTheme class="left scrollx" [ngClass]="{withFeature: pageConfig.isShowFeature}" forceOverscroll="false">
 	<app-page-title class="ion-padding safe-max-width" [pageConfig]="pageConfig"></app-page-title>
 
 	<div class="safe-max-width">
-		<app-data-table class="box-shadow responsive" [rows]="items" [trackBy]="'Id'" [(selectedRows)]="selectedItems"
-			[showSpinner]="pageConfig.showSpinner" [showFilter]="pageConfig.isShowSearch" [(query)]="query"
-			(dataInfinite)="loadData($event)" (filter)="onDatatableFilter($event)" (sort)="onSort($event)"
-			(selectedRowsChange)="showCommandBySelectedRows($event)">
+		<app-data-table
+			class="box-shadow responsive"
+			[rows]="items"
+			[trackBy]="'Id'"
+			[(selectedRows)]="selectedItems"
+			[showSpinner]="pageConfig.showSpinner"
+			[showFilter]="pageConfig.isShowSearch"
+			[(query)]="query"
+			(dataInfinite)="loadData($event)"
+			(filter)="onDatatableFilter($event)"
+			(sort)="onSort($event)"
+			(selectedRowsChange)="showCommandBySelectedRows($event)"
+		>
 			<datatable-column [checkbox]="true" name=""></datatable-column>
 			<datatable-column class="col-id" name="#" property="Id" [navLink]="pageConfig.pageName"></datatable-column>
 			<datatable-column class="col-name" name="Name" property="Name">
@@ -28,9 +34,7 @@
 					</div>
 				</ng-template>
 			</datatable-column>
-			<datatable-column class="col-code" name="Shift type" property="Type">
-
-			</datatable-column>
+			<datatable-column class="col-code" name="Shift type" property="Type"> </datatable-column>
 			<datatable-column class="col-custom" name="Standard working days" property="StdPoint">
 				<ng-template let-i="row" datatable-cell-template>
 					<span class="sp-custom">{{'Standard working days' | translate}}:</span>
@@ -38,10 +42,8 @@
 				</ng-template>
 			</datatable-column>
 
-			<datatable-column class="col-date" filterControlType="date" name="Starting time" property="Start">
-			</datatable-column>
-			<datatable-column class="col-date" filterControlType="date" name="Finishing time" property="End">
-			</datatable-column>
+			<datatable-column class="col-date" filterControlType="date" name="Starting time" property="Start"> </datatable-column>
+			<datatable-column class="col-date" filterControlType="date" name="Finishing time" property="End"> </datatable-column>
 
 			<datatable-column class="col-custom" name="Breaks" property="Breaks">
 				<ng-template let-i="row" datatable-cell-template>
@@ -49,7 +51,6 @@
 					<span>{{i.Breaks}}</span>
 				</ng-template>
 			</datatable-column>
-
 
 			<datatable-column class="col-custom" name="Earliest shift starting time" property="EarliestCheckIn">
 				<ng-template let-i="row" datatable-cell-template>
@@ -79,12 +80,11 @@
 
 			<datatable-column class="col-icon" name="IsOvernightShift" property="IsOvernightShift">
 				<ng-template let-i="row" datatable-cell-template>
-					<ion-icon *ngIf="i.IsOvernightShift" [name]="i.Icon || 'moon'" [color]="i.Color || 'purple'"
-						slot="start"></ion-icon>
+					@if (i.IsOvernightShift) {
+					<ion-icon [name]="i.Icon || 'moon'" [color]="i.Color || 'purple'" slot="start"></ion-icon>
+					}
 				</ng-template>
 			</datatable-column>
-
-
 		</app-data-table>
 	</div>
 

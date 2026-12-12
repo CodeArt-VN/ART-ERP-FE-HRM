@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { IonicModule } from '@ionic/angular';
+import { IonicModule } from '@ionic/angular/lazy';
 import { CommonModule } from '@angular/common';
 import { ShareModule } from 'src/app/share.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';

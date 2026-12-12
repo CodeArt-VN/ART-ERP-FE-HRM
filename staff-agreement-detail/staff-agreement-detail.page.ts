@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef, ViewChild } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, ModalController, PopoverController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -21,6 +21,7 @@ import { lib } from 'src/app/services/static/global-functions';
 	selector: 'app-staff-agreement-detail',
 	templateUrl: './staff-agreement-detail.page.html',
 	styleUrls: ['./staff-agreement-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffAgreementDetailPage extends PageBase {
@@ -272,7 +273,8 @@ export class StaffAgreementDetailPage extends PageBase {
 									Ids: [this.id],
 									Status: Status,
 								};
-								this.pageProvider.changeStatus(postDTO)
+								this.pageProvider
+									.changeStatus(postDTO)
 									.then((savedItem: any) => {
 										if (publishEventCode) {
 											this.env.publishEvent({

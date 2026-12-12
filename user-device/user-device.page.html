@@ -22,17 +22,12 @@
 			<datatable-column [checkbox]="true" name=""></datatable-column>
 			<datatable-column class="col-id" name="#" property="Id" [navLink]="pageConfig.pageName"></datatable-column>
 			<datatable-column class="col-code" name="Staff" property="IDStaff" [navLink]="pageConfig.pageName">
-				<ng-template let-i="row" datatable-cell-template>
-					{{i.Staff?.FullName}}
-				</ng-template>
+				<ng-template let-i="row" datatable-cell-template> {{i.Staff?.FullName}} </ng-template>
 			</datatable-column>
 			<datatable-column class="col-name" name="Equipment Name" property="Name" [navLink]="pageConfig.pageName"></datatable-column>
 			<datatable-column class="col-id" name="CanCheckIn" property="IsAllowCheckIn">
 				<ng-template datatable-filter-template>
-					<div
-						class="col-id cell cell-btn"
-						(click)="query.IsAllowCheckIn=query.IsAllowCheckIn===true?false:(query.IsAllowCheckIn===false? '': true); refresh()"
-					>
+					<div class="col-id cell cell-btn" (click)="query.IsAllowCheckIn=query.IsAllowCheckIn===true?false:(query.IsAllowCheckIn===false? '': true); refresh()">
 						<ion-icon
 							class="min-btn"
 							[name]="query.IsAllowCheckIn===true?'checkmark-outline':(query.IsAllowCheckIn===false?'ban-outline':'checkmark-done-outline')"
@@ -40,7 +35,9 @@
 					</div>
 				</ng-template>
 				<ng-template let-i="row" datatable-cell-template>
-					<ion-icon class="min-btn" *ngIf="i.IsAllowCheckIn" name="checkmark"></ion-icon>
+					@if (i.IsAllowCheckIn) {
+					<ion-icon class="min-btn" name="checkmark"></ion-icon>
+					}
 				</ng-template>
 			</datatable-column>
 		</app-data-table>

@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { HRM_TimesheetCycleDetailProvider, HRM_TimesheetCycleProvider, HRM_TimesheetProvider } from 'src/app/services/static/services.service';
@@ -13,6 +13,7 @@ import { NavigationExtras } from '@angular/router';
 	selector: 'app-timesheet-record',
 	templateUrl: 'timesheet-record.page.html',
 	styleUrls: ['timesheet-record.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class TimesheetRecordPage extends PageBase {
@@ -76,7 +77,7 @@ export class TimesheetRecordPage extends PageBase {
 		// 		Cycle: i,
 		// 	},
 		// };
-		this.nav('/timesheet-record/' +  i.IDParent + '/' + i.IDTimesheet, 'forward');
+		this.nav('/timesheet-record/' + i.IDParent + '/' + i.IDTimesheet, 'forward');
 	}
 
 	async showModal(i) {
@@ -126,9 +127,7 @@ export class TimesheetRecordPage extends PageBase {
 		if (!this.pageConfig.canSubmit || !this.pageConfig.ShowSubmit || this.submitAttempt) return;
 
 		this.env
-			.actionConfirm('submit', ids.length, this.item?.Name, this.pageConfig.pageTitle, () =>
-				this.timesheetCycleService.submit(ids)
-			)
+			.actionConfirm('submit', ids.length, this.item?.Name, this.pageConfig.pageTitle, () => this.timesheetCycleService.submit(ids))
 			.then((_) => {
 				this.env.publishEvent({
 					Code: this.pageConfig.pageName,
@@ -147,9 +146,7 @@ export class TimesheetRecordPage extends PageBase {
 		let ids = this.selectedItems.filter((d) => d.IDDetail).map((i) => i.IDDetail);
 		if (!this.pageConfig.canApprove || !this.pageConfig.ShowApprove || this.submitAttempt) return;
 		this.env
-			.actionConfirm('approve', ids.length, this.item?.Name, this.pageConfig.pageTitle, () =>
-				this.timesheetCycleService.approve(ids)
-			)
+			.actionConfirm('approve', ids.length, this.item?.Name, this.pageConfig.pageTitle, () => this.timesheetCycleService.approve(ids))
 			.then((_) => {
 				this.env.publishEvent({
 					Code: this.pageConfig.pageName,
@@ -168,9 +165,7 @@ export class TimesheetRecordPage extends PageBase {
 		let ids = this.selectedItems.filter((d) => d.IDDetail).map((i) => i.IDDetail);
 		if (!this.pageConfig.canApprove || !this.pageConfig.ShowDisapprove || this.submitAttempt) return;
 		this.env
-			.actionConfirm('disapprove', ids.length, this.item?.Name, this.pageConfig.pageTitle, () =>
-				this.timesheetCycleService.disapprove(ids)
-			)
+			.actionConfirm('disapprove', ids.length, this.item?.Name, this.pageConfig.pageTitle, () => this.timesheetCycleService.disapprove(ids))
 			.then((_) => {
 				this.env.publishEvent({
 					Code: this.pageConfig.pageName,
@@ -188,9 +183,7 @@ export class TimesheetRecordPage extends PageBase {
 		let ids = this.selectedItems.filter((d) => d.IDDetail).map((i) => i.IDDetail);
 		if (!this.pageConfig.canApprove || !this.pageConfig.ShowDisapprove || this.submitAttempt) return;
 		this.env
-			.actionConfirm('disapprove', ids.length, this.item?.Name, this.pageConfig.pageTitle, () =>
-				this.timesheetCycleService.cancel(ids)
-			)
+			.actionConfirm('disapprove', ids.length, this.item?.Name, this.pageConfig.pageTitle, () => this.timesheetCycleService.cancel(ids))
 			.then((_) => {
 				this.env.publishEvent({
 					Code: this.pageConfig.pageName,

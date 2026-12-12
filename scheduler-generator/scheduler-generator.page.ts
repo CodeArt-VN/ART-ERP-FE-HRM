@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef, Type } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController, NavParams } from '@ionic/angular';
+import { Component, ChangeDetectorRef, Type, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, ModalController, NavParams } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -11,6 +11,7 @@ import { lib } from 'src/app/services/static/global-functions';
 	selector: 'app-scheduler-generator',
 	templateUrl: './scheduler-generator.page.html',
 	styleUrls: ['./scheduler-generator.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class SchedulerGeneratorPage extends PageBase {
@@ -104,7 +105,7 @@ export class SchedulerGeneratorPage extends PageBase {
 
 	loadedData(event?: any, ignoredFromGroup?: boolean): void {
 		super.loadedData();
-		if(!this.item?.Id) this.formGroup.controls.Type.markAsDirty();
+		if (!this.item?.Id) this.formGroup.controls.Type.markAsDirty();
 		if (!this.pageConfig.canEditPassDay) {
 			let d1 = lib.dateFormat(this.navParams.data.FromDate);
 			let d2 = lib.dateFormat(this.navParams.data.currentDate);
@@ -155,22 +156,22 @@ export class SchedulerGeneratorPage extends PageBase {
 			this.formGroup.controls.IsBookLunchCatering.setValue(false);
 			this.formGroup.controls.IsBookBreakfastCatering.setValue(false);
 			this.formGroup.controls.IsBookDinnerCatering.setValue(false);
-			this.formGroup.controls.IsBookDinnerCatering.markAsDirty()
+			this.formGroup.controls.IsBookDinnerCatering.markAsDirty();
 			this.formGroup.controls.IsBookLunchCatering.markAsDirty();
 			this.formGroup.controls.IsBookBreakfastCatering.markAsDirty();
 		}
 	}
 
-	segmentChanged(event){
+	segmentChanged(event) {
 		this.segmentView = event.detail.value;
 		this.formGroup.controls.Type.setValue(this.segmentView);
 		this.formGroup.controls.Type.markAsDirty();
-		if(this.segmentView == 'Shift'){
+		if (this.segmentView == 'Shift') {
 			this.formGroup.controls.TimeOffType.setValue(null);
 			this.formGroup.controls.TimeOffType.markAsPristine();
 			this.formGroup.controls.Type.setValue('Shift');
 			this.formGroup.controls.Type.markAsDirty();
-		}else{
+		} else {
 			this.formGroup.controls.Type.setValue('TimeOff');
 			this.formGroup.controls.Type.markAsDirty();
 			this.formGroup.controls.IDShift.setValue(null);

@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { BRA_BranchProvider, HRM_StaffProvider } from 'src/app/services/static/services.service';
@@ -16,6 +16,7 @@ import { StaffAdvanceExportModalComponent } from 'src/app/modals/staff-advance-e
 	selector: 'app-staff',
 	templateUrl: 'staff.page.html',
 	styleUrls: ['staff.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffPage extends PageBase {

@@ -1,8 +1,7 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { er } from '@fullcalendar/core/internal-common';
-import { AlertController, LoadingController, NavController } from '@ionic/angular';
+import { AlertController, LoadingController, NavController } from '@ionic/angular/lazy';
 import { concat, of, Subject } from 'rxjs';
 import { catchError, distinctUntilChanged, switchMap, tap } from 'rxjs/operators';
 import { HRM_StaffIdentityCardAndPIT } from 'src/app/models/model-list-interface';
@@ -15,6 +14,7 @@ import { HRM_StaffIdentityCardAndPITService } from '../../../../.services/hrm-st
 	selector: 'app-staff-personnel-identity-card-and-PIT',
 	templateUrl: './staff-personnel-identity-card-and-PIT.component.html',
 	styleUrls: ['./staff-personnel-identity-card-and-PIT.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffPersonnelIdentityCardAndPITComponent extends PageBase {
@@ -122,10 +122,8 @@ export class StaffPersonnelIdentityCardAndPITComponent extends PageBase {
 	}
 
 	active(id) {
-		this.pageProvider
-			.activate(parseInt(id, 10))
-			.then((resp) => {
-				this.refresh();
-			});
+		this.pageProvider.activate(parseInt(id, 10)).then((resp) => {
+			this.refresh();
+		});
 	}
 }

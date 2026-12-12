@@ -1,14 +1,21 @@
-<ion-header class="point-header" *ngIf="item">
+@if (item) {
+<ion-header class="point-header">
 	<div class="point-stripe" [style.background]="accentColor"></div>
 	<ion-toolbar class="point-toolbar">
 		<div class="point-head">
 			<div class="point-head-top">
 				<div class="point-who">
-					<div class="point-name" *ngIf="staffName">{{ staffName }}</div>
+					@if (staffName) {
+					<div class="point-name">{{ staffName }}</div>
+					}
 					<div class="point-meta">
-						<span class="point-chip" *ngIf="item.WorkingDate">{{ item.WorkingDate }}</span>
-						<span class="point-chip" *ngIf="staffCode">{{ staffCode }}</span>
-						<span class="point-chip" *ngIf="staffJob">{{ staffJob }}</span>
+						@if (item.WorkingDate) {
+						<span class="point-chip">{{ item.WorkingDate }}</span>
+						} @if (staffCode) {
+						<span class="point-chip">{{ staffCode }}</span>
+						} @if (staffJob) {
+						<span class="point-chip">{{ staffJob }}</span>
+						}
 					</div>
 				</div>
 				<ion-button fill="clear" color="medium" class="point-close" [title]="'Close' | translate" (click)="closeModal()">
@@ -22,9 +29,11 @@
 		</div>
 	</ion-toolbar>
 </ion-header>
+}
 
 <ion-content appScrollbarTheme>
-	<div class="point-body" *ngIf="item">
+	@if (item) {
+	<div class="point-body">
 		<section class="point-section">
 			<h3>{{ 'Shifts allocation' | translate }}</h3>
 			<div class="field-grid">
@@ -35,39 +44,53 @@
 				<div class="field">
 					<span class="label">{{ 'Shift allocation' | translate }}</span>
 					<span class="value">
-						<ion-text [color]="item.Shift?.Color">{{ item.Shift?.Name }}</ion-text>
-						<small *ngIf="item.Shift?.Start && item.Shift?.End">{{ item.Shift.Start }}→{{ item.Shift.End }}</small>
-						<small class="shift-detail" *ngIf="item.Shift?.Detail">{{ item.Shift.Detail }}</small>
+						<ion-text [color]="$safeNavigationMigration(item.Shift?.Color)">{{ item.Shift?.Name }}</ion-text>
+						@if (item.Shift?.Start && item.Shift?.End) {
+						<small>{{ item.Shift.Start }}→{{ item.Shift.End }}</small>
+						} @if (item.Shift?.Detail) {
+						<small class="shift-detail">{{ item.Shift.Detail }}</small>
+						}
 					</span>
 				</div>
 			</div>
 		</section>
-
-		<section class="point-section" *ngIf="!pageConfig.showSpinner">
+		@if (!pageConfig.showSpinner) {
+		<section class="point-section">
 			<h3>{{ 'Record working hours' | translate }}</h3>
-			<div class="log-empty" *ngIf="!TimesheetLogList.length && !isShowCreateCheckin">
+			@if (!TimesheetLogList.length && !isShowCreateCheckin) {
+			<div class="log-empty">
 				<span class="log-none">{{ 'Không có' | translate }}</span>
-				<ion-button *ngIf="canCreateCheckinLog" size="small" (click)="isShowCreateCheckin = true" class="ion-no-margin">
+				@if (canCreateCheckinLog) {
+				<ion-button size="small" (click)="isShowCreateCheckin = true" class="ion-no-margin">
 					<ion-icon slot="start" name="add-circle-outline"></ion-icon>
 					{{ 'Add checkin log' | translate }}
 				</ion-button>
+				}
 			</div>
-			<div class="log-list" *ngIf="TimesheetLogList.length">
-				<div class="log-row" *ngFor="let i of TimesheetLogList; trackBy: trackLog">
-					<ion-text *ngIf="!i.IsValidLog" color="danger">
+			} @if (TimesheetLogList.length) {
+			<div class="log-list">
+				@for (i of TimesheetLogList; track trackLog($index, i)) {
+				<div class="log-row">
+					@if (!i.IsValidLog) {
+					<ion-text color="danger">
 						{{ i.LogTime | date: 'dd/MM/yyyy HH:mm' }}
 						<ion-icon name="alert-circle-outline"></ion-icon>
 					</ion-text>
-					<ion-text *ngIf="i.IsValidLog">{{ i.LogTime | date: 'dd/MM/yyyy HH:mm' }}</ion-text>
+					} @if (i.IsValidLog) {
+					<ion-text>{{ i.LogTime | date: 'dd/MM/yyyy HH:mm' }}</ion-text>
+					}
 				</div>
+				}
 			</div>
-			<div class="point-add" *ngIf="canCreateCheckinLog && !isShowCreateCheckin && TimesheetLogList.length > 0">
+			} @if (canCreateCheckinLog && !isShowCreateCheckin && TimesheetLogList.length > 0) {
+			<div class="point-add">
 				<ion-button fill="clear" size="small" (click)="isShowCreateCheckin = true">
 					<ion-icon slot="start" name="add-circle-outline"></ion-icon>
 					{{ 'Add checkin log' | translate }}
 				</ion-button>
 			</div>
-			<div class="point-checkin" *ngIf="canCreateCheckinLog && isShowCreateCheckin">
+			} @if (canCreateCheckinLog && isShowCreateCheckin) {
+			<div class="point-checkin">
 				<app-form-control
 					(change)="changeOffice()"
 					[field]="{ id: 'IDOffice', label: 'Location', type: 'ng-select', bindLabel: 'Name', bindValue: 'Id', dataSource: officeList, form: formGroup }"
@@ -82,35 +105,50 @@
 					<ion-button [disabled]="!formGroup.dirty && !formGroup.valid" (click)="submitCheckin()">{{ 'Save options' | translate }}</ion-button>
 				</div>
 			</div>
+			}
 		</section>
-
+		}
 		<section class="point-section">
 			<h3>{{ 'Timesheet calculation' | translate }}</h3>
 			<div class="field-grid">
-				<div class="field" *ngIf="calcFields.showWindow">
+				@if (calcFields.showWindow) {
+				<div class="field">
 					<span class="label">{{ 'Working hours counting start' | translate }}</span>
 					<span class="value">{{ item.StdTimeIn }}</span>
 				</div>
-				<div class="field" *ngIf="calcFields.showWindow">
+				} @if (calcFields.showWindow) {
+				<div class="field">
 					<span class="label">{{ 'Working hours counting end' | translate }}</span>
 					<span class="value">{{ item.StdTimeOut }}</span>
 				</div>
+				}
 				<div class="field">
 					<span class="label">{{ 'Break-time' | translate }}</span>
-					<span class="value">{{ calcFields.breaks }} <small *ngIf="calcFields.breaks !== '' && calcFields.breaks != null">{{ 'Minutes' | translate }}</small></span>
+					<span class="value"
+						>{{ calcFields.breaks }} @if (calcFields.breaks !== '' && calcFields.breaks != null) {
+						<small>{{ 'Minutes' | translate }}</small>
+						}</span
+					>
 				</div>
 				<div class="field">
 					<span class="label">{{ 'Working time' | translate }}</span>
-					<span class="value">{{ calcFields.minutes }} <small *ngIf="calcFields.minutes !== '' && calcFields.minutes != null">{{ 'Minutes' | translate }}</small></span>
+					<span class="value"
+						>{{ calcFields.minutes }} @if (calcFields.minutes !== '' && calcFields.minutes != null) {
+						<small>{{ 'Minutes' | translate }}</small>
+						}</span
+					>
 				</div>
 				<div class="field point">
 					<span class="label">{{ 'Timesheet calculation' | translate }}</span>
 					<span class="value">
 						<ion-text [color]="item.Color">{{ pointLabel }}</ion-text>
-						<small *ngIf="item.Point">{{ 'Work day' | translate }}</small>
+						@if (item.Point) {
+						<small>{{ 'Work day' | translate }}</small>
+						}
 					</span>
 				</div>
 			</div>
 		</section>
 	</div>
+	}
 </ion-content>

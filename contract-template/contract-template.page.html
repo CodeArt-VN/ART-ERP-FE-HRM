@@ -1,7 +1,8 @@
 <ion-header [translucent]="true">
 	<app-toolbar [page]="this"></app-toolbar>
-</ion-header>	
-<ion-content [fullscreen]="true" appScrollbarTheme class="left scrollx" forceOverscroll="false" *ngIf="!pageConfig.showSpinner">
+</ion-header>
+@if (!pageConfig.showSpinner) {
+<ion-content [fullscreen]="true" appScrollbarTheme class="left scrollx" forceOverscroll="false">
 	<app-page-title class="ion-padding safe-max-width" [pageConfig]="pageConfig"></app-page-title>
 	<div class="safe-max-width">
 		<app-data-table
@@ -35,13 +36,12 @@
 					<span>{{i._PolInsurance?.Name}}</span>
 				</ng-template>
 			</datatable-column>
-
-
 			<!-- <datatable-column class="col-status" name="Status" property="Status" filterControlType="ng-select" [filterDataSource]="statusList">
-				<ng-template let-i="row" datatable-cell-template>
-					<ion-badge [color]="i._Status?.Color" [title]="i._Status?.Name"> {{i._Status?.Name | translate}} </ion-badge>
-				</ng-template>
-			</datatable-column> -->
+        <ng-template let-i="row" datatable-cell-template>
+          <ion-badge [color]="i._Status?.Color" [title]="i._Status?.Name"> {{i._Status?.Name | translate}} </ion-badge>
+        </ng-template>
+      </datatable-column> -->
 		</app-data-table>
 	</div>
 </ion-content>
+}

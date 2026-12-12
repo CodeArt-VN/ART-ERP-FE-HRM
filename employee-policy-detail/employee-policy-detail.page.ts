@@ -1,24 +1,19 @@
-import { Component, ChangeDetectorRef, ViewChildren, QueryList, ElementRef } from '@angular/core';
-import { NavController, LoadingController, AlertController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ViewChildren, QueryList, ElementRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
-import {
-	BRA_BranchProvider,
-	HRM_PolBenefitProvider,
-	HRM_PolEmployeeProvider,
-	HRM_UDFProvider,
-} from 'src/app/services/static/services.service';
+import { BRA_BranchProvider, HRM_PolBenefitProvider, HRM_PolEmployeeProvider, HRM_UDFProvider } from 'src/app/services/static/services.service';
 import { FormBuilder, Validators, FormControl, FormGroup, FormArray } from '@angular/forms';
 import { CommonService } from 'src/app/services/core/common.service';
 import { DynamicScriptLoaderService } from 'src/app/services/custom/custom.service';
 import { lib } from 'src/app/services/static/global-functions';
 
-
 @Component({
 	selector: 'app-employee-policy-detail',
 	templateUrl: './employee-policy-detail.page.html',
 	styleUrls: ['./employee-policy-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class EmployeePolicyDetaillPage extends PageBase {

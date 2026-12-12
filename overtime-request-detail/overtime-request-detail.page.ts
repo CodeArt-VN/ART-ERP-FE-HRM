@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, NavParams, LoadingController, AlertController, ModalController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, NavParams, LoadingController, AlertController, ModalController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -10,6 +10,7 @@ import { HRM_StaffOvertimeRequestProvider, HRM_StaffTimesheetEnrollmentProvider,
 	selector: 'app-overtime-request-detail',
 	templateUrl: './overtime-request-detail.page.html',
 	styleUrls: ['./overtime-request-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class OvertimeRequestDetailPage extends PageBase {
@@ -253,27 +254,27 @@ export class OvertimeRequestDetailPage extends PageBase {
 			if (Array.isArray(savedItem)) {
 				// xử lý error
 				let message = '';
-					for (let i = 0; i < savedItem.length && i <= 5; i++)
-						if (i == 5) message += '<br> Còn nữa...';
-						else {
-							const e = savedItem[i];
-							message += '<br> ' + e.Id + '. Tại dòng ' + e.Line + ': ' + e.Message;
-						}
-					this.env
-						.showPrompt(
-							{
-								code: '{value} error(s) during import: {value1}',
-								value: { value: savedItem.length, value1: message },
-							},
-							'Do you want to review the items with errors?',
-							'Data import error'
-						).then(()=>{
-							this.formGroup.get('IsForceSave').setValue(true);
-							this.formGroup.get('IsForceSave').markAsDirty();
-							this.submitAttempt = false;
-							this.saveChange();
-						})
-						
+				for (let i = 0; i < savedItem.length && i <= 5; i++)
+					if (i == 5) message += '<br> Còn nữa...';
+					else {
+						const e = savedItem[i];
+						message += '<br> ' + e.Id + '. Tại dòng ' + e.Line + ': ' + e.Message;
+					}
+				this.env
+					.showPrompt(
+						{
+							code: '{value} error(s) during import: {value1}',
+							value: { value: savedItem.length, value1: message },
+						},
+						'Do you want to review the items with errors?',
+						'Data import error'
+					)
+					.then(() => {
+						this.formGroup.get('IsForceSave').setValue(true);
+						this.formGroup.get('IsForceSave').markAsDirty();
+						this.submitAttempt = false;
+						this.saveChange();
+					});
 			} else {
 				if (form.controls.Id && savedItem.Id && form.controls.Id.value != savedItem.Id) form.controls.Id.setValue(savedItem.Id);
 

@@ -33,11 +33,17 @@
 				</ion-avatar>
 				<div class="staff-text">
 					<span>
-						<small *ngIf="i._Staff.Code"> <ion-text color="primary"> {{i._Staff.Code}} </ion-text> </small>
+						@if (i._Staff.Code) {
+						<small> <ion-text color="primary"> {{i._Staff.Code}} </ion-text> </small>
+						}
 						<span class="bold">{{i._Staff.FullName}}</span>
 					</span>
 
-					<small> <app-branch-breadcrumbs *ngIf="jobTitleId(i._Staff) as id" [Id]="id" [Items]="env.jobTitleList"></app-branch-breadcrumbs></small>
+					<small>
+						@if (jobTitleId(i._Staff); as id) {
+						<app-branch-breadcrumbs [Id]="id" [Items]="env.jobTitleList"></app-branch-breadcrumbs>
+						}</small
+					>
 				</div>
 			</ng-template>
 		</datatable-column>
@@ -45,7 +51,9 @@
 			<ng-template let-i="row" datatable-cell-template>
 				<div class="log-note">
 					<span class="log-time">{{ i.LogTime | date: 'yyyy-MM-dd HH:mm:ss' }}</span>
-					<span class="log-remark" *ngIf="i.Remark">{{ i.Remark }}</span>
+					@if (i.Remark) {
+					<span class="log-remark">{{ i.Remark }}</span>
+					}
 				</div>
 			</ng-template>
 		</datatable-column>

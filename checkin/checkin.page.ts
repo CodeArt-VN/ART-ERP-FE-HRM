@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { HRM_TimesheetLogProvider, OST_OfficeGateProvider, SYS_UserDeviceProvider } from 'src/app/services/static/services.service';
@@ -17,6 +17,7 @@ import { ScanCheckinModalPage } from '../scan-checkin-modal/scan-checkin-modal.p
 	selector: 'app-checkin',
 	templateUrl: 'checkin.page.html',
 	styleUrls: ['checkin.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class CheckinPage extends PageBase {
@@ -64,12 +65,10 @@ export class CheckinPage extends PageBase {
 			super.preLoadData(event);
 		});
 
-		this.applicationUserService
-			.getMyIP()
-			.then((resp: any) => {
-				this.myIP = resp;
-				console.log(this.myIP);
-			});
+		this.applicationUserService.getMyIP().then((resp: any) => {
+			this.myIP = resp;
+			console.log(this.myIP);
+		});
 	}
 
 	loadedData(event?: any, ignoredFromGroup?: boolean): void {
@@ -105,7 +104,7 @@ export class CheckinPage extends PageBase {
 
 		await modal.present();
 		const { data } = await modal.onWillDismiss();
-		if(!data) return;
+		if (!data) return;
 		this.refresh(null);
 	}
 

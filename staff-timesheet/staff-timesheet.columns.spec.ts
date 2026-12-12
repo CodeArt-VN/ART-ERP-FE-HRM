@@ -258,23 +258,23 @@ describe('formatTimesheetDate', () => {
 
 describe('staffTimesheetColumnIsDate', () => {
 	it('uses the date datatype and leaves text and datetime alone', () => {
-		expect(staffTimesheetColumnIsDate({ Code: 'Day', DataType: 'date' })).toBe(true);
-		expect(staffTimesheetColumnIsDate({ Code: 'Id', DataType: 'text' }, ['2026-09-24'])).toBe(false);
-		expect(staffTimesheetColumnIsDate({ Code: 'In', DataType: 'datetime' })).toBe(false);
+		expect(staffTimesheetColumnIsDate({ Code: 'Day', Name: 'Day', DataType: 'date' })).toBe(true);
+		expect(staffTimesheetColumnIsDate({ Code: 'Id', Name: 'Id', DataType: 'text' }, ['2026-09-24'])).toBe(false);
+		expect(staffTimesheetColumnIsDate({ Code: 'In', Name: 'In', DataType: 'datetime' })).toBe(false);
 	});
 });
 describe('staffTimesheetColumnIsDateTime', () => {
 	it('uses datatype or a datetime sample', () => {
-		expect(staffTimesheetColumnIsDateTime({ Code: 'In', DataType: 'datetime' })).toBe(true);
-		expect(staffTimesheetColumnIsDateTime({ Code: 'In' }, ['2026-09-24T10:35:00'])).toBe(true);
-		expect(staffTimesheetColumnIsDateTime({ Code: 'Point', DataType: 'decimal' }, [1.5])).toBe(false);
+		expect(staffTimesheetColumnIsDateTime({ Code: 'In', Name: 'In', DataType: 'datetime' })).toBe(true);
+		expect(staffTimesheetColumnIsDateTime({ Code: 'In', Name: 'In' }, ['2026-09-24T10:35:00'])).toBe(true);
+		expect(staffTimesheetColumnIsDateTime({ Code: 'Point', Name: 'Point', DataType: 'decimal' }, [1.5])).toBe(false);
 	});
 });
 describe('staffTimesheetColumnIsNumeric', () => {
 	it('uses datatype, summary method, or sampled values', () => {
-		expect(staffTimesheetColumnIsNumeric({ Code: 'A', DataType: 'decimal' })).toBe(true);
-		expect(staffTimesheetColumnIsNumeric({ Code: 'A', SummaryMethod: 'SUM' })).toBe(true);
-		expect(staffTimesheetColumnIsNumeric({ Code: 'A' }, ['x', 1.5])).toBe(true);
-		expect(staffTimesheetColumnIsNumeric({ Code: 'StaffId', DataType: 'text' }, [15943])).toBe(false);
+		expect(staffTimesheetColumnIsNumeric({ Code: 'A', Name: 'A', DataType: 'decimal' })).toBe(true);
+		expect(staffTimesheetColumnIsNumeric({ Code: 'A', Name: 'A', SummaryMethod: 'SUM' })).toBe(true);
+		expect(staffTimesheetColumnIsNumeric({ Code: 'A', Name: 'A' }, ['x', 1.5])).toBe(true);
+		expect(staffTimesheetColumnIsNumeric({ Code: 'StaffId', Name: 'StaffId', DataType: 'text' }, [15943])).toBe(false);
 	});
 });

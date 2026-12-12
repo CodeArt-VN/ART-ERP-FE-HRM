@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { ChangeDetectorRef, Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { Location } from '@angular/common';
@@ -11,6 +11,7 @@ import { SYS_ConfigService } from 'src/app/services/custom/system-config.service
 	selector: 'app-staff-payroll',
 	templateUrl: 'staff-payroll.page.html',
 	styleUrls: ['staff-payroll.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffPayrollPage extends PageBase {
@@ -29,22 +30,24 @@ export class StaffPayrollPage extends PageBase {
 		public location: Location
 	) {
 		super();
-		this.pageConfig.ShowAdd = false; 
+		this.pageConfig.ShowAdd = false;
 	}
 
 	preLoadData(event?: any): void {
 		this.query.SortBy = 'Id_desc';
 
-		Promise.all([this.env.getStatus('StandardApprovalStatus'), this.sysConfigService.getConfig(this.env.selectedBranch, ['StaffPayrollUsedApprovalModule'])]).then((res:any) => {
-			this.statusList = res[0];
-			if(res[1]){
-				this.pageConfig = {
-					...this.pageConfig,
-					...res[1]
-				};
+		Promise.all([this.env.getStatus('StandardApprovalStatus'), this.sysConfigService.getConfig(this.env.selectedBranch, ['StaffPayrollUsedApprovalModule'])]).then(
+			(res: any) => {
+				this.statusList = res[0];
+				if (res[1]) {
+					this.pageConfig = {
+						...this.pageConfig,
+						...res[1],
+					};
+				}
+				super.preLoadData(event);
 			}
-			super.preLoadData(event);
-		});
+		);
 	}
 
 	loadedData(event?: any, ignoredFromGroup?: boolean): void {

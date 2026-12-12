@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { BRA_BranchProvider, HRM_StaffRecordPayrollProvider, HRM_UDFProvider, SYS_ActionProvider, SYS_IntegrationProviderProvider } from 'src/app/services/static/services.service';
@@ -10,10 +10,10 @@ import { SortConfig } from 'src/app/interfaces/options-interface';
 	selector: 'app-staff-payslip',
 	templateUrl: 'staff-payslip.page.html',
 	styleUrls: ['staff-payslip.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffPayslipPage extends PageBase {
-
 	constructor(
 		public pageProvider: HRM_StaffRecordPayrollProvider,
 		public UDFProvider: HRM_UDFProvider,
@@ -27,7 +27,6 @@ export class StaffPayslipPage extends PageBase {
 		public location: Location
 	) {
 		super();
-	
 	}
 
 	preLoadData(event?: any): void {

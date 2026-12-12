@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, NavParams, LoadingController, AlertController, ModalController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, NavParams, LoadingController, AlertController, ModalController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -11,6 +11,7 @@ import { lib } from 'src/app/services/static/global-functions';
 	selector: 'app-staff-decision-detail-modal',
 	templateUrl: './staff-decision-detail-modal.html',
 	styleUrls: ['./staff-decision-detail-modal.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffDecisionDetailModal extends PageBase {
@@ -51,7 +52,7 @@ export class StaffDecisionDetailModal extends PageBase {
 			DecisionValue: [''],
 		});
 		this._staffDataSource = this.buildSelectDataSource((term) => {
-			return this.staffProvider.search({ Take: 20, Skip: 0, Keyword: term  });
+			return this.staffProvider.search({ Take: 20, Skip: 0, Keyword: term });
 		});
 	}
 
@@ -69,7 +70,7 @@ export class StaffDecisionDetailModal extends PageBase {
 			this._staffDataSource.selected.push({ Id: this.item.IDStaff, Code: this.item.StaffCode, Name: this.item.StaffName });
 		}
 		if (this.staffList.length > 0) {
-			this.formGroup.get('StaffList').setValue( [...this.staffList.filter(d=> d).map(m=>m.Id)])
+			this.formGroup.get('StaffList').setValue([...this.staffList.filter((d) => d).map((m) => m.Id)]);
 			this._staffDataSource.selected = [...this.staffList];
 		}
 		this._staffDataSource.initSearch();
@@ -127,8 +128,8 @@ export class StaffDecisionDetailModal extends PageBase {
 			return;
 		} else {
 			let rs = [];
-			 rs.push({ Code: 'IDJobTitle', Value: this.formGroup.controls.IDJobTitle.value });
-			 rs.push({ Code: 'IDDepartment', Value: this.formGroup.controls.IDDepartment.value });
+			rs.push({ Code: 'IDJobTitle', Value: this.formGroup.controls.IDJobTitle.value });
+			rs.push({ Code: 'IDDepartment', Value: this.formGroup.controls.IDDepartment.value });
 			// rs.push({ Code: 'Office', Value: this.formGroup.controls.Office.value });
 			// rs.push({ Code: 'EmploymentType', Value: this.formGroup.controls.EmploymentType.value });
 			// rs.push({ Code: 'PayrollPolicy', Value: this.formGroup.controls.PayrollPolicy.value });
@@ -151,11 +152,10 @@ export class StaffDecisionDetailModal extends PageBase {
 			});
 			this.formGroup.get('DecisionValue').setValue(JSON.stringify(rs));
 			this.formGroup.get('DecisionValue').markAsDirty();
-	
 		}
 	}
 
-	submit(){
+	submit() {
 		this.formGroup.updateValueAndValidity();
 
 		if (!this.formGroup.valid) {
@@ -166,18 +166,15 @@ export class StaffDecisionDetailModal extends PageBase {
 				this.env.showMessage('Please recheck control(s): {value}', 'warning', invalidControls.join(' | '));
 			});
 			return;
-		} 
-		else{
-			this.env.showPrompt('Do you want to submit?').then(()=>{
+		} else {
+			this.env.showPrompt('Do you want to submit?').then(() => {
 				this.saveConfig();
 				let data = this.formGroup.getRawValue();
 				this.modalController.dismiss(data);
-			})
+			});
 		}
 	}
-	changeStaff(e){
-
-	}
+	changeStaff(e) {}
 	openedFields: any = [];
 	accordionGroupChange(e) {
 		this.openedFields = e.detail.value;

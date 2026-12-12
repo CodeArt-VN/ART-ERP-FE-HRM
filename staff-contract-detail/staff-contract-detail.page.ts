@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef, ElementRef, QueryList, ViewChildren } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ElementRef, QueryList, ViewChildren, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -23,6 +23,7 @@ import { DynamicScriptLoaderService } from 'src/app/services/custom/custom.servi
 	selector: 'app-staff-contract-detail',
 	templateUrl: './staff-contract-detail.page.html',
 	styleUrls: ['./staff-contract-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffContractDetailPage extends PageBase {
@@ -162,10 +163,10 @@ export class StaffContractDetailPage extends PageBase {
 	}
 
 	replacePlaceholders(content: string, data: any): string {
-		const flatData =  Array.isArray(data) ? Object.assign({}, ...data) :data;
-		
+		const flatData = Array.isArray(data) ? Object.assign({}, ...data) : data;
+
 		return content.replace(/\[([^\]]+)\]/g, (match, fieldName) => {
-			console.log("fieldName:", fieldName, "=>", flatData[fieldName]);
+			console.log('fieldName:', fieldName, '=>', flatData[fieldName]);
 			return flatData[fieldName] !== undefined && flatData[fieldName] !== null ? flatData[fieldName] : match; // nếu không có dữ liệu thì giữ nguyên [FieldName]
 		});
 	}

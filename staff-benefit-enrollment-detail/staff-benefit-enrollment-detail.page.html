@@ -6,7 +6,8 @@
 
 <ion-content [fullscreen]="true" appScrollbarTheme class="ion-padding">
 	<div id="ng-select-header" style="position: absolute; z-index: 30005"></div>
-	<div class="main-view" *ngIf="item && pageConfig.showSpinner==false">
+	@if (item && pageConfig.showSpinner==false) {
+	<div class="main-view">
 		<ion-grid fixed>
 			<form [formGroup]="formGroup">
 				<ion-row class="hr-group">
@@ -39,7 +40,6 @@
 				</ion-row>
 			</form>
 		</ion-grid>
-
 		<div class="row-full shadow full-screen">
 			<ion-toolbar color="primary">
 				<ion-segment scrollable="true" (ionChange)="segmentChanged($event)" [value]="segmentView">
@@ -51,10 +51,10 @@
 					</ion-segment-button>
 				</ion-segment>
 			</ion-toolbar>
-
-			<div class="ion-padding" *ngIf="segmentView == 's1'">
+			@if (segmentView == 's1') {
+			<div class="ion-padding">
+				@if (!pageConfig.showSpinner) {
 				<app-data-table
-					*ngIf="!pageConfig.showSpinner"
 					class="box-shadow responsive padding-number-right"
 					[rows]="item.StaffPolBenefitEnrollmentDetails ?? []"
 					[trackBy]="'Id'"
@@ -67,11 +67,13 @@
 					(sort)="onSort($event)"
 					(selectedRowsChange)="showCommandBySelectedRows($event)"
 				>
-					<datatable-column [checkbox]="true" name="" *ngIf="pageConfig.canEdit">
+					@if (pageConfig.canEdit) {
+					<datatable-column [checkbox]="true" name="">
 						<ng-template datatable-header-template>
 							<input class="c-checkbox" type="checkbox" (change)="checkAllSelectedItems($event)" />
 						</ng-template>
 					</datatable-column>
+					}
 					<datatable-column class="col-name" name="Staff" property="_Staff">
 						<ng-template let-i="row" datatable-cell-template>
 							<ion-avatar class="avatar" slot="start">
@@ -79,62 +81,60 @@
 							</ion-avatar>
 							<div>
 								<span class="bold">{{i._Staff.FullName}}</span>
-								<small *ngIf="i._Staff.Code" class="no-warp"> {{i._Staff.Code}}</small>
+								@if (i._Staff.Code) {
+								<small class="no-warp"> {{i._Staff.Code}}</small>
+								}
 								<br />
 								{{i.Email}}
 							</div>
 						</ng-template>
 					</datatable-column>
-					<ng-container *ngIf="UDFUsedList.length > 0">
-						<datatable-column *ngFor="let v of UDFUsedList" [class]="v.ControlType =='number' ? 'col-number' :'col-name' " [name]="v.UDFName" property="_Staff">
-							<ng-template let-i="row" datatable-cell-template>
-								<ng-container *ngIf="i.BenefitEnrollmentConfig">
-									<span *ngIf="v.ControlType === 'number'; else textTemplate"> {{ i.BenefitEnrollmentConfig[v.Code] | number }} </span>
-									<ng-template #textTemplate>
-										<span>{{ i.BenefitEnrollmentConfig[v.Code] }}</span>
-									</ng-template>
-								</ng-container>
-							</ng-template>
-						</datatable-column>
-					</ng-container>
-
-					<datatable-column class="col-icon" name="" property="_Staff">
-						<ng-template datatable-header-template>
-							<ion-button
-								*ngIf="pageConfig.canEdit && selectedItems.length > 0"
-								(click)="editSelectedLine()"
-								size="small"
-								title="{{'Edit' | translate}}"
-								fill="clear"
-							>
-								<ion-icon class="min-btn clickable" slot="icon-only" name="pencil"></ion-icon>
-							</ion-button>
-						</ng-template>
+					@if (UDFUsedList.length > 0) { @for (v of UDFUsedList; track v) {
+					<datatable-column [class]="v.ControlType =='number' ? 'col-number' :'col-name' " [name]="v.UDFName" property="_Staff">
 						<ng-template let-i="row" datatable-cell-template>
-							<ion-button *ngIf="pageConfig.canEdit" (click)="editLine(i)" size="small" title="{{'Edit' | translate}}" fill="clear">
-								<ion-icon class="min-btn clickable" slot="icon-only" name="pencil"></ion-icon>
-							</ion-button>
+							@if (i.BenefitEnrollmentConfig) { @if (v.ControlType === 'number') {
+							<span> {{ i.BenefitEnrollmentConfig[v.Code] | number }} </span>
+							} @else {
+							<span>{{ i.BenefitEnrollmentConfig[v.Code] }}</span>
+							} }
 						</ng-template>
 					</datatable-column>
-					<datatable-column *ngIf="pageConfig.canEdit" class="col-icon" name="" property="Id">
+					} }
+					<datatable-column class="col-icon" name="" property="_Staff">
 						<ng-template datatable-header-template>
-							<ion-button
-								*ngIf="pageConfig.canEdit && selectedItems.length > 0"
-								(click)="removeSelectedLine()"
-								size="small"
-								title="{{'Edit' | translate}}"
-								fill="clear"
-							>
+							@if (pageConfig.canEdit && selectedItems.length > 0) {
+							<ion-button (click)="editSelectedLine()" size="small" title="{{'Edit' | translate}}" fill="clear">
+								<ion-icon class="min-btn clickable" slot="icon-only" name="pencil"></ion-icon>
+							</ion-button>
+							}
+						</ng-template>
+						<ng-template let-i="row" datatable-cell-template>
+							@if (pageConfig.canEdit) {
+							<ion-button (click)="editLine(i)" size="small" title="{{'Edit' | translate}}" fill="clear">
+								<ion-icon class="min-btn clickable" slot="icon-only" name="pencil"></ion-icon>
+							</ion-button>
+							}
+						</ng-template>
+					</datatable-column>
+					@if (pageConfig.canEdit) {
+					<datatable-column class="col-icon" name="" property="Id">
+						<ng-template datatable-header-template>
+							@if (pageConfig.canEdit && selectedItems.length > 0) {
+							<ion-button (click)="removeSelectedLine()" size="small" title="{{'Edit' | translate}}" fill="clear">
 								<ion-icon color="danger" class="min-btn clickable" slot="icon-only" name="trash-outline"></ion-icon>
 							</ion-button>
+							}
 						</ng-template>
 						<ng-template let-i="row" let-idx="idx" datatable-cell-template>
 							<ion-icon color="danger" class="min-btn clickable" slot="icon-only" name="trash-outline" (click)="removeLine(idx)"></ion-icon>
 						</ng-template>
 					</datatable-column>
+					}
 				</app-data-table>
+				}
 				<div class="table-contain">
-					<div class="row" *ngIf="pageConfig.canEdit">
+					@if (pageConfig.canEdit) {
+					<div class="row">
 						<div class="cell">
 							<ion-button fill="clear" size="small" (click)="showModal()">
 								<ion-icon slot="start" name="add-circle-outline"></ion-icon>
@@ -142,15 +142,18 @@
 							</ion-button>
 						</div>
 					</div>
+					}
 				</div>
 			</div>
-
+			}
 			<!-- Order information -->
-			<div *ngIf="segmentView == 's2'">
+			@if (segmentView == 's2') {
+			<div>
 				<ion-grid fixed>
 					<form [formGroup]="formGroup">
 						<!-- Other information -->
-						<ion-row class="hr-group" *ngIf="item.Id">
+						@if (item.Id) {
+						<ion-row class="hr-group">
 							<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
 								<ion-list-header class="ion-no-padding">
 									<ion-label color="primary">{{'Other information' | translate}}</ion-label>
@@ -169,10 +172,13 @@
 								<app-form-control [field]="{id: 'Remark', type: 'textarea', form: formGroup }" (change)="saveChange()"></app-form-control>
 							</ion-col>
 						</ion-row>
+						}
 					</form>
 				</ion-grid>
 			</div>
+			}
 		</div>
 	</div>
+	}
 	<app-page-message [itemsLength]="item? 1: 0" [showSpinner]="pageConfig.showSpinner"></app-page-message>
 </ion-content>

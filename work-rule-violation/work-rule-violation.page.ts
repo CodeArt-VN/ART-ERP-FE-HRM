@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
-import { BRA_BranchProvider,HRM_StaffWorkRuleViolationProvider } from 'src/app/services/static/services.service';
+import { BRA_BranchProvider, HRM_StaffWorkRuleViolationProvider } from 'src/app/services/static/services.service';
 import { Location } from '@angular/common';
 import { SortConfig } from 'src/app/interfaces/options-interface';
 
@@ -10,6 +10,7 @@ import { SortConfig } from 'src/app/interfaces/options-interface';
 	selector: 'app-work-rule-violation',
 	templateUrl: 'work-rule-violation.page.html',
 	styleUrls: ['work-rule-violation.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class WorkRuleViolationPage extends PageBase {
@@ -40,7 +41,7 @@ export class WorkRuleViolationPage extends PageBase {
 		this.items.forEach((i) => {
 			i.BranchName = this.env.branchList.find((branch) => branch.Id == i.IDBranch)?.Name;
 			i._Status = this.statusList.find((d) => d.Code == i.Status);
-		})
+		});
 		super.loadedData(event);
 	}
 

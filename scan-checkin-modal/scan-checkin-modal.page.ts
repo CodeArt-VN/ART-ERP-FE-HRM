@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { LoadingController, ModalController, NavController } from '@ionic/angular';
+import { LoadingController, ModalController, NavController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { HRM_StaffScheduleProvider, HRM_TimesheetLogProvider, OST_OfficeGateProvider } from 'src/app/services/static/services.service';
@@ -17,6 +17,7 @@ import { SYS_ConfigService } from 'src/app/services/custom/system-config.service
 	selector: 'app-scan-checkin-modal',
 	templateUrl: './scan-checkin-modal.page.html',
 	styleUrls: ['./scan-checkin-modal.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class ScanCheckinModalPage extends PageBase {
@@ -99,19 +100,17 @@ export class ScanCheckinModalPage extends PageBase {
 	}
 
 	preLoadData(event?: any): void {
-		Promise.all([
-			this.applicationUserService.getMyIP(),
-			this.pageProvider.read(),
-			this.sysConfigProvider.getConfig(this.env.selectedBranch, Object.keys(this.hrmConfig)),
-		]).then((resp: any) => {
-			this.myIP = resp[0];
-			this.gateList = resp[1]['data'];
-			this.query.IPAddress = this.myIP;
-			for (let key of Object.keys(this.hrmConfig)) {
-				this.hrmConfig[key] = resp[2][key];
+		Promise.all([this.applicationUserService.getMyIP(), this.pageProvider.read(), this.sysConfigProvider.getConfig(this.env.selectedBranch, Object.keys(this.hrmConfig))]).then(
+			(resp: any) => {
+				this.myIP = resp[0];
+				this.gateList = resp[1]['data'];
+				this.query.IPAddress = this.myIP;
+				for (let key of Object.keys(this.hrmConfig)) {
+					this.hrmConfig[key] = resp[2][key];
+				}
+				super.preLoadData(event);
 			}
-			super.preLoadData(event);
-		});
+		);
 	}
 	loadedData(event?: any, ignoredFromGroup?: boolean): void {
 		this.isCheckinDataLoaded = false;
@@ -136,9 +135,9 @@ export class ScanCheckinModalPage extends PageBase {
 			super.loadedData(event, ignoredFromGroup);
 		}
 		if (this.platform !== 'web') {
-				this.canScanQRCode = true;
-				this.items.unshift({ Id: 0, Name: 'Scan QR Code', Code: 'SCAN_QR' });
-			}
+			this.canScanQRCode = true;
+			this.items.unshift({ Id: 0, Name: 'Scan QR Code', Code: 'SCAN_QR' });
+		}
 	}
 
 	changeGate(i) {

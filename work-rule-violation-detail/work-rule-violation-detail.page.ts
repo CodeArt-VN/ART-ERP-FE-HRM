@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef, ViewChildren, QueryList, ElementRef } from '@angular/core';
-import { NavController, LoadingController, AlertController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ViewChildren, QueryList, ElementRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -14,6 +14,7 @@ declare var Quill: any;
 	selector: 'app-work-rule-violation-detail',
 	templateUrl: './work-rule-violation-detail.page.html',
 	styleUrls: ['./work-rule-violation-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class WorkRuleViolationDetailPage extends PageBase {
@@ -64,7 +65,7 @@ export class WorkRuleViolationDetailPage extends PageBase {
 		});
 	}
 	_staffDataSource = this.buildSelectDataSource((term) => {
-		return this.staffProvider.search({ Take: 20, Skip: 0, Keyword: term  });
+		return this.staffProvider.search({ Take: 20, Skip: 0, Keyword: term });
 	});
 
 	preLoadData(event?: any) {

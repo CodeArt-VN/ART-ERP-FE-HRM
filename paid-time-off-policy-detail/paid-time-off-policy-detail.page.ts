@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, LoadingController, AlertController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -16,6 +16,7 @@ import { HRM_PolicyPaidTimeOffService } from '../.services/hrm-policy-paid-time-
 	selector: 'app-paid-time-off-policy-detail',
 	templateUrl: './paid-time-off-policy-detail.page.html',
 	styleUrls: ['./paid-time-off-policy-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class PaidTimeOffPolicyDetailPage extends PageBase {
@@ -196,23 +197,13 @@ export class PaidTimeOffPolicyDetailPage extends PageBase {
 
 	calculationLeave(type) {
 		if (type == 'monthly') {
-			this.env
-				.showLoading(
-					'Generate monthly leave ...',
-					this.pageProvider.generateMonthlyLeave(parseInt(this.id, 10))
-				)
-				.then((_) => {
-					this.env.showMessage('Generated success','success');
-				});
+			this.env.showLoading('Generate monthly leave ...', this.pageProvider.generateMonthlyLeave(parseInt(this.id, 10))).then((_) => {
+				this.env.showMessage('Generated success', 'success');
+			});
 		} else {
-			this.env
-				.showLoading(
-					'Generate annual leave ...',
-					this.pageProvider.generateAnnualLeave(parseInt(this.id, 10))
-				)
-				.then((_) => {
-					this.env.showMessage('Generated success','success');
-				});
+			this.env.showLoading('Generate annual leave ...', this.pageProvider.generateAnnualLeave(parseInt(this.id, 10))).then((_) => {
+				this.env.showMessage('Generated success', 'success');
+			});
 		}
 	}
 

@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { ChangeDetectorRef, Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { HRM_UDFProvider } from 'src/app/services/static/services.service';
@@ -10,6 +10,7 @@ import { UDFDetailPage } from '../udf-detail/udf-detail.page';
 	selector: 'app-udf',
 	templateUrl: 'udf.page.html',
 	styleUrls: ['udf.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class UDFPage extends PageBase {
@@ -67,7 +68,7 @@ export class UDFPage extends PageBase {
 			{ Dimension: 'Sort', Order: 'ASC' },
 		];
 
-		Promise.all([this.env.getType('ControlType'), this.env.getType('UDFGroupsType',true)]).then((values: any) => {
+		Promise.all([this.env.getType('ControlType'), this.env.getType('UDFGroupsType', true)]).then((values: any) => {
 			this.controlTypeList = values[0];
 			this.groupList = values[1];
 			this.groupRender = [
@@ -147,12 +148,10 @@ export class UDFPage extends PageBase {
 							return null;
 						}
 						let group = this.groupList.find((d) => d.Code == record.Group);
-						if(group){
-							let subGroup = this.groupList.find((d) => d.Code == record.SubGroup &&  d.IDParent == group.Id);
+						if (group) {
+							let subGroup = this.groupList.find((d) => d.Code == record.SubGroup && d.IDParent == group.Id);
 							return subGroup?.Name ?? subGroup?.Code ?? record.SubGroup ?? 'No sub group';
-
-						}
-						else return record.SubGroup ?? 'No sub group';
+						} else return record.SubGroup ?? 'No sub group';
 					},
 				},
 			];

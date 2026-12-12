@@ -10,7 +10,8 @@
 </ion-header>
 
 <ion-content appScrollbarTheme class="ion-padding" [fullscreen]="true">
-	<div class="main-view" *ngIf="pageConfig.showSpinner==false">
+	@if (pageConfig.showSpinner==false) {
+	<div class="main-view">
 		<div id="ng-select-modal" style="position: absolute; z-index: 30005"></div>
 		<ion-grid fixed>
 			<form [formGroup]="formGroup">
@@ -33,6 +34,7 @@
 			</form>
 		</ion-grid>
 	</div>
+	}
 </ion-content>
 <ion-footer [translucent]="true" collapse="fade">
 	<ion-toolbar>

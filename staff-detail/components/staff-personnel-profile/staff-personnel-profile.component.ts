@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
-import { ChangeDetectorRef, Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { AlertController, LoadingController, NavController, PopoverController } from '@ionic/angular';
+import { AlertController, LoadingController, NavController, PopoverController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ApplicationUserService } from 'src/app/pages/ADMIN/.services/application-user.service';
 import { CommonService } from 'src/app/services/core/common.service';
@@ -25,6 +25,7 @@ import { environment } from 'src/environments/environment';
 	selector: 'app-staff-personnel-profile',
 	templateUrl: './staff-personnel-profile.component.html',
 	styleUrls: ['./staff-personnel-profile.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffPersonnelProfileComponent extends PageBase {
@@ -444,7 +445,7 @@ export class StaffPersonnelProfileComponent extends PageBase {
 	fileOverBase(e) {}
 
 	async createAccount() {
-		if(this.submitAttempt){
+		if (this.submitAttempt) {
 			return;
 		}
 		if (!this.changePasswordForm.valid) {
@@ -472,7 +473,7 @@ export class StaffPersonnelProfileComponent extends PageBase {
 					.save(userAccount)
 					.then((newId: any) => {
 						console.log(this);
-						
+
 						userAccount.Id = newId;
 						if (userAccount.Email != this.item.Email) {
 							this.item.Email = userAccount.Email;
@@ -487,7 +488,8 @@ export class StaffPersonnelProfileComponent extends PageBase {
 						if (loading) loading.dismiss();
 						// this.env.showErrorMessage(err);
 						this.cdr.detectChanges();
-					}).finally(()=>this.submitAttempt = false);
+					})
+					.finally(() => (this.submitAttempt = false));
 			});
 		}
 	}

@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { BRA_BranchProvider, HRM_StaffProvider } from 'src/app/services/static/services.service';
@@ -7,11 +7,11 @@ import { Location } from '@angular/common';
 import { lib } from 'src/app/services/static/global-functions';
 import { FormBuilder } from '@angular/forms';
 
-
 @Component({
 	selector: 'app-staff-picker',
 	templateUrl: 'staff-picker.page.html',
 	styleUrls: ['staff-picker.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffPickerPage extends PageBase {
@@ -21,7 +21,7 @@ export class StaffPickerPage extends PageBase {
 		IDDepartment: -1,
 		IDJobTitle: -1,
 	};
-	ids=[];
+	ids = [];
 	constructor(
 		public pageProvider: HRM_StaffProvider,
 		public branchProvider: BRA_BranchProvider,
@@ -38,7 +38,7 @@ export class StaffPickerPage extends PageBase {
 			IDDepartment: [-1],
 			IDJobTitle: [-1],
 			IDQuickSelectBranch: [''],
-			_selectedBranchList:[[]],
+			_selectedBranchList: [[]],
 			_departmentList: [[]],
 			_jobTitleList: [[]],
 		});
@@ -47,7 +47,7 @@ export class StaffPickerPage extends PageBase {
 	preLoadData(event) {
 		this.query.Take = 200;
 		this.branchList = [...this.env.user.BranchList];
-		this.branchList.filter(d=> d.disabled).forEach(i => i.disabled = false);
+		this.branchList.filter((d) => d.disabled).forEach((i) => (i.disabled = false));
 		this.formGroup.get('_selectedBranchList').setValue(JSON.parse(JSON.stringify(this.branchList)));
 		this.formGroup.get('_departmentList').setValue(JSON.parse(JSON.stringify(this.branchList)));
 		this.formGroup.get('_jobTitleList').setValue(JSON.parse(JSON.stringify(this.branchList)));
@@ -92,59 +92,53 @@ export class StaffPickerPage extends PageBase {
 		super.preLoadData(event);
 	}
 
-
 	loadedData(event) {
-
 		this.items.forEach((i) => {
 			i.Department = lib.getAttrib(i.IDDepartment, this.branchList);
 			i.JobTitle = lib.getAttrib(i.IDJobTitle, this.branchList);
-			if(this.ids && this.ids.length > 0 && this.ids.includes(i.Id)){
+			if (this.ids && this.ids.length > 0 && this.ids.includes(i.Id)) {
 				i.checked = true;
 			}
 		});
 		this.items.sort((a, b) => {
 			return (b.checked === true ? 1 : 0) - (a.checked === true ? 1 : 0);
-		  });
+		});
 		this.selectedItems = this.items.filter((d) => d.checked);
 
 		super.loadedData(event);
 	}
 
-	changeDepartmentQuery(){
+	changeDepartmentQuery() {
 		this.formGroup.get('IDQuickSelectBranch').setValue(null);
 		this.formGroup.get('IDJobTitle').setValue(null);
-	   this.query.IDDepartment = this.formGroup.get('IDDepartment').value || undefined;
-	   this.query.IDJobTitle = undefined;
-	   this.refresh();
-   }
-   changeJobTitleQuery(){
-	   this.formGroup.get('IDQuickSelectBranch').setValue(null);
-	   this.query.IDJobTitle = this.formGroup.get('IDJobTitle').value || undefined;
-	   this.refresh();
-
-   }
+		this.query.IDDepartment = this.formGroup.get('IDDepartment').value || undefined;
+		this.query.IDJobTitle = undefined;
+		this.refresh();
+	}
+	changeJobTitleQuery() {
+		this.formGroup.get('IDQuickSelectBranch').setValue(null);
+		this.query.IDJobTitle = this.formGroup.get('IDJobTitle').value || undefined;
+		this.refresh();
+	}
 
 	quickSelectChange(branch) {
-		if(branch){
+		if (branch) {
 			for (let x = 0; x < this.items.length; x++) {
 				const i = this.items[x];
 				if (branch.Id == i.IDJobTitle || branch.Id == i.IDDepartment) {
 					i.checked = true;
 				}
 			}
-			
+
 			this.selectedItems = this.items.filter((d) => d.checked);
 			this.changeSelection({});
-	
-		}
-		else {
+		} else {
 			this.items?.forEach((i) => (i.checked = false));
 			this.selectedItems = [];
 			this.changeSelection({});
 		}
 	}
-	
-	
+
 	SaveSelectedStaff() {
 		this.modalController.dismiss(this.selectedItems);
 	}

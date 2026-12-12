@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef, QueryList, ElementRef, ViewChildren } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, QueryList, ElementRef, ViewChildren, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -23,6 +23,7 @@ declare var Quill: any;
 	selector: 'app-staff-decision-detail',
 	templateUrl: './staff-decision-detail.page.html',
 	styleUrls: ['./staff-decision-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffDecisionDetailPage extends PageBase {
@@ -182,7 +183,6 @@ export class StaffDecisionDetailPage extends PageBase {
 			this.pageConfig.canEdit = false;
 		}
 	}
-
 
 	onTemplateChange(value: string) {
 		this.formGroup.get('Condition')?.setValue(value);

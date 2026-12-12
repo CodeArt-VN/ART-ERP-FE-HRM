@@ -4,25 +4,25 @@
 
 <ion-content [fullscreen]="true" appScrollbarTheme class="ion-padding">
 	<div id="ng-select-header" style="position: absolute; z-index: 30005"></div>
-	<div class="main-view" *ngIf="item && pageConfig.showSpinner==false">
+	@if (item && pageConfig.showSpinner==false) {
+	<div class="main-view">
 		<!-- <ion-grid fixed>
-			<form [formGroup]="formGroup">
-				<ion-row class="hr-group">
-					<ion-col size="12" size-sm="12" size-md="12" size-xl="3">
-						<ion-list-header class="ion-no-padding">
-							<ion-label color="primary">{{'Employee policy' | translate}}</ion-label>
-						</ion-list-header>
-					</ion-col>
-					<ion-col size="12" size-sm size-xl="4">
-						<app-form-control [field]="{id: 'Id', label: 'Id', type: 'number', form: formGroup }" (change)="saveChange()">
-						</app-form-control>
-					</ion-col>
-					<ion-col size="12" size-sm size-xl="4"> </ion-col>
-				</ion-row>
-			</form>
-		</ion-grid> -->
+      <form [formGroup]="formGroup">
+        <ion-row class="hr-group">
+          <ion-col size="12" size-sm="12" size-md="12" size-xl="3">
+            <ion-list-header class="ion-no-padding">
+              <ion-label color="primary">{{'Employee policy' | translate}}</ion-label>
+            </ion-list-header>
+          </ion-col>
+          <ion-col size="12" size-sm size-xl="4">
+            <app-form-control [field]="{id: 'Id', label: 'Id', type: 'number', form: formGroup }" (change)="saveChange()">
+            </app-form-control>
+          </ion-col>
+          <ion-col size="12" size-sm size-xl="4"> </ion-col>
+        </ion-row>
+      </form>
+    </ion-grid> -->
 		<app-page-title class="ion-padding safe-max-width" [pageConfig]="pageConfig"></app-page-title>
-
 		<div class="row-full shadow full-screen">
 			<ion-toolbar color="primary">
 				<ion-segment scrollable="true" (ionChange)="segmentChanged($event)" [value]="segmentView">
@@ -34,8 +34,8 @@
 					</ion-segment-button>
 				</ion-segment>
 			</ion-toolbar>
-
-			<div class="ion-padding" *ngIf="segmentView == 's1'">
+			@if (segmentView == 's1') {
+			<div class="ion-padding">
 				<form [formGroup]="formGroup">
 					<ion-row class="hr-group">
 						<ion-col size="12" size-sm="12" size-md="12" size-xl="3">
@@ -78,7 +78,9 @@
 								[field]="{id:'Icon', secondaryId: 'Color', label: 'Icon',  type : 'icon-color', form : formGroup }"
 								(change)="saveChange()"
 							></app-form-control>
-							<app-form-control *ngIf="!item.Id" [field]="{id: 'Remark', type: 'textarea', form: formGroup }" (change)="saveChange()"></app-form-control>
+							@if (!item.Id) {
+							<app-form-control [field]="{id: 'Remark', type: 'textarea', form: formGroup }" (change)="saveChange()"></app-form-control>
+							}
 							<app-form-control
 								(change)="saveChange()"
 								[field]="{id:'IsAllowEmployeeCreateRequest', label:'Is allow employee create request',type: 'checkbox', form : formGroup }"
@@ -89,27 +91,30 @@
 							></app-form-control>
 						</ion-col>
 					</ion-row>
-
 					<ion-row class="hr-group">
 						<ion-col size="12" size-sm="12" size-md="12" size-xl="3">
 							<ion-list-header class="ion-no-padding">
 								<ion-label color="primary">{{'Condition' | translate}}</ion-label>
 							</ion-list-header>
 						</ion-col>
-
 						<ion-col size="12" size-sm size-xl="8">
 							<ion-toolbar>
 								<ion-buttons slot="end">
-									<ion-button title="{{'Update' | translate}}" *ngIf="pageConfig.canEdit && !showEditorContent" (click)="edit()">
+									@if (pageConfig.canEdit && !showEditorContent) {
+									<ion-button title="{{'Update' | translate}}" (click)="edit()">
 										<ion-icon size="medium" color="success" slot="icon-only" name="create-outline"></ion-icon>
 									</ion-button>
-									<ion-button title="{{'Preview' | translate}}" *ngIf="showEditorContent" (click)="preView()">
+									} @if (showEditorContent) {
+									<ion-button title="{{'Preview' | translate}}" (click)="preView()">
 										<ion-icon size="medium" name="eye-outline"></ion-icon>
 									</ion-button>
+									}
 								</ion-buttons>
 							</ion-toolbar>
-							<div *ngIf="!showEditorContent && item?.Remark" [innerHtml]=" item?.Remark | safeHtml" class="ql-editor"></div>
-							<form *ngIf="showEditorContent" [formGroup]="formGroup" id="screenEditor">
+							@if (!showEditorContent && item?.Remark) {
+							<div [innerHtml]=" $safeNavigationMigration(item?.Remark) | safeHtml" class="ql-editor"></div>
+							} @if (showEditorContent) {
+							<form [formGroup]="formGroup" id="screenEditor">
 								<!-- Create the editor container -->
 								<app-input-control
 									[field]="{
@@ -123,85 +128,83 @@
 								>
 								</app-input-control>
 							</form>
+							}
 							<div class="c-control ion-text-right">
 								<label class="c-label" for=""></label>
 								<ion-button (click)="saveChange()">{{'Save' | translate}}</ion-button>
 							</div>
 						</ion-col>
 					</ion-row>
-
 					<ion-row class="hr-group">
 						<ion-col size="12" size-sm="12" size-md="12" size-xl="3">
 							<ion-list-header class="ion-no-padding">
 								<ion-label color="primary">{{'Config' | translate}}</ion-label>
 							</ion-list-header>
 						</ion-col>
-
 						<ion-col size="12" size-sm size-xl="8">
 							<ion-list>
 								<ion-list-header lines="full" class="ion-no-padding">
 									<ion-label>{{'User define' | translate }}</ion-label>
-									<ion-button *ngIf="formGroup.get('UDFList').valid" (click)="addUDFList({IDUDF:0},true)">
+									@if (formGroup.get('UDFList').valid) {
+									<ion-button (click)="addUDFList({IDUDF:0},true)">
 										<ion-icon slot="start" name="add"></ion-icon>
 										{{'Add' | translate}}
 									</ion-button>
+									}
 									<ion-button (click)="toggleReorder()" fill="outline">{{'Sort' | translate }}</ion-button>
 								</ion-list-header>
 								<ion-accordion-group [multiple]="true" [value]="openedFields" (ionChange)="accordionGroupChange($event)">
 									<ion-reorder-group [disabled]="isDisabled" (ionItemReorder)="doReorder($event, formGroup.get('UDFListArray')['controls'])">
-										<ng-container *ngFor="let g of formGroup.get('UDFListArray')['controls']; let idx = index;">
-											<ion-accordion [value]="g.get('Id').value">
-												<ion-item class="clickable" slot="header" [style.order]="g.get('Sort').value" lines="full">
-													<!-- <ion-icon [name]="g.get('Icon').value" slot="start" [color]="g.get('Color').value || 'primary'"></ion-icon> -->
-
-													<ion-label style="margin-right: 0" class="ion-text-wrap clickable"
-														><span *ngIf="g.get('IDUDF').value">{{g.get('IDUDF').value}} -</span> {{g.get('Name').value}}
-													</ion-label>
-
-													<ion-button color="danger" (click)="$event.stopPropagation();removeField(g,idx)" fill="clear" slot="end">
-														<ion-icon slot="icon-only" name="trash"></ion-icon>
-													</ion-button>
-
-													<ion-reorder slot="end"></ion-reorder>
-												</ion-item>
-
-												<div
-													class="ion-padding"
-													slot="content"
-													[ngStyle]="{ 'background': !isAccordionExpanded(g.get('Id').value) ? 'none' : 'var(--table-header-background)' }"
-												>
-													<ion-grid fixed>
-														<form [formGroup]="g" (click)="$event.stopPropagation()" [ngClass]="{'transition':show}">
-															<ion-row>
-																<ion-col size="12" size-xl="6">
-																	<app-form-control
-																		(change)="changeUDF($event,g)"
-																		[field]="{id:'IDUDF', label: 'Field', type : 'ng-select', dataSource: UDFList,bindLabel:'Name',bindValue:'Id',
+										@for (g of formGroup.get('UDFListArray')['controls']; track g; let idx = $index) {
+										<ion-accordion [value]="g.get('Id').value">
+											<ion-item class="clickable" slot="header" [style.order]="g.get('Sort').value" lines="full">
+												<!-- <ion-icon [name]="g.get('Icon').value" slot="start" [color]="g.get('Color').value || 'primary'"></ion-icon> -->
+												<ion-label style="margin-right: 0" class="ion-text-wrap clickable"
+													>@if (g.get('IDUDF').value) {
+													<span>{{g.get('IDUDF').value}} -</span>
+													} {{g.get('Name').value}}
+												</ion-label>
+												<ion-button color="danger" (click)="$event.stopPropagation();removeField(g,idx)" fill="clear" slot="end">
+													<ion-icon slot="icon-only" name="trash"></ion-icon>
+												</ion-button>
+												<ion-reorder slot="end"></ion-reorder>
+											</ion-item>
+											<div
+												class="ion-padding"
+												slot="content"
+												[ngStyle]="{ 'background': !isAccordionExpanded(g.get('Id').value) ? 'none' : 'var(--table-header-background)' }"
+											>
+												<ion-grid fixed>
+													<form [formGroup]="g" (click)="$event.stopPropagation()" [ngClass]="{'transition':show}">
+														<ion-row>
+															<ion-col size="12" size-xl="6">
+																<app-form-control
+																	(change)="changeUDF($event,g)"
+																	[field]="{id:'IDUDF', label: 'Field', type : 'ng-select', dataSource: UDFList,bindLabel:'Name',bindValue:'Id',
 																	 form : g ,appendTo: '#ng-select-header'}"
-																	></app-form-control>
-																	<app-form-control
-																		(change)="saveConfig()"
-																		[field]="{id:'IsRequired', label: 'Require', type : 'checkbox', form : g }"
-																		(change)="saveChange2()"
-																	>
-																	</app-form-control>
-																</ion-col>
-																<ion-col size="12" size-xl="6">
-																	<app-form-control [field]="{id:'Name', label: 'Name', type : 'span-text', form : g }" (change)="saveChange2()">
-																	</app-form-control>
-																	<app-form-control [field]="{id:'Code', label: 'Code', type : 'text', form : g }" (change)="saveChange2()">
-																	</app-form-control>
-																	<app-form-control [field]="{id:'ControlType', label: 'Control type', type : 'span-text',form : g }">
-																	</app-form-control>
-																	<app-form-control [field]="{id:'DataType', label: 'Data type',  type : 'span-text',form : g }">
-																	</app-form-control>
-																</ion-col>
-															</ion-row>
-														</form>
-													</ion-grid>
-												</div>
-											</ion-accordion>
-										</ng-container>
+																></app-form-control>
+																<app-form-control
+																	(change)="saveConfig()"
+																	[field]="{id:'IsRequired', label: 'Require', type : 'checkbox', form : g }"
+																	(change)="saveChange2()"
+																>
+																</app-form-control>
+															</ion-col>
+															<ion-col size="12" size-xl="6">
+																<app-form-control [field]="{id:'Name', label: 'Name', type : 'span-text', form : g }" (change)="saveChange2()">
+																</app-form-control>
+																<app-form-control [field]="{id:'Code', label: 'Code', type : 'text', form : g }" (change)="saveChange2()">
+																</app-form-control>
+																<app-form-control [field]="{id:'ControlType', label: 'Control type', type : 'span-text',form : g }">
+																</app-form-control>
+																<app-form-control [field]="{id:'DataType', label: 'Data type',  type : 'span-text',form : g }"> </app-form-control>
+															</ion-col>
+														</ion-row>
+													</form>
+												</ion-grid>
+											</div>
+										</ion-accordion>
+										}
 									</ion-reorder-group>
 								</ion-accordion-group>
 							</ion-list>
@@ -209,12 +212,14 @@
 					</ion-row>
 				</form>
 			</div>
-
+			}
 			<!-- Order information -->
-			<div *ngIf="segmentView == 's2'">
+			@if (segmentView == 's2') {
+			<div>
 				<ion-grid fixed>
 					<form [formGroup]="formGroup">
-						<ion-row class="hr-group" *ngIf="item.Id">
+						@if (item.Id) {
+						<ion-row class="hr-group">
 							<ion-col size="12" size-sm="12" size-md="12" size-xl="3">
 								<ion-list-header class="ion-no-padding">
 									<ion-label color="primary">{{'Other information' | translate}}</ion-label>
@@ -229,10 +234,13 @@
 								<app-form-control [field]="{id: 'ModifiedDate', type: 'span-datetime', label: 'Last modified date', form: formGroup }"></app-form-control>
 							</ion-col>
 						</ion-row>
+						}
 					</form>
 				</ion-grid>
 			</div>
+			}
 		</div>
 	</div>
+	}
 	<app-page-message [itemsLength]="item? 1: 0" [showSpinner]="pageConfig.showSpinner"></app-page-message>
 </ion-content>

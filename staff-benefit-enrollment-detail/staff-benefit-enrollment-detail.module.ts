@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Routes, RouterModule } from '@angular/router';
-import { IonicModule } from '@ionic/angular';
+import { IonicModule } from '@ionic/angular/lazy';
 import { ShareModule } from 'src/app/share.module';
 import { StaffBenefitEnrollmentDetailPage } from './staff-benefit-enrollment-detail.page';
 import { StaffBenefitEnrollmentDetailModalPage } from './staff-benefit-enrollment-detail-modal/staff-benefit-enrollment-detail-modal.page';

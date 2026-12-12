@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, NavParams, LoadingController, AlertController, ModalController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, NavParams, LoadingController, AlertController, ModalController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -11,6 +11,7 @@ import { lib } from 'src/app/services/static/global-functions';
 	selector: 'app-udf-detail',
 	templateUrl: './udf-detail.page.html',
 	styleUrls: ['./udf-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class UDFDetailPage extends PageBase {
@@ -19,7 +20,7 @@ export class UDFDetailPage extends PageBase {
 	dataTypeList: any = [];
 	controlTypeList: any = [];
 	subGroupList: any = [];
-	UDFGroupsType :any =  [];
+	UDFGroupsType: any = [];
 	constructor(
 		public pageProvider: HRM_UDFProvider,
 		public env: EnvService,
@@ -39,7 +40,7 @@ export class UDFDetailPage extends PageBase {
 			Code: ['', Validators.required],
 			Name: ['', Validators.required],
 			Group: ['', Validators.required],
-			DefaultValue:[''],
+			DefaultValue: [''],
 			SubGroup: [''],
 			ControlType: ['', Validators.required],
 			DataType: ['', Validators.required],
@@ -64,27 +65,25 @@ export class UDFDetailPage extends PageBase {
 			{ Name: 'number' },
 			{ Name: 'bit' },
 		];
-		Promise.all([this.env.getType('ControlType'), this.env.getType('UDFGroupsType',true)]).then((values: any) => {
+		Promise.all([this.env.getType('ControlType'), this.env.getType('UDFGroupsType', true)]).then((values: any) => {
 			this.controlTypeList = values[0];
 			this.UDFGroupsType = values[1];
-			this.groupList = values[1].filter(d=> !values[1].some(s=>d.IDParent == s.Id));
+			this.groupList = values[1].filter((d) => !values[1].some((s) => d.IDParent == s.Id));
 			if (this.navParams) {
 				this.id = this.navParams.data.id;
 				this.item = this.navParams.data.item;
 				this.loadedData(event);
-			}
-			else super.preLoadData(event);
-			
+			} else super.preLoadData(event);
 		});
 	}
 
 	loadedData(event?: any, ignoredFromGroup?: boolean): void {
-		if(this.item.Group){
+		if (this.item.Group) {
 			let group = this.groupList.find((i) => i.Code == this.item.Group);
-			if(group) this.subGroupList = this.UDFGroupsType.filter((item) => item.IDParent == group.Id);
+			if (group) this.subGroupList = this.UDFGroupsType.filter((item) => item.IDParent == group.Id);
 		}
 		super.loadedData(event);
-		if(this.formGroup.controls.IsSystem.value) this.formGroup.disable();
+		if (this.formGroup.controls.IsSystem.value) this.formGroup.disable();
 	}
 	changeGroup(ev) {
 		if (this.formGroup.controls.SubGroup.value) {
@@ -92,7 +91,7 @@ export class UDFDetailPage extends PageBase {
 			this.formGroup.controls.SubGroup.markAsDirty();
 		}
 		if (ev != null) {
-			this.subGroupList = this.UDFGroupsType.filter((i:any) => i.IDParent == ev.Id);
+			this.subGroupList = this.UDFGroupsType.filter((i: any) => i.IDParent == ev.Id);
 		}
 	}
 	changeName() {
@@ -101,7 +100,7 @@ export class UDFDetailPage extends PageBase {
 			.split(' ')
 			.map((word: string) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
 			.join('');
-			code = lib.rempveSpecialCharacter(code);
+		code = lib.rempveSpecialCharacter(code);
 		this.formGroup.controls.Code.setValue(code);
 		this.formGroup.controls.Code.markAsDirty();
 		this.saveChange2();

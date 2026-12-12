@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef, ElementRef, QueryList, ViewChildren } from '@angular/core';
-import { NavController, LoadingController, AlertController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ElementRef, QueryList, ViewChildren, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -21,6 +21,7 @@ import { lib } from 'src/app/services/static/global-functions';
 	selector: 'app-contract-template-detail',
 	templateUrl: './contract-template-detail.page.html',
 	styleUrls: ['./contract-template-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class ContractTemplateDetailPage extends PageBase {
@@ -28,7 +29,7 @@ export class ContractTemplateDetailPage extends PageBase {
 	// polInsuranceList;
 	// polTaxList;
 	UDFList: any = [];
-	
+
 	typeList = [];
 	polEmployeeList = [];
 	polInsuranceList = [];
@@ -71,10 +72,10 @@ export class ContractTemplateDetailPage extends PageBase {
 			IDPolTax: [''],
 			IDPolInsurance: [''],
 			IDPolEmployee: [''],
-			IDPolPaidTimeOff:[''],
+			IDPolPaidTimeOff: [''],
 			ReminderBefore: [''],
 			Config: [''],
-			ArrayUDF : this.formBuilder.array([]),
+			ArrayUDF: this.formBuilder.array([]),
 			Template: [''],
 		});
 	}
@@ -86,68 +87,67 @@ export class ContractTemplateDetailPage extends PageBase {
 			this.polTaxProvider.read(),
 			this.env.getType('HRMContractTemplateType'),
 			this.polPaidTimeOffProvider.read(),
-			this.UDFProvider.read()
+			this.UDFProvider.read(),
 		]).then((resp: any) => {
 			this.polEmployeeList = resp[0].data;
 			this.polInsuranceList = resp[1].data;
 			this.polTaxList = resp[2].data;
 			this.typeList = resp[3];
 			this.polPaidTimeOffList = resp[4].data;
-			
+
 			const newItems: any[] = [];
 			const groupMap = new Map<string, string>(); // Group name -> UID
 			const subGroupMap = new Map<string, string>(); // `${Group}::${SubGroup}` -> UID
-			
+
 			// Step 1: Create Group-level display entries
-			const groups = [...new Set(resp[5].data.map(u => u.Group))];
-			
-			groups.forEach((groupName:any) => {
-			  const groupId = lib.generateUID();
-			  groupMap.set(groupName, groupId);
-			
-			  newItems.push({
-				Id: groupId,
-				Code: groupName,
-				Group: groupName,
-				Name :groupName,
-				SubGroup: null,
-				IDParent: null,
-				disabled: true
-			  });
+			const groups = [...new Set(resp[5].data.map((u) => u.Group))];
+
+			groups.forEach((groupName: any) => {
+				const groupId = lib.generateUID();
+				groupMap.set(groupName, groupId);
+
+				newItems.push({
+					Id: groupId,
+					Code: groupName,
+					Group: groupName,
+					Name: groupName,
+					SubGroup: null,
+					IDParent: null,
+					disabled: true,
+				});
 			});
-			
+
 			// Step 2: Create SubGroup-level display entries
-			const subGroups = [...new Set(resp[5].data.map(u => `${u.Group}::${u.SubGroup}`))];
-			
-			subGroups.forEach((key:any) => {
-			  let [groupName, subGroupName] = key.split('::');
-			  const subGroupId =  lib.generateUID();
-			  subGroupMap.set(key, subGroupId);
-			  subGroupName == 'null'? subGroupName = 'No sub group' : true;
-			  newItems.push({
-				Id: subGroupId,
-				Code: subGroupName,
-				Name :subGroupName,
-				Group: groupName,
-				SubGroup: subGroupName,
-				IDParent: groupMap.get(groupName),
-				disabled: true
-			  });
+			const subGroups = [...new Set(resp[5].data.map((u) => `${u.Group}::${u.SubGroup}`))];
+
+			subGroups.forEach((key: any) => {
+				let [groupName, subGroupName] = key.split('::');
+				const subGroupId = lib.generateUID();
+				subGroupMap.set(key, subGroupId);
+				subGroupName == 'null' ? (subGroupName = 'No sub group') : true;
+				newItems.push({
+					Id: subGroupId,
+					Code: subGroupName,
+					Name: subGroupName,
+					Group: groupName,
+					SubGroup: subGroupName,
+					IDParent: groupMap.get(groupName),
+					disabled: true,
+				});
 			});
-			
+
 			// Step 3: Update UDFList items to assign IDParent
-			resp[5].data.forEach(u => {
-			  const subKey = `${u.Group}::${u.SubGroup}`;
-			  u.IDParent = subGroupMap.get(subKey) || null;
+			resp[5].data.forEach((u) => {
+				const subKey = `${u.Group}::${u.SubGroup}`;
+				u.IDParent = subGroupMap.get(subKey) || null;
 			});
-			
+
 			// Step 4: Add all generated entries to UDFList
 			resp[5].data.unshift(...newItems);
-			this.buildFlatTree( resp[5].data,[]).then((rs:any)=>{
+			this.buildFlatTree(resp[5].data, []).then((rs: any) => {
 				this.UDFList = [...rs];
 				super.preLoadData(event);
-
-			})
+			});
 		});
 	}
 	loadedData(event?: any, ignoredFromGroup?: boolean): void {
@@ -168,7 +168,7 @@ export class ContractTemplateDetailPage extends PageBase {
 	isAccordionExpanded(id: string): boolean {
 		return this.openedFields.includes(id?.toString());
 	}
-	
+
 	changeUDF(e, fg) {
 		fg.get('Group').setValue(e?.Group);
 		fg.get('SubGroup').setValue(e?.SubGroup);
@@ -177,10 +177,10 @@ export class ContractTemplateDetailPage extends PageBase {
 		this.saveConfig();
 	}
 
-	patchConfig(){
+	patchConfig() {
 		let groups = <FormArray>this.formGroup.controls.ArrayUDF;
 		groups.clear();
-		if(this.item.Config){
+		if (this.item.Config) {
 			let array = JSON.parse(this.item.Config);
 			if (array && array.length > 0) {
 				array.forEach((field) => {
@@ -190,18 +190,18 @@ export class ContractTemplateDetailPage extends PageBase {
 		}
 	}
 	addConfig(field, openField = false) {
-		let matchField = this.UDFList.find(d=> d.Id == field.IDUDF);
+		let matchField = this.UDFList.find((d) => d.Id == field.IDUDF);
 		let groups = <FormArray>this.formGroup.controls.ArrayUDF;
 		let group = this.formBuilder.group({
 			Id: [lib.generateUID()],
 			Name: new FormControl({ value: matchField?.Name, disabled: true }),
 			IDUDF: [field?.IDUDF, Validators.required],
-			Group : new FormControl({ value: matchField?.Group, disabled: true }),
-			SubGroup : new FormControl({ value: matchField?.SubGroup, disabled: true }),
+			Group: new FormControl({ value: matchField?.Group, disabled: true }),
+			SubGroup: new FormControl({ value: matchField?.SubGroup, disabled: true }),
 			IsRequired: [field?.IsRequired],
-			DataSource :[JSON.parse(JSON.stringify(this.UDFList))],
+			DataSource: [JSON.parse(JSON.stringify(this.UDFList))],
 			// Id: new FormControl({ value: field?.Id, disabled: true }),
-			Code:[field?.Code],
+			Code: [field?.Code],
 		});
 		if (openField) {
 			this.openedFields.push(field?.Id.toString());
@@ -210,7 +210,7 @@ export class ContractTemplateDetailPage extends PageBase {
 	}
 
 	removeField(g, index) {
-		let groups =  <FormArray>this.formGroup.controls.ArrayUDF;
+		let groups = <FormArray>this.formGroup.controls.ArrayUDF;
 		if (g.controls.Id.value) {
 			this.env
 				.showPrompt('Are you sure you want to delete?', null, 'Delete')
@@ -241,16 +241,15 @@ export class ContractTemplateDetailPage extends PageBase {
 			});
 			return;
 		} else {
-			let rs  = groups.controls.map((g:any)=>  {
-				return{
+			let rs = groups.controls.map((g: any) => {
+				return {
 					IDUDF: g.controls.IDUDF.value,
 					Code: g.controls.Code.value,
 					IsRequired: g.controls.IsRequired.value,
-				}
-			})
+				};
+			});
 			this.formGroup.get('Config').setValue(JSON.stringify(rs));
 			this.formGroup.get('Config').markAsDirty();
-	
 		}
 		this.saveChange();
 	}
