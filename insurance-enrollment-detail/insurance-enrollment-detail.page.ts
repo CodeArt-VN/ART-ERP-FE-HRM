@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -20,6 +20,7 @@ import { InsuranceEnrollmentDetailModalPage } from './insurance-enrollment-detai
 	selector: 'app-insurance-enrollment-detail',
 	templateUrl: './insurance-enrollment-detail.page.html',
 	styleUrls: ['./insurance-enrollment-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class InsuranceEnrollmentDetailPage extends PageBase {
@@ -241,7 +242,6 @@ export class InsuranceEnrollmentDetailPage extends PageBase {
 		console.log('savedChange', savedItem);
 		super.savedChange(savedItem, form);
 		this.loadedData();
-
 	}
 
 	segmentView = 's1';

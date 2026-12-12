@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController, NavParams } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, ModalController, NavParams } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -12,6 +12,7 @@ import { lib } from 'src/app/services/static/global-functions';
 	selector: 'app-timesheet-cycle-modal',
 	templateUrl: './timesheet-cycle-modal.page.html',
 	styleUrls: ['./timesheet-cycle-modal.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class TimesheetCycleModalPage extends PageBase {
@@ -110,7 +111,8 @@ export class TimesheetCycleModalPage extends PageBase {
 			return null;
 		};
 	}
-	delete(publishEventCode = this.pageConfig.pageName) { //override pagebase để ko goback
+	delete(publishEventCode = this.pageConfig.pageName) {
+		//override pagebase để ko goback
 		if (this.pageConfig.ShowDelete) {
 			this.env
 				.actionConfirm('delete', this.selectedItems.length, this.item?.Name, this.pageConfig.pageTitle, () =>
@@ -120,7 +122,6 @@ export class TimesheetCycleModalPage extends PageBase {
 					this.env.showMessage('DELETE_RESULT_SUCCESS', 'success');
 					this.env.publishEvent({ Code: publishEventCode });
 					this.closeModal();
-					
 				})
 				.catch((err: any) => {
 					if (err != 'User abort action') this.env.showMessage('DELETE_RESULT_FAIL', 'danger');

@@ -7,7 +7,8 @@
 		<ion-refresher-content></ion-refresher-content>
 	</ion-refresher>
 
-	<ion-fab *ngIf="pageConfig.isShowFeature" [ngClass]="{'ion-hide-md-down' : pageConfig.isSubActive}" class="feature no-print" vertical="bottom" horizontal="start" slot="fixed">
+	@if (pageConfig.isShowFeature) {
+	<ion-fab [ngClass]="{'ion-hide-md-down' : pageConfig.isSubActive}" class="feature no-print" vertical="bottom" horizontal="start" slot="fixed">
 		<ion-list>
 			<ion-list-header lines="full">
 				<ion-label color="dark">{{'Policy type' | translate}}</ion-label>
@@ -18,14 +19,17 @@
 				<!-- <ion-note slot="end">{{items.length}}</ion-note> -->
 			</ion-item>
 			<ion-reorder-group [disabled]="!groupControl.showReorder" (ionItemReorder)="handleReorder($any($event))">
-				<ion-item [color]="g.Id == groupControl.selectedGroup?.Id? 'primary': '' " lines="full" button *ngFor="let g of groupControl.groupList" (click)="onGroupChange(g)">
+				@for (g of groupControl.groupList; track g) {
+				<ion-item [color]="g.Id == groupControl.selectedGroup?.Id? 'primary': '' " lines="full" button (click)="onGroupChange(g)">
 					<ion-icon aria-hidden="true" [name]="g.Icon || 'layers'" slot="start"></ion-icon>
 					<ion-label [title]="g.Id">{{g.Name | translate}}</ion-label>
 					<ion-reorder slot="end"></ion-reorder>
 				</ion-item>
+				}
 			</ion-reorder-group>
 		</ion-list>
 	</ion-fab>
+	}
 
 	<app-page-title class="ion-padding safe-max-width" [pageConfig]="pageConfig"></app-page-title>
 

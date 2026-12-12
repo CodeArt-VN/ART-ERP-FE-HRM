@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component, Input, ViewChild } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { ChangeDetectorRef, Component, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { HRM_TimesheetTemplateProvider, HRM_UDFProvider } from 'src/app/services/static/services.service';
@@ -15,6 +15,7 @@ import { HRM_TimesheetTemplateService } from '../.services/hrm-timesheet-templat
 	selector: 'app-timesheet-template-detail',
 	templateUrl: 'timesheet-template-detail.page.html',
 	styleUrls: ['timesheet-template-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class TimesheetTemplateDetailPage extends PageBase {
@@ -116,8 +117,8 @@ export class TimesheetTemplateDetailPage extends PageBase {
 			return;
 		}
 
-		Promise.all([this.env.getType('UDFGroupsType', true), this.udfProvider.read({ Group: 'TimesheetRecordInformation' }), this.env.getType('PayrollTemplateType')]).then(
-			(values: any) => {
+		Promise.all([this.env.getType('UDFGroupsType', true), this.udfProvider.read({ Group: 'TimesheetRecordInformation' }), this.env.getType('PayrollTemplateType')])
+			.then((values: any) => {
 				this.UDFGroups = values[0];
 
 				const rawUdfList = (values[1]?.data || []).filter((u) => (!u.SubGroup || u.SubGroup == 'tbl_HRM_TimesheetRecord') && u.IsDisabled == false);
@@ -175,13 +176,13 @@ export class TimesheetTemplateDetailPage extends PageBase {
 					this.UDFDataSource = [...rs];
 					afterUdfReady();
 				});
-			}
-		).catch((err) => {
-			console.log(err);
-			this.pageConfig.showSpinner = false;
-			this.env.showMessage('Cannot load UDF columns', 'danger');
-			event?.target?.complete?.();
-		});
+			})
+			.catch((err) => {
+				console.log(err);
+				this.pageConfig.showSpinner = false;
+				this.env.showMessage('Cannot load UDF columns', 'danger');
+				event?.target?.complete?.();
+			});
 	}
 
 	loadCycleConfig(event?: any) {
@@ -361,7 +362,7 @@ export class TimesheetTemplateDetailPage extends PageBase {
 		this.openedFields = Array.isArray(value) ? value : value ? [value] : [];
 	}
 
-	toggleAccordion(g: FormGroup) {
+	toggleAccordion(g: any) {
 		const key = this.getAccordionValue(g);
 		if (!key) return;
 		if (this.openedFields.includes(key)) {
@@ -380,7 +381,7 @@ export class TimesheetTemplateDetailPage extends PageBase {
 		}
 	}
 
-	getAccordionValue(g: FormGroup): string {
+	getAccordionValue(g: any): string {
 		return (g.get('AccordionKey')?.value ?? g.get('Id')?.value ?? '').toString();
 	}
 
@@ -388,7 +389,7 @@ export class TimesheetTemplateDetailPage extends PageBase {
 		return this.openedFields.includes(id?.toString());
 	}
 
-	getLinePreview(g: FormGroup): string {
+	getLinePreview(g: any): string {
 		if (this.segmentView === 's2') {
 			return g.get('SummaryMethod')?.value ?? '';
 		}
@@ -407,7 +408,7 @@ export class TimesheetTemplateDetailPage extends PageBase {
 
 	setSummaryItems() {
 		const groups = <FormArray>this.formGroup.controls.Lines;
-		const summaryGroups = groups.controls.filter((g: FormGroup) => !!g.get('IsSummary')?.value) as FormGroup[];
+		const summaryGroups = groups.controls.filter((g: any) => !!g.get('IsSummary')?.value) as FormGroup[];
 		let nextSummarySort = 1;
 
 		summaryGroups
@@ -417,23 +418,19 @@ export class TimesheetTemplateDetailPage extends PageBase {
 				if (aSort !== bSort) return aSort - bSort;
 				return Number(a.get('Sort')?.value ?? 0) - Number(b.get('Sort')?.value ?? 0);
 			})
-			.forEach((g: FormGroup) => {
+			.forEach((g: any) => {
 				if (!g.get('SummarySort')?.value) {
 					g.get('SummarySort')?.setValue(nextSummarySort);
 				}
 				nextSummarySort++;
 			});
 
-		groups.controls
-			.filter((g: FormGroup) => !g.get('IsSummary')?.value && !!g.get('SummarySort')?.value)
-			.forEach((g: FormGroup) => g.get('SummarySort')?.setValue(null));
+		groups.controls.filter((g: any) => !g.get('IsSummary')?.value && !!g.get('SummarySort')?.value).forEach((g: any) => g.get('SummarySort')?.setValue(null));
 
-		this.summaryItems = [...summaryGroups].sort(
-			(a: FormGroup, b: FormGroup) => Number(a.get('SummarySort')?.value ?? 0) - Number(b.get('SummarySort')?.value ?? 0)
-		);
+		this.summaryItems = [...summaryGroups].sort((a: FormGroup, b: FormGroup) => Number(a.get('SummarySort')?.value ?? 0) - Number(b.get('SummarySort')?.value ?? 0));
 	}
 
-	onSummaryChange(g: FormGroup) {
+	onSummaryChange(g: any) {
 		if (g.get('IsSummary')?.value && !g.get('SummarySort')?.value) {
 			const maxSummarySort = this.summaryItems.reduce((max, item: FormGroup) => Math.max(max, Number(item.get('SummarySort')?.value ?? 0)), 0);
 			g.get('SummarySort')?.setValue(maxSummarySort + 1);
@@ -458,14 +455,14 @@ export class TimesheetTemplateDetailPage extends PageBase {
 	async addSummaryLine() {
 		this.isOpenPopover = false;
 		const groups = this.formGroup.get('Lines') as FormArray;
-		const candidates = groups.controls.filter((g: FormGroup) => !g.get('IsSummary')?.value && !!g.get('Name')?.value);
+		const candidates = groups.controls.filter((g: any) => !g.get('IsSummary')?.value && !!g.get('Name')?.value);
 
 		if (!candidates.length) {
 			this.env.showMessage('No available fields to add to summary', 'warning');
 			return;
 		}
 
-		const inputs = candidates.map((g: FormGroup) => ({
+		const inputs = candidates.map((g: any) => ({
 			type: 'checkbox',
 			label: g.get('Name')?.value || g.get('Code')?.value,
 			value: this.getAccordionValue(g),
@@ -478,8 +475,8 @@ export class TimesheetTemplateDetailPage extends PageBase {
 			if (!selectedKeys?.length) return;
 
 			candidates
-				.filter((g: FormGroup) => selectedKeys.includes(this.getAccordionValue(g)))
-				.forEach((g: FormGroup, index: number) => {
+				.filter((g: any) => selectedKeys.includes(this.getAccordionValue(g)))
+				.forEach((g: any, index: number) => {
 					g.get('IsSummary')?.setValue(true);
 					g.get('IsSummary')?.markAsDirty();
 					g.get('SummarySort')?.setValue(this.summaryItems.length + index + 1);
@@ -521,7 +518,7 @@ export class TimesheetTemplateDetailPage extends PageBase {
 
 	doSummaryReorder(ev) {
 		const reorderedSummary = ev.detail.complete([...this.summaryItems]);
-		reorderedSummary.forEach((g: FormGroup, index: number) => {
+		reorderedSummary.forEach((g: any, index: number) => {
 			g.get('SummarySort')?.setValue(index + 1);
 			g.get('SummarySort')?.markAsDirty();
 		});
@@ -539,7 +536,7 @@ export class TimesheetTemplateDetailPage extends PageBase {
 
 	private mapCycleLines() {
 		const groups = this.formGroup.get('Lines') as FormArray;
-		return groups.controls.map((g: FormGroup) => {
+		return groups.controls.map((g: any) => {
 			const raw = g.getRawValue();
 			const udf = this.udfLookup.get(raw.IDUDF);
 			return {
@@ -598,11 +595,7 @@ export class TimesheetTemplateDetailPage extends PageBase {
 		try {
 			const resp: any = await this.pageProvider.read({ Take: 200, SortBy: 'Name' });
 			const templates = resp?.data || [];
-			const inputs = buildResetTemplatePromptInputs(
-				templates,
-				this.cycleIDTimesheetTemplate,
-				' (' + (await this.env.translateResource('current')) + ')'
-			);
+			const inputs = buildResetTemplatePromptInputs(templates, this.cycleIDTimesheetTemplate, ' (' + (await this.env.translateResource('current')) + ')');
 			if (!inputs.length) {
 				this.env.showMessage('No timesheet template available', 'warning');
 				return;
@@ -623,10 +616,7 @@ export class TimesheetTemplateDetailPage extends PageBase {
 				return;
 			}
 
-			await this.env.showLoading(
-				'Please wait for a few moments',
-				this.timesheetCycleProvider.resetConfig(this.idTimesheetCycleDetail, idTemplate)
-			);
+			await this.env.showLoading('Please wait for a few moments', this.timesheetCycleProvider.resetConfig(this.idTimesheetCycleDetail, idTemplate));
 			this.cycleConfigDirty = true;
 			this.formGroup.get('DeletedLines')?.setValue([]);
 			this.openedFields = [];
@@ -670,7 +660,7 @@ export class TimesheetTemplateDetailPage extends PageBase {
 		const groups = this.formGroup.get('Lines') as FormArray;
 		const idsBeforeSaving = new Set(groups.controls.map((g) => g.get('Id')?.value).filter((id) => !!id));
 		this.item = savedItem;
-		groups.controls.forEach((g: FormGroup) => {
+		groups.controls.forEach((g: any) => {
 			if (!g.get('IDTimesheetTemplate')?.value && this.item?.Id) {
 				g.get('IDTimesheetTemplate')?.setValue(this.item.Id);
 			}

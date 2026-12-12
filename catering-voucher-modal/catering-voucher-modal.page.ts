@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController, NavParams } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, ModalController, NavParams } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { HRM_ShiftProvider } from 'src/app/services/static/services.service';
@@ -12,6 +12,7 @@ import { environment } from 'src/environments/environment';
 	selector: 'app-catering-voucher-modal',
 	templateUrl: './catering-voucher-modal.page.html',
 	styleUrls: ['./catering-voucher-modal.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class CateringVoucherModalPage extends PageBase {

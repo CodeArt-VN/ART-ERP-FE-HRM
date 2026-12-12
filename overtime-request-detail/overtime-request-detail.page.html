@@ -12,7 +12,8 @@
 <ion-content [fullscreen]="true" appScrollbarTheme>
 	<!-- <app-page-title class="ion-padding safe-max-width" [pageConfig]="pageConfig"></app-page-title> -->
 	<div id="detail-page" style="position: absolute"></div>
-	<div class="main-view" *ngIf="item && pageConfig.showSpinner==false">
+	@if (item && pageConfig.showSpinner==false) {
+	<div class="main-view">
 		<div class="row-full shadow full-screen">
 			<div class="ion-padding">
 				<ion-grid fixed>
@@ -43,18 +44,15 @@
 										></app-form-control>
 									</ion-col>
 								</ion-row>
-
 								<!-- <app-form-control (change)="saveChange();" [field]="{id:'End', label:'Finishing time', type:'time', form:formGroup}"></app-form-control> -->
 							</ion-col>
 						</ion-row>
-
 						<ion-row class="hr-group">
 							<ion-col size="12" size-md="12" size-lg="12" size-xl="3">
 								<ion-list-header class="ion-no-padding">
 									<ion-label color="primary">{{'Staff list' | translate}}</ion-label>
 								</ion-list-header>
 							</ion-col>
-
 							<ion-col size="12" size-md="12" size-lg="12" size-xl="8">
 								<ion-row class="hr-group">
 									<ion-col size="12" size-md="12" size-lg="12" size-xl="12">
@@ -72,9 +70,11 @@
 												(sort)="onSort($event)"
 											>
 												<datatable-column [checkbox]="true" name="">
-													<ng-template datatable-header-template *ngIf="pageConfig.canEdit">
+													@if (pageConfig.canEdit) {
+													<ng-template datatable-header-template>
 														<input class="c-checkbox" type="checkbox" (change)="checkAllSelectedItems($event)" />
 													</ng-template>
+													}
 												</datatable-column>
 												<datatable-column class="col-id" name="#" property="Id" [navLink]="'staff'"></datatable-column>
 												<datatable-column class="col-name" name="FullName" property="FullName">
@@ -88,65 +88,69 @@
 														</ion-avatar>
 														<div>
 															<span class="bold"> &nbsp;{{i.FullName}}</span>
-															<small *ngIf="i.Code" class="no-warp"> {{i.Code}}</small>
+															@if (i.Code) {
+															<small class="no-warp"> {{i.Code}}</small>
+															}
 															<p style="margin: 0">{{i.JobTitle}}</p>
 														</div>
 													</ng-template>
 												</datatable-column>
 												<!-- <datatable-column class="col-name"  name="Full name" property="FullName">
-
-												</datatable-column> -->
+                        </datatable-column> -->
 												<!-- <datatable-column class="col-code" name="Job title" property="JobTitle"></datatable-column> -->
 												<!-- <datatable-column class="col-name flex-break" name="Title" property="Name"></datatable-column> -->
 											</app-data-table>
 										</div>
-										<!-- 									
-										<ng-container  *ngFor="let g of formGroup.controls.StaffDataSource.value">
-											<ion-chip >
-												<ion-avatar><ion-img #img [src]="g.Code? (imgPath + g.Code + '.jpg') : 'assets/avartar-empty.jpg'" (ionError)="img.src = 'assets/avartar-empty.jpg'"></ion-img></ion-avatar>
-												<ion-label *ngIf="g.FullName">{{ g.FullName }}</ion-label>
-												
-												<ion-icon *ngIf="this.pageConfig.canEdit"(click)="$event.stopPropagation();removeStaff(g)" name="close-circle"></ion-icon>
-											</ion-chip>
-										</ng-container> -->
+										<!--
+                    <ng-container  *ngFor="let g of formGroup.controls.StaffDataSource.value">
+                      <ion-chip >
+                        <ion-avatar><ion-img #img [src]="g.Code? (imgPath + g.Code + '.jpg') : 'assets/avartar-empty.jpg'" (ionError)="img.src = 'assets/avartar-empty.jpg'"></ion-img></ion-avatar>
+                        <ion-label *ngIf="g.FullName">{{ g.FullName }}</ion-label>
+                        <ion-icon *ngIf="this.pageConfig.canEdit"(click)="$event.stopPropagation();removeStaff(g)" name="close-circle"></ion-icon>
+                      </ion-chip>
+                    </ng-container> -->
 									</ion-col>
 								</ion-row>
 								<!-- <ion-row  *ngIf="this.pageConfig.canEdit">
-									<ion-col size="12" size-xl="4" *ngIf="pageConfig.canEdit && !isFromModal">
-										<ion-button (click)="showStaffPickerModal()"> {{ 'Add staff' | translate }} </ion-button>
-									</ion-col>
-								</ion-row> -->
+                <ion-col size="12" size-xl="4" *ngIf="pageConfig.canEdit && !isFromModal">
+                  <ion-button (click)="showStaffPickerModal()"> {{ 'Add staff' | translate }} </ion-button>
+                </ion-col>
+              </ion-row> -->
 							</ion-col>
 						</ion-row>
-
 						<ion-row class="hr-group">
 							<ion-col size="12" size-md="12" size-lg="12" size-xl="3">
 								<ion-list-header class="ion-no-padding">
 									<ion-label color="primary">{{'Time frame' | translate}}</ion-label>
 								</ion-list-header>
 							</ion-col>
-
 							<ion-col size="12" size-md="12" size-lg="12" size-xl="8">
-								<ion-row class="hr-group" *ngFor="let g of $any(formGroup.get('TimeFrames')).controls;let j = index">
+								@for (g of $any(formGroup.get('TimeFrames')).controls; track g; let j = $index) {
+								<ion-row class="hr-group">
 									<ion-col size="12" size-md="12" size-lg="12" size-xl="6">
 										<app-form-control [field]="{id:'Start', label:'Start date', type:'datetime-local', form: g}"></app-form-control>
 									</ion-col>
 									<ion-col size="12" size-md="12" size-lg="12" size-xl="6">
 										<app-form-control [field]="{id:'End', label:'End date', type:'datetime-local', form: g}"></app-form-control>
 									</ion-col>
-									<ion-col size="12" size-md="12" size-lg="12" size-xl="12" *ngIf="this.pageConfig.canEdit">
+									@if (this.pageConfig.canEdit) {
+									<ion-col size="12" size-md="12" size-lg="12" size-xl="12">
 										<ion-button (click)="$event.stopPropagation();removeTimeFrame(j)" size="small" fill="outline">
 											<ion-icon slot="start" name="trash"></ion-icon>
 											{{ 'Delete this time frame' | translate }}
 										</ion-button>
 									</ion-col>
+									}
 								</ion-row>
-
-								<ion-row class="hr-group" *ngIf="this.pageConfig.canEdit">
-									<ion-col size="12" size-xl="4" *ngIf="pageConfig.canEdit">
+								} @if (this.pageConfig.canEdit) {
+								<ion-row class="hr-group">
+									@if (pageConfig.canEdit) {
+									<ion-col size="12" size-xl="4">
 										<ion-button (click)="addTimeFrame({})"> {{ 'Add time frame' | translate }} </ion-button>
 									</ion-col>
+									}
 								</ion-row>
+								}
 							</ion-col>
 						</ion-row>
 						<ion-row>
@@ -164,20 +168,25 @@
 			</div>
 		</div>
 	</div>
+	}
 	<!-- <app-page-message [itemsLength]="item? 1: 0" [showSpinner]="pageConfig.showSpinner"></app-page-message> -->
 </ion-content>
 <ion-footer collapse="fade">
 	<ion-toolbar>
 		<div slot="start">
-			<ion-button fill="outline" *ngIf="item.Id && pageConfig.canDelete" (click)="delete()" color="danger"> {{'Delete' | translate}} </ion-button>
+			@if (item.Id && pageConfig.canDelete) {
+			<ion-button fill="outline" (click)="delete()" color="danger"> {{'Delete' | translate}} </ion-button>
+			}
 		</div>
 
 		<div slot="end">
-			<ion-button fill="outline" *ngIf="!item.Id" color="warning" (click)="closeModal()"> {{'Cancel' | translate}} </ion-button>
-			<ion-button fill="outline" *ngIf="item.Id && pageConfig.canEdit" (click)="refresh()" color="warning" [disabled]="!formGroup.dirty">
-				{{'Discard changes' | translate}}
-			</ion-button>
-			<ion-button [strong]="true" *ngIf="(pageConfig.canAdd || pageConfig.canEdit)" (click)="saveChange()" [disabled]="!formGroup.dirty"> {{'Save' | translate}} </ion-button>
+			@if (!item.Id) {
+			<ion-button fill="outline" color="warning" (click)="closeModal()"> {{'Cancel' | translate}} </ion-button>
+			} @if (item.Id && pageConfig.canEdit) {
+			<ion-button fill="outline" (click)="refresh()" color="warning" [disabled]="!formGroup.dirty"> {{'Discard changes' | translate}} </ion-button>
+			} @if ((pageConfig.canAdd || pageConfig.canEdit)) {
+			<ion-button [strong]="true" (click)="saveChange()" [disabled]="!formGroup.dirty"> {{'Save' | translate}} </ion-button>
+			}
 		</div>
 	</ion-toolbar>
 </ion-footer>

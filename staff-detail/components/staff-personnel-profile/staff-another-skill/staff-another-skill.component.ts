@@ -1,7 +1,7 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { AlertController, LoadingController, NavController } from '@ionic/angular';
+import { AlertController, LoadingController, NavController } from '@ionic/angular/lazy';
 import { concat, of, Subject } from 'rxjs';
 import { catchError, distinctUntilChanged, switchMap, tap } from 'rxjs/operators';
 import { PageBase } from 'src/app/page-base';
@@ -12,6 +12,7 @@ import { HRM_StaffAnotherSkillProvider, LIST_CountryProvider } from 'src/app/ser
 	selector: 'app-staff-another-skill',
 	templateUrl: './staff-another-skill.component.html',
 	styleUrls: ['./staff-another-skill.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffAnotherSkillComponent extends PageBase {
@@ -38,7 +39,7 @@ export class StaffAnotherSkillComponent extends PageBase {
 			Code: [row?.Code],
 			Name: [row?.Name],
 			Remark: [row?.Remark],
-			Type:[row?.Type],
+			Type: [row?.Type],
 			CreatedBy: new FormControl({ value: row?.CreatedBy, disabled: true }),
 			CreatedDate: new FormControl({ value: row?.CreatedDate, disabled: true }),
 			ModifiedBy: new FormControl({ value: row?.ModifiedBy, disabled: true }),
@@ -78,7 +79,7 @@ export class StaffAnotherSkillComponent extends PageBase {
 		this.env.showPrompt(null, 'Are you sure you want to delete?').then((_) => {
 			this.pageProvider.delete(Ids).then((resp) => {
 				this.items.splice(this.items.indexOf(row), 1);
-				this.env.showMessage('Delete successully!','success')
+				this.env.showMessage('Delete successully!', 'success');
 			});
 		});
 	}

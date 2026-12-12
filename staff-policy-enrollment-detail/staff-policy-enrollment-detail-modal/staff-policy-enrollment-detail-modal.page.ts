@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef, Input } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, Input, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -11,10 +11,10 @@ import { CommonService } from 'src/app/services/core/common.service';
 	selector: 'app-staff-policy-enrollment-detail-modal',
 	templateUrl: './staff-policy-enrollment-detail-modal.page.html',
 	styleUrls: ['./staff-policy-enrollment-detail-modal.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffPolicyEnrollmentDetailModalPage extends PageBase {
-
 	Items;
 	IDEnrollment;
 	staffDataSource = this.buildSelectDataSource((term) => {
@@ -36,8 +36,8 @@ export class StaffPolicyEnrollmentDetailModalPage extends PageBase {
 		super();
 		this.formGroup = formBuilder.group({
 			IDStaffList: [],
-			IDEnrollment:[this.IDEnrollment,Validators.required],
-			Remark:['']
+			IDEnrollment: [this.IDEnrollment, Validators.required],
+			Remark: [''],
 		});
 	}
 	preLoadData(event?: any): void {
@@ -67,7 +67,7 @@ export class StaffPolicyEnrollmentDetailModalPage extends PageBase {
 		const result = formData.IDStaffList.map((id) => ({
 			IDStaff: id,
 			IDEnrollment: this.IDEnrollment,
-			Remark: formData.Remark
+			Remark: formData.Remark,
 		}));
 		this.modalController.dismiss(result);
 	}

@@ -1,9 +1,6 @@
 <ion-header [translucent]="true">
-	<app-toolbar [page]="this">
-	
-	</app-toolbar>
+	<app-toolbar [page]="this"> </app-toolbar>
 </ion-header>
-
 
 <ion-content [fullscreen]="true" appScrollbarTheme class="header-table">
 	<app-page-title class="ion-padding safe-max-width" [pageConfig]="pageConfig"></app-page-title>
@@ -31,7 +28,9 @@
 					</ion-avatar>
 					<div>
 						<span class="bold">{{i._Staff.FullName}}</span>
-						<small *ngIf="i._Staff.Code" class="no-warp"> {{i._Staff.Code}}</small>
+						@if (i._Staff.Code) {
+						<small class="no-warp"> {{i._Staff.Code}}</small>
+						}
 						<br />
 						{{i.Email}}
 					</div>

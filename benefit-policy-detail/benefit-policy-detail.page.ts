@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component, Type } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { ChangeDetectorRef, Component, Type, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { HRM_PolBenefitDetailProvider, HRM_PolBenefitProvider, HRM_UDFProvider } from 'src/app/services/static/services.service';
@@ -12,6 +12,7 @@ import { BenefitPolicyDetailModalPage } from './benefit-policy-detail-modal/bene
 	selector: 'app-benefit-policy-detail',
 	templateUrl: 'benefit-policy-detail.page.html',
 	styleUrls: ['benefit-policy-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class BenefitPolicyDetailPage extends PageBase {

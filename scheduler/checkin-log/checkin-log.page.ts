@@ -1,5 +1,5 @@
-import { Component, Input, ViewChild } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import {
@@ -12,8 +12,8 @@ import {
 } from 'src/app/services/static/services.service';
 import { ActivatedRoute } from '@angular/router';
 import { FullCalendarComponent } from '@fullcalendar/angular'; // useful for typechecking
-import interactionPlugin from '@fullcalendar/interaction';
-import resourceTimelinePlugin from '@fullcalendar/resource-timeline';
+import interactionPlugin from '@fullcalendar/angular/interaction';
+import resourceTimelinePlugin from 'fullcalendar-scheduler/resource-timeline';
 
 import { lib } from 'src/app/services/static/global-functions';
 import { LogGeneratorPage } from '../../log-generator/log-generator.page';
@@ -24,6 +24,7 @@ import { buildCheckinLogEventHtml } from '../scheduler-display.util';
 	selector: 'app-checkin-log-component',
 	templateUrl: 'checkin-log.page.html',
 	styleUrls: ['checkin-log.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class CheckinLogComponent extends PageBase {

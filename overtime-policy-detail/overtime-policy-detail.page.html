@@ -5,7 +5,8 @@
 <ion-content [fullscreen]="true" appScrollbarTheme class="ion-padding">
 	<app-page-title class="ion-padding safe-max-width" [pageConfig]="pageConfig"></app-page-title>
 	<div id="detail-page" style="position: absolute"></div>
-	<div class="main-view" *ngIf="item && pageConfig.showSpinner==false">
+	@if (item && pageConfig.showSpinner==false) {
+	<div class="main-view">
 		<div class="row-full shadow full-screen">
 			<div class="ion-padding">
 				<ion-grid fixed>
@@ -22,30 +23,26 @@
 									(change)="saveChange();"
 									[field]="{id:'Type', label:'Shift type', type:'ng-select', dataSource:typeList, bindLabel:'Name', bindValue:'Code', form:formGroup,appendTo:'#detail-page'}"
 								></app-form-control>
-								<app-form-control (change)="saveChange();" [field]="{id:'EffectiveDate', label:'Effective date', type:'datetime-local', form:formGroup}"></app-form-control>
+								<app-form-control
+									(change)="saveChange();"
+									[field]="{id:'EffectiveDate', label:'Effective date', type:'datetime-local', form:formGroup}"
+								></app-form-control>
 								<!-- <app-form-control (change)="saveChange();" [field]="{id:'Start', label:'Starting time', type:'time', form:formGroup}"></app-form-control> -->
 								<div class="c-control">
 									<label class="c-label" for="Start"
-										>{{'Starting time' | translate}}
-										<span
-											*ngIf="!formGroup.controls.Start.valid && !formGroup.controls.Start.pending && (formGroup.controls.Start.dirty || submitAttempt)"
-											ion-text
-											color="danger"
-											>(*)</span
-										>
+										>{{'Starting time' | translate}} @if (!formGroup.controls.Start.valid && !formGroup.controls.Start.pending &&
+										(formGroup.controls.Start.dirty || submitAttempt)) {
+										<span ion-text color="danger">(*)</span>
+										}
 									</label>
 									<input class="c-input" id="Start" (change)="saveChange();" formControlName="Start" type="time" step="7" />
 								</div>
-
 								<div class="c-control">
 									<label class="c-label" for="Start"
-										>{{'Finishing time' | translate}}
-										<span
-											*ngIf="!formGroup.controls.Start.valid && !formGroup.controls.Start.pending && (formGroup.controls.Start.dirty || submitAttempt)"
-											ion-text
-											color="danger"
-											>(*)</span
-										>
+										>{{'Finishing time' | translate}} @if (!formGroup.controls.Start.valid && !formGroup.controls.Start.pending &&
+										(formGroup.controls.Start.dirty || submitAttempt)) {
+										<span ion-text color="danger">(*)</span>
+										}
 									</label>
 									<input class="c-input" id="Start" (change)="saveChange();" formControlName="End" type="time" step="7" />
 								</div>
@@ -57,23 +54,21 @@
 								<app-form-control (change)="saveChange();" [field]="{id:'IsOvernightShift', label:'Overnight', type:'checkbox', form:formGroup}"></app-form-control>
 							</ion-col>
 						</ion-row>
-
 						<ion-row class="hr-group">
 							<ion-col size="12" size-md="12" size-lg="12" size-xl="3">
 								<ion-list-header class="ion-no-padding">
 									<ion-label color="primary">{{'Rate' | translate}}</ion-label>
 								</ion-list-header>
 							</ion-col>
-
 							<ion-col size="12" size-md="12" size-lg="12" size-xl="8">
-								<ion-row class="hr-group" *ngFor="let g of $any(formGroup.get('PolRateOvertimes')).controls">
+								@for (g of $any(formGroup.get('PolRateOvertimes')).controls; track g) {
+								<ion-row class="hr-group">
 									<ion-col size="12" size-md="12" size-lg="12" size-xl="6">
 										<app-form-control (change)="saveChange();" [field]="{id:'Rate', label:'Rate', type:'number', form: g}"></app-form-control>
 										<app-form-control
 											(change)="saveChange();"
 											[field]="{id:'BonusPercentage', label:'Bonus percentage', type:'number', form: g}"
 										></app-form-control>
-
 										<app-form-control
 											(change)="saveChange();"
 											[field]="{id:'IsAddBonusBenefit', label:'Add bonus benefit', type:'checkbox', form: g}"
@@ -82,25 +77,28 @@
 									<ion-col size="12" size-md="12" size-lg="12" size-xl="6">
 										<!-- branchApply -->
 										<app-form-control
-										(change)="saveChange()"
-										[field]="{branchConfig:{showingType:'[Department,TitlePosition]'},id: 'ApplyBranches', label: 'Apply to', type: 'ng-select-branch', dataSource: branchList, bindLabel: 'Name', bindValue: 'Id', form: g, multiple: true, appendTo: '#detail-page'}"
-									>
-									</app-form-control>
+											(change)="saveChange()"
+											[field]="{branchConfig:{showingType:'[Department,TitlePosition]'},id: 'ApplyBranches', label: 'Apply to', type: 'ng-select-branch', dataSource: branchList, bindLabel: 'Name', bindValue: 'Id', form: g, multiple: true, appendTo: '#detail-page'}"
+										>
+										</app-form-control>
 									</ion-col>
 								</ion-row>
+								}
 							</ion-col>
 						</ion-row>
 						<ion-row>
 							<ion-col size="0" size-md="0" size-lg="0" size-xl="3"></ion-col>
-							<ion-col size="12" size-xl="4" *ngIf="pageConfig.canEdit">
+							@if (pageConfig.canEdit) {
+							<ion-col size="12" size-xl="4">
 								<ion-button (click)="addPolRateOverTime({})"> {{ 'Add rate' | translate }} </ion-button>
 							</ion-col>
+							}
 						</ion-row>
-						
 					</form>
 				</ion-grid>
 			</div>
 		</div>
 	</div>
+	}
 	<app-page-message [itemsLength]="item? 1: 0" [showSpinner]="pageConfig.showSpinner"></app-page-message>
 </ion-content>

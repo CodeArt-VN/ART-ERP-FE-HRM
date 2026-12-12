@@ -25,7 +25,6 @@
 					<app-form-control [field]="{id:'Remark', label:'Remark', type : 'textarea', form : formGroup }"></app-form-control>
 
 					<app-form-control [field]="{id:'Sort', label:'Sort', type : 'number', form : formGroup }" (change)="saveChange()"></app-form-control>
-
 				</ion-col>
 			</ion-row>
 		</ion-grid>
@@ -34,15 +33,19 @@
 <ion-footer collapse="fade">
 	<ion-toolbar>
 		<div slot="start">
-			<ion-button fill="outline" *ngIf="item.Id && pageConfig.canDelete" (click)="delete()" color="danger"> {{'Delete' | translate}} </ion-button>
+			@if (item.Id && pageConfig.canDelete) {
+			<ion-button fill="outline" (click)="delete()" color="danger"> {{'Delete' | translate}} </ion-button>
+			}
 		</div>
 
 		<div slot="end">
-			<ion-button fill="outline" *ngIf="!item.Id" color="warning" (click)="closeModal()"> {{'Cancel' | translate}} </ion-button>
-			<ion-button fill="outline" *ngIf="item.Id && pageConfig.canEdit" (click)="refresh()" color="warning" [disabled]="!formGroup.dirty">
-				{{'Discard changes' | translate}}
-			</ion-button>
-			<ion-button [strong]="true" *ngIf="(pageConfig.canAdd || pageConfig.canEdit)" (click)="saveChange()" [disabled]="!formGroup.dirty"> {{'Save' | translate}} </ion-button>
+			@if (!item.Id) {
+			<ion-button fill="outline" color="warning" (click)="closeModal()"> {{'Cancel' | translate}} </ion-button>
+			} @if (item.Id && pageConfig.canEdit) {
+			<ion-button fill="outline" (click)="refresh()" color="warning" [disabled]="!formGroup.dirty"> {{'Discard changes' | translate}} </ion-button>
+			} @if ((pageConfig.canAdd || pageConfig.canEdit)) {
+			<ion-button [strong]="true" (click)="saveChange()" [disabled]="!formGroup.dirty"> {{'Save' | translate}} </ion-button>
+			}
 		</div>
 	</ion-toolbar>
 </ion-footer>

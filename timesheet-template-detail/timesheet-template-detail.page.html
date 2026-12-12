@@ -1,28 +1,22 @@
 <ion-header [translucent]="true">
 	<app-toolbar [page]="this">
-		<ion-button
-			*ngIf="isCycleConfigMode && pageConfig.canEdit"
-			color="warning"
-			(click)="resetCycleConfig()"
-			title="{{'Reset from template' | translate}}"
-		>
+		@if (isCycleConfigMode && pageConfig.canEdit) {
+		<ion-button color="warning" (click)="resetCycleConfig()" title="{{'Reset from template' | translate}}">
 			<ion-icon slot="icon-only" name="refresh-circle-outline"></ion-icon>
 		</ion-button>
-		<ion-button
-			*ngIf="isCycleConfigMode && !pageConfig.canEdit"
-			color="tertiary"
-			(click)="reopenCycleConfig()"
-			title="{{'Reopen' | translate}}"
-		>
+		} @if (isCycleConfigMode && !pageConfig.canEdit) {
+		<ion-button color="tertiary" (click)="reopenCycleConfig()" title="{{'Reopen' | translate}}">
 			<ion-icon slot="icon-only" name="lock-open-outline"></ion-icon>
 		</ion-button>
+		}
 	</app-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" appScrollbarTheme class="header-table">
 	<app-page-title class="ion-padding safe-max-width" [pageConfig]="pageConfig"></app-page-title>
 	<div id="detail-page" style="position: absolute"></div>
-	<div class="main-view safe-max-width" *ngIf="item && pageConfig.showSpinner==false">
+	@if (item && pageConfig.showSpinner==false) {
+	<div class="main-view safe-max-width">
 		<div class="row-full shadow full-screen">
 			<ion-toolbar color="primary">
 				<ion-segment scrollable="true" (ionChange)="segmentChanged($event)" [value]="segmentView">
@@ -32,12 +26,14 @@
 					<ion-segment-button value="s2">
 						<ion-label>{{'Summary timesheet' | translate}}</ion-label>
 					</ion-segment-button>
-					<ion-segment-button value="s3" *ngIf="!isCycleConfigMode">
+					@if (!isCycleConfigMode) {
+					<ion-segment-button value="s3">
 						<ion-label>{{'Other information' | translate}}</ion-label>
 					</ion-segment-button>
+					}
 				</ion-segment>
-
-				<ion-buttons slot="end" *ngIf="segmentView=='s1' && pageConfig.canEdit">
+				@if (segmentView=='s1' && pageConfig.canEdit) {
+				<ion-buttons slot="end">
 					<ion-button (click)="presentCopyPopover($event)">
 						<ion-icon slot="start" name="add"></ion-icon>
 						{{'Add' | translate}}
@@ -50,31 +46,28 @@
 										<ion-icon name="add-circle-outline" color="success" slot="start"></ion-icon>
 										<ion-label>{{'Add' | translate}}</ion-label>
 									</ion-item>
-
-									<ion-item
-										title="{{'Add all' | translate}}"
-										[button]="true"
-										[detail]="false"
-										(click)="addAllTimesheetTemplateDetail()"
-										*ngIf="item?.Id && !isCycleConfigMode"
-									>
+									@if (item?.Id && !isCycleConfigMode) {
+									<ion-item title="{{'Add all' | translate}}" [button]="true" [detail]="false" (click)="addAllTimesheetTemplateDetail()">
 										<ion-icon name="clipboard-list" color="success" slot="start"></ion-icon>
 										<ion-label>{{'Add all' | translate}}</ion-label>
 									</ion-item>
+									}
 								</ion-list>
 							</ion-content>
 						</ng-template>
 					</ion-popover>
 				</ion-buttons>
-				<ion-buttons slot="end" *ngIf="segmentView=='s2' && pageConfig.canEdit">
+				} @if (segmentView=='s2' && pageConfig.canEdit) {
+				<ion-buttons slot="end">
 					<ion-button (click)="addSummaryLine()">
 						<ion-icon slot="start" name="add"></ion-icon>
 						{{'Add' | translate}}
 					</ion-button>
 				</ion-buttons>
+				}
 			</ion-toolbar>
-
-			<div *ngIf="segmentView == 's1'">
+			@if (segmentView == 's1') {
+			<div>
 				<div id="ng-select" style="position: absolute; z-index: 30005"></div>
 				<div class="template-lines-panel">
 					<ion-list>
@@ -82,125 +75,114 @@
 							<ion-label>{{'Data field' | translate }}</ion-label>
 							<ion-button (click)="toggleReorder()" fill="outline">{{'Sort' | translate }}</ion-button>
 						</ion-list-header>
-
 						<ion-reorder-group [disabled]="isDisabled" (ionItemReorder)="doReorder($event, formGroup.get('Lines')['controls'])">
-							<ng-container *ngFor="let g of formGroup.get('Lines')['controls']; let idx = index; trackBy: trackLineBy">
-								<div class="template-line" [style.order]="g.get('Sort').value">
-									<ion-item class="clickable" button detail="false" (click)="toggleAccordion(g)" lines="full">
-										<ion-label style="margin-right: 0" class="ion-text-wrap clickable">
-											<span *ngIf="g.get('Id').value">{{idx+1}} - </span>
-											<span class="bold">
-												{{g.get('Name').value}}
-												<small label>
-													<ion-text color="primary">{{getLinePreview(g)}}</ion-text>
-												</small>
-											</span>
-										</ion-label>
-
-										<ion-button color="danger" (click)="$event.stopPropagation();removeField(g,idx)" fill="clear" slot="end">
-											<ion-icon slot="icon-only" name="trash"></ion-icon>
-										</ion-button>
-
-										<ion-reorder slot="end"></ion-reorder>
-									</ion-item>
-
-									<div
-										*ngIf="isAccordionExpanded(getAccordionValue(g))"
-										class="ion-padding template-line-editor"
-										[style.background]="'var(--table-header-background)'"
-									>
-										<form [formGroup]="g" (click)="$event.stopPropagation()" [class.transition]="show">
-											<div class="template-line-toolbar">
-												<div class="toolbar-field toolbar-udf">
-													<app-form-control
-														(change)="changeUDF($event,g)"
-														[field]="{id:'IDUDF', label: 'UDF', type : 'ng-select', dataSource:UDFDataSource,bindLabel:'Name',bindValue:'Id',
+							@for (g of formGroup.get('Lines')['controls']; track trackLineBy(idx, g); let idx = $index) {
+							<div class="template-line" [style.order]="g.get('Sort').value">
+								<ion-item class="clickable" button detail="false" (click)="toggleAccordion(g)" lines="full">
+									<ion-label style="margin-right: 0" class="ion-text-wrap clickable">
+										@if (g.get('Id').value) {
+										<span>{{idx+1}} - </span>
+										}
+										<span class="bold">
+											{{g.get('Name').value}}
+											<small label>
+												<ion-text color="primary">{{getLinePreview(g)}}</ion-text>
+											</small>
+										</span>
+									</ion-label>
+									<ion-button color="danger" (click)="$event.stopPropagation();removeField(g,idx)" fill="clear" slot="end">
+										<ion-icon slot="icon-only" name="trash"></ion-icon>
+									</ion-button>
+									<ion-reorder slot="end"></ion-reorder>
+								</ion-item>
+								@if (isAccordionExpanded(getAccordionValue(g))) {
+								<div class="ion-padding template-line-editor" [style.background]="'var(--table-header-background)'">
+									<form [formGroup]="g" (click)="$event.stopPropagation()" [class.transition]="show">
+										<div class="template-line-toolbar">
+											<div class="toolbar-field toolbar-udf">
+												<app-form-control
+													(change)="changeUDF($event,g)"
+													[field]="{id:'IDUDF', label: 'UDF', type : 'ng-select', dataSource:UDFDataSource,bindLabel:'Name',bindValue:'Id',
 														form : g,appendTo:'#ng-select', treeConfig: {searchFnDefault: true,isTree: true, isCollapsed: true,rootCollapsed:false}}"
-													></app-form-control>
-												</div>
-												<div class="toolbar-field toolbar-type">
-													<app-form-control
-														(change)="changeType($event,g)"
-														[field]="{id:'Type', label: 'Type', type : 'ng-select',dataSource:timesheetTemplateType,bindLabel:'Name',bindValue:'Code',form : g ,appendTo:'#ng-select'}"
-													>
-													</app-form-control>
-												</div>
-												<div class="toolbar-field toolbar-sort">
-													<app-form-control [field]="{id:'Sort', label: 'Sort', type : 'number', form : g }" (change)="saveChange2()">
-													</app-form-control>
-												</div>
-												@if(g.get('IsSummary')?.value){
-												<div class="toolbar-field toolbar-method">
-													<app-form-control
-														[field]="{id:'SummaryMethod', label: 'Method',  type : 'ng-select', dataSource: methodSummary, form : g }"
-														(change)="saveChange2()"
-													>
-													</app-form-control>
-												</div>
-												}
-											</div>
-
-											<div class="template-line-meta" *ngIf="g.get('Name')?.value || g.get('Code')?.value">
-												<span class="meta-name" *ngIf="g.get('Name')?.value">{{ g.get('Name')?.value }}</span>
-												<span class="meta-sep" *ngIf="g.get('Code')?.value">·</span>
-												<span class="meta-code" *ngIf="g.get('Code')?.value">{{ g.get('Code')?.value }}</span>
-												<span class="meta-sep" *ngIf="g.get('ControlType')?.value">·</span>
-												<span class="meta-muted" *ngIf="g.get('ControlType')?.value">{{ g.get('ControlType')?.value }}</span>
-												<span class="meta-sep" *ngIf="g.get('DataType')?.value">·</span>
-												<span class="meta-muted" *ngIf="g.get('DataType')?.value">{{ g.get('DataType')?.value }}</span>
-											</div>
-
-											<div class="template-line-flags">
-												<app-form-control
-													[field]="{id:'IsSummary', label: 'Show on timesheet overview', type : 'checkbox', form : g }"
-													(change)="onSummaryChange(g)"
-												>
-												</app-form-control>
-												<app-form-control [field]="{id:'IsLock', label: 'Lock', type : 'checkbox', form : g }" (change)="saveChange2()">
-												</app-form-control>
-												<app-form-control
-													[field]="{id:'IsHidden', label: 'Hidden', type : 'checkbox', form : g }"
-													(change)="saveChange2()"
-												>
-												</app-form-control>
-											</div>
-
-											<div class="template-line-body" *ngIf="g.get('Type').value != 'Auto'">
-												<app-form-control
-													class="template-value-field"
-													[field]="{id:'UDFValue', label: g.get('Type').value == 'Formula' ? 'Formula' : 'Value', type : g.get('ControlType').value, dataSource:UDFList, form : g }"
-													(change)="saveChange2()"
-												>
-												</app-form-control>
-											</div>
-
-											<div
-												class="template-line-body"
-												*ngIf="g.get('Type').value == 'Auto' || (g.get('DefaultValue')?.value && g.get('Type').value != 'Formula')"
-											>
-												<app-form-control
-													class="template-value-field"
-													[field]="{id:'DefaultValue', label: 'Default value', type: 'textarea', form: g }"
-												>
-												</app-form-control>
-											</div>
-
-											<div class="template-line-remark">
-												<app-form-control
-													[field]="{id:'Remark', type : 'textarea', label: 'Remark', form : g }"
-													(change)="saveChange2()"
 												></app-form-control>
 											</div>
-										</form>
-									</div>
+											<div class="toolbar-field toolbar-type">
+												<app-form-control
+													(change)="changeType($event,g)"
+													[field]="{id:'Type', label: 'Type', type : 'ng-select',dataSource:timesheetTemplateType,bindLabel:'Name',bindValue:'Code',form : g ,appendTo:'#ng-select'}"
+												>
+												</app-form-control>
+											</div>
+											<div class="toolbar-field toolbar-sort">
+												<app-form-control [field]="{id:'Sort', label: 'Sort', type : 'number', form : g }" (change)="saveChange2()"> </app-form-control>
+											</div>
+											@if(g.get('IsSummary')?.value){
+											<div class="toolbar-field toolbar-method">
+												<app-form-control
+													[field]="{id:'SummaryMethod', label: 'Method',  type : 'ng-select', dataSource: methodSummary, form : g }"
+													(change)="saveChange2()"
+												>
+												</app-form-control>
+											</div>
+											}
+										</div>
+										@if (g.get('Name')?.value || g.get('Code')?.value) {
+										<div class="template-line-meta">
+											@if (g.get('Name')?.value) {
+											<span class="meta-name">{{ g.get('Name')?.value }}</span>
+											} @if (g.get('Code')?.value) {
+											<span class="meta-sep">·</span>
+											} @if (g.get('Code')?.value) {
+											<span class="meta-code">{{ g.get('Code')?.value }}</span>
+											} @if (g.get('ControlType')?.value) {
+											<span class="meta-sep">·</span>
+											} @if (g.get('ControlType')?.value) {
+											<span class="meta-muted">{{ g.get('ControlType')?.value }}</span>
+											} @if (g.get('DataType')?.value) {
+											<span class="meta-sep">·</span>
+											} @if (g.get('DataType')?.value) {
+											<span class="meta-muted">{{ g.get('DataType')?.value }}</span>
+											}
+										</div>
+										}
+										<div class="template-line-flags">
+											<app-form-control
+												[field]="{id:'IsSummary', label: 'Show on timesheet overview', type : 'checkbox', form : g }"
+												(change)="onSummaryChange(g)"
+											>
+											</app-form-control>
+											<app-form-control [field]="{id:'IsLock', label: 'Lock', type : 'checkbox', form : g }" (change)="saveChange2()"> </app-form-control>
+											<app-form-control [field]="{id:'IsHidden', label: 'Hidden', type : 'checkbox', form : g }" (change)="saveChange2()"> </app-form-control>
+										</div>
+										@if (g.get('Type').value != 'Auto') {
+										<div class="template-line-body">
+											<app-form-control
+												class="template-value-field"
+												[field]="{id:'UDFValue', label: g.get('Type').value == 'Formula' ? 'Formula' : 'Value', type : g.get('ControlType').value, dataSource:UDFList, form : g }"
+												(change)="saveChange2()"
+											>
+											</app-form-control>
+										</div>
+										} @if (g.get('Type').value == 'Auto' || (g.get('DefaultValue')?.value && g.get('Type').value != 'Formula')) {
+										<div class="template-line-body">
+											<app-form-control class="template-value-field" [field]="{id:'DefaultValue', label: 'Default value', type: 'textarea', form: g }">
+											</app-form-control>
+										</div>
+										}
+										<div class="template-line-remark">
+											<app-form-control [field]="{id:'Remark', type : 'textarea', label: 'Remark', form : g }" (change)="saveChange2()"></app-form-control>
+										</div>
+									</form>
 								</div>
-							</ng-container>
+								}
+							</div>
+							}
 						</ion-reorder-group>
 					</ion-list>
 				</div>
 			</div>
-
-			<div *ngIf="segmentView == 's2'">
+			} @if (segmentView == 's2') {
+			<div>
 				<div id="ng-select-summary" style="position: absolute; z-index: 30005"></div>
 				<div class="template-lines-panel">
 					<ion-list>
@@ -208,63 +190,66 @@
 							<ion-label>{{'Summary field' | translate }}</ion-label>
 							<ion-button (click)="toggleSummaryReorder()" fill="outline">{{'Sort' | translate }}</ion-button>
 						</ion-list-header>
-
 						<ion-reorder-group [disabled]="isSummaryReorderDisabled" (ionItemReorder)="doSummaryReorder($event)">
-							<ng-container *ngFor="let g of summaryItems; let idx = index; trackBy: trackLineBy">
-								<div class="template-line" [style.order]="g.get('SummarySort').value">
-									<ion-item class="clickable" button detail="false" (click)="toggleAccordion(g)" lines="full">
-										<ion-label style="margin-right: 0" class="ion-text-wrap clickable">
-											<span *ngIf="g.get('Id').value">{{idx+1}} - </span>
-											<span class="bold">
-												{{g.get('Name').value}}
-												<small label>
-													<ion-text color="primary">{{getLinePreview(g)}}</ion-text>
-												</small>
-											</span>
-										</ion-label>
-
-										<ion-reorder slot="end"></ion-reorder>
-									</ion-item>
-
-									<div
-										*ngIf="isAccordionExpanded(getAccordionValue(g))"
-										class="ion-padding template-line-editor"
-										[style.background]="'var(--table-header-background)'"
-									>
-										<form [formGroup]="g" (click)="$event.stopPropagation()" [class.transition]="show">
-											<div class="template-line-toolbar">
-												<div class="toolbar-field toolbar-method">
-													<app-form-control
-														[field]="{id:'SummaryMethod', label: 'Method',  type : 'ng-select', dataSource: methodSummary, form : g }"
-														(change)="saveChange2()"
-													>
-													</app-form-control>
-												</div>
-											</div>
-											<div class="template-line-meta" *ngIf="g.get('Name')?.value || g.get('Code')?.value">
-												<span class="meta-name" *ngIf="g.get('Name')?.value">{{ g.get('Name')?.value }}</span>
-												<span class="meta-sep" *ngIf="g.get('Code')?.value">·</span>
-												<span class="meta-code" *ngIf="g.get('Code')?.value">{{ g.get('Code')?.value }}</span>
-												<span class="meta-sep" *ngIf="g.get('DataType')?.value">·</span>
-												<span class="meta-muted" *ngIf="g.get('DataType')?.value">{{ g.get('DataType')?.value }}</span>
-											</div>
-											<div class="template-line-body" *ngIf="g.get('DefaultValue')?.value">
+							@for (g of summaryItems; track trackLineBy(idx, g); let idx = $index) {
+							<div class="template-line" [style.order]="g.get('SummarySort').value">
+								<ion-item class="clickable" button detail="false" (click)="toggleAccordion(g)" lines="full">
+									<ion-label style="margin-right: 0" class="ion-text-wrap clickable">
+										@if (g.get('Id').value) {
+										<span>{{idx+1}} - </span>
+										}
+										<span class="bold">
+											{{g.get('Name').value}}
+											<small label>
+												<ion-text color="primary">{{getLinePreview(g)}}</ion-text>
+											</small>
+										</span>
+									</ion-label>
+									<ion-reorder slot="end"></ion-reorder>
+								</ion-item>
+								@if (isAccordionExpanded(getAccordionValue(g))) {
+								<div class="ion-padding template-line-editor" [style.background]="'var(--table-header-background)'">
+									<form [formGroup]="g" (click)="$event.stopPropagation()" [class.transition]="show">
+										<div class="template-line-toolbar">
+											<div class="toolbar-field toolbar-method">
 												<app-form-control
-													class="template-value-field"
-													[field]="{id:'DefaultValue', label: 'Default value', type: 'textarea', form: g }"
+													[field]="{id:'SummaryMethod', label: 'Method',  type : 'ng-select', dataSource: methodSummary, form : g }"
+													(change)="saveChange2()"
 												>
 												</app-form-control>
 											</div>
-										</form>
-									</div>
+										</div>
+										@if (g.get('Name')?.value || g.get('Code')?.value) {
+										<div class="template-line-meta">
+											@if (g.get('Name')?.value) {
+											<span class="meta-name">{{ g.get('Name')?.value }}</span>
+											} @if (g.get('Code')?.value) {
+											<span class="meta-sep">·</span>
+											} @if (g.get('Code')?.value) {
+											<span class="meta-code">{{ g.get('Code')?.value }}</span>
+											} @if (g.get('DataType')?.value) {
+											<span class="meta-sep">·</span>
+											} @if (g.get('DataType')?.value) {
+											<span class="meta-muted">{{ g.get('DataType')?.value }}</span>
+											}
+										</div>
+										} @if (g.get('DefaultValue')?.value) {
+										<div class="template-line-body">
+											<app-form-control class="template-value-field" [field]="{id:'DefaultValue', label: 'Default value', type: 'textarea', form: g }">
+											</app-form-control>
+										</div>
+										}
+									</form>
 								</div>
-							</ng-container>
+								}
+							</div>
+							}
 						</ion-reorder-group>
 					</ion-list>
 				</div>
 			</div>
-
-			<div *ngIf="segmentView == 's3' && !isCycleConfigMode">
+			} @if (segmentView == 's3' && !isCycleConfigMode) {
+			<div>
 				<div class="ion-padding">
 					<ion-grid fixed>
 						<ion-row class="hr-group">
@@ -275,7 +260,9 @@
 							</ion-col>
 							<ion-col size="12" size-sm size-xl="4">
 								<app-form-control (change)="saveChange2()" [field]="{id: 'Name', label: 'Name', type: 'text', form: formGroup}">
-									<small label *ngIf="item?.Id">Id: {{item.Id}}</small>
+									@if (item?.Id) {
+									<small label>Id: {{item.Id}}</small>
+									}
 								</app-form-control>
 								<app-form-control (change)="saveChange2()" [field]="{id: 'Code', label: 'Code', type: 'text', form: formGroup}"> </app-form-control>
 								<app-form-control (change)="saveChange2()" [field]="{id: 'CheckInPolicy', label: 'Check in policy', type: 'text', form: formGroup}">
@@ -312,7 +299,8 @@
 								<app-form-control (change)="saveChange2()" [field]="{id: 'Remark', label: 'Remark', type: 'textarea', form: formGroup}"> </app-form-control>
 							</ion-col>
 						</ion-row>
-						<ion-row class="hr-group" *ngIf="item?.Id">
+						@if (item?.Id) {
+						<ion-row class="hr-group">
 							<ion-col size="12" size-sm="12" size-md="12" size-xl="3">
 								<ion-list-header class="ion-no-padding">
 									<ion-label color="primary">{{'Other information' | translate}}</ion-label>
@@ -325,10 +313,13 @@
 								<app-form-control [field]="{id: 'ModifiedDate', type: 'span-datetime', label: 'Last modified date', form: formGroup }"></app-form-control>
 							</ion-col>
 						</ion-row>
+						}
 					</ion-grid>
 				</div>
 			</div>
+			}
 		</div>
 	</div>
+	}
 	<app-page-message [itemsLength]="item ? 1 : 0" [showSpinner]="pageConfig.showSpinner"></app-page-message>
 </ion-content>

@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController, NavParams, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, ModalController, NavParams, PopoverController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { HRM_PayrollTemplateProvider, HRM_ShiftProvider, HRM_StaffPayrollProvider, HRM_TimesheetCycleProvider } from 'src/app/services/static/services.service';
@@ -10,6 +10,7 @@ import { lib } from 'src/app/services/static/global-functions';
 	selector: 'app-staff-payroll-modal',
 	templateUrl: './staff-payroll-modal.page.html',
 	styleUrls: ['./staff-payroll-modal.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffPayrollModalPage extends PageBase {

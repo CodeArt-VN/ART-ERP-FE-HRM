@@ -3,7 +3,8 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" appScrollbarTheme class="ion-padding">
-	<div class="main-view safe-max-width" *ngIf="item && pageConfig.showSpinner==false">
+	@if (item && pageConfig.showSpinner==false) {
+	<div class="main-view safe-max-width">
 		<ion-grid fixed>
 			<form [formGroup]="formGroup">
 				<ion-row class="hr-group">
@@ -27,15 +28,12 @@
 							[field]="{id: 'Type', label: 'HR policy tax', type: 'ng-select-status', dataSource: typeList, bindLabel: 'Name', bindValue: 'Code', form: formGroup}"
 						>
 						</app-form-control>
-						<app-form-control
-							*ngIf="formGroup.controls.Type.value == 'FixedTax'"
-							(change)="saveChange()"
-							[field]="{id: 'ContributionRate', label: 'Contribution rate', type: 'number', form: formGroup}"
-						>
+						@if (formGroup.controls.Type.value == 'FixedTax') {
+						<app-form-control (change)="saveChange()" [field]="{id: 'ContributionRate', label: 'Contribution rate', type: 'number', form: formGroup}">
 						</app-form-control>
+						}
 					</ion-col>
 				</ion-row>
-
 				<ion-row class="hr-group">
 					<ion-col size="12" size-sm="12" size-md="12" size-xl="3">
 						<ion-list-header class="ion-no-padding">
@@ -54,6 +52,7 @@
 				</ion-row></form
 		></ion-grid>
 	</div>
+	}
 
 	<app-page-message [itemsLength]="item? 1: 0" [showSpinner]="pageConfig.showSpinner"></app-page-message>
 </ion-content>

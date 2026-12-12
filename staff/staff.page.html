@@ -1,48 +1,57 @@
 <ion-header [translucent]="true">
-	<app-toolbar [page]="this">
-
-	</app-toolbar>
-	<ion-toolbar *ngIf="segmentView.viewList.length">
+	<app-toolbar [page]="this"> </app-toolbar>
+	@if (segmentView.viewList.length) {
+	<ion-toolbar>
 		<ion-segment scrollable="true" (ionChange)="segmentChanged($event)" [value]="activeViewIndex">
-			<ng-container *ngFor="let v of segmentView.viewList; let idx = index;">
-				<ion-segment-button [value]="idx">
-					<ion-label>{{ v.Name | translate }}</ion-label>
-				</ion-segment-button>
-			</ng-container>
+			@for (v of segmentView.viewList; track v; let idx = $index) {
+			<ion-segment-button [value]="idx">
+				<ion-label>{{ v.Name | translate }}</ion-label>
+			</ion-segment-button>
+			}
 		</ion-segment>
-
 		<ion-buttons slot="end">
-			<ion-button fill="outline" size="small" class="small-btn" *ngIf="pageConfig.canAdd" (click)="customizeView('add')">
+			@if (pageConfig.canAdd) {
+			<ion-button fill="outline" size="small" class="small-btn" (click)="customizeView('add')">
 				<ion-icon slot="start" name="add"></ion-icon>
 				{{'View' | translate}}
 			</ion-button>
-
-			<ion-button fill="outline" size="small" class="small-btn" *ngIf="pageConfig.canEdit" (click)="customizeView('edit')">
+			} @if (pageConfig.canEdit) {
+			<ion-button fill="outline" size="small" class="small-btn" (click)="customizeView('edit')">
 				<ion-icon slot="start" name="cog-outline"></ion-icon>
 				{{'Customize' | translate}}
 			</ion-button>
+			}
 		</ion-buttons>
 	</ion-toolbar>
+	}
 </ion-header>
 
 <ion-content [fullscreen]="true" appScrollbarTheme class="scrollx" [ngClass]="{withFeature: pageConfig.isShowFeature}" forceOverscroll="false">
-	<ion-fab *ngIf="pageConfig.isShowFeature" class="feature" vertical="top" [ngClass]="{'ion-hide-md-down': !pageConfig.isSubActive}" horizontal="end" slot="fixed">
-		<div class="ion-padding" *ngIf="editView">
+	@if (pageConfig.isShowFeature) {
+	<ion-fab class="feature" vertical="top" [ngClass]="{'ion-hide-md-down': !pageConfig.isSubActive}" horizontal="end" slot="fixed">
+		@if (editView) {
+		<div class="ion-padding">
 			<form [formGroup]="editView._formGroup">
 				<app-form-control [field]="{id:'ViewName', type : 'text', label: 'View name', form : editView._formGroup }" (change)="saveView(editView)"></app-form-control>
 				<ng-container>
-					<ion-list lines="none" *ngFor="let group of groupView">
+					@for (group of groupView; track group) {
+					<ion-list lines="none">
 						<ion-list-header>
 							<ion-label>
 								<h3>{{ group.Name | translate }}</h3>
 							</ion-label>
-							<ion-label (click)="removeAllFieldsFromShown()" *ngIf="group.Name == 'Shown' && groupView[0].Fields.length > 0">
+							@if (group.Name == 'Shown' && groupView[0].Fields.length > 0) {
+							<ion-label (click)="removeAllFieldsFromShown()">
 								<h3 class="hidden-all">{{ 'Hide all' | translate }}</h3>
 							</ion-label>
+							}
 						</ion-list-header>
 						<ion-reorder-group [disabled]="group.Name !== 'Shown'" (ionItemReorder)="doReorder($event, groupView[0].Fields, group.Name)">
-							<ion-item class="item-status" *ngFor="let field of group.Fields">
-								<ion-reorder *ngIf="group.Name === 'Shown'" slot="start"></ion-reorder>
+							@for (field of group.Fields; track field) {
+							<ion-item class="item-status">
+								@if (group.Name === 'Shown') {
+								<ion-reorder slot="start"></ion-reorder>
+								}
 								<span class="icon-status">
 									<ion-icon class="menu-icon" [color]="field.Color" [name]="field.Icon || 'pricetag-outline'"></ion-icon>
 								</span>
@@ -55,12 +64,16 @@
 									(ionChange)="group.Name === 'Shown' ? removeFieldFromShown(field) : addFieldToShown(field)"
 								></ion-toggle>
 							</ion-item>
+							}
 						</ion-reorder-group>
 					</ion-list>
+					}
 				</ng-container>
 			</form>
 		</div>
+		}
 	</ion-fab>
+	}
 
 	<app-page-title class="ion-padding safe-max-width" [pageConfig]="pageConfig"></app-page-title>
 
@@ -78,54 +91,47 @@
 			(sort)="onSort($event)"
 		>
 			<datatable-column class="col-checkbox cell" [checkbox]="true"></datatable-column>
-			<ng-container *ngFor="let col of viewStaffConfig?.Fields">
-				<datatable-column
-					[class]="
+			@for (col of viewStaffConfig?.Fields; track col) {
+			<datatable-column
+				[class]="
 				col.Code === 'Id' ? 'col-id' :
 				col.Code === 'FullName' ? 'col-name' :
 				col.Code === 'IDJobTitle' ? 'col-name' :
 				col.Code === 'CreatedDate' ? 'col-date' :
 				'col-code'"
-					[name]="col.Name"
-					[property]="col.Code"
-				>
-					<ng-template let-i="row" datatable-cell-template>
-						<ng-container [ngSwitch]="col.Code">
-							<!-- customize -->
-							<ng-container *ngSwitchCase="'Id'">
-								<div class="col-id cell">
-									<a [routerLink]="['/'+pageConfig.pageName+'/'+i.Id]">{{i.Id}}</a>
-								</div>
-							</ng-container>
-							<ng-container *ngSwitchCase="'FullName'">
-								<div (click)="nav('staff/'+i.Id,'forward')" class="col-name cell">
-									<ion-avatar class="avatar" slot="start">
-										<ion-img #img [src]="i.Avatar" (ionError)="img.src = 'assets/avartar-empty.jpg'"></ion-img>
-									</ion-avatar>
-									<div>
-										<span class="bold">{{i.FullName}}</span>
-										<small *ngIf="i.Code" class="no-warp"> {{i.Code}}</small>
-										<br />
-										{{i.Email}}
-									</div>
-								</div>
-							</ng-container>
-							<ng-container *ngSwitchCase="'CreatedDate'"> {{i.CreatedDate | date:'dd/MM/yyyy HH:mm'}} </ng-container>
-							<ng-container *ngSwitchCase="'ModifiedDate'"> {{i.CreatedDate | date:'dd/MM/yyyy HH:mm'}} </ng-container>
-							<ng-container *ngSwitchCase="'IDJobTitle'">
-								<app-branch-breadcrumbs
-									[Id]="i.IDJobTitle"
-									[Items]="env.jobTitleList"
-								>
-								</app-branch-breadcrumbs>
-							</ng-container>
-
-							<!-- defaut -->
-							<ng-container *ngSwitchDefault> {{i[col.Code]}} </ng-container>
-						</ng-container>
-					</ng-template>
-				</datatable-column>
-			</ng-container>
+				[name]="col.Name"
+				[property]="col.Code"
+			>
+				<ng-template let-i="row" datatable-cell-template>
+					@switch (col.Code) {
+					<!-- customize -->
+					@case ('Id') {
+					<div class="col-id cell">
+						<a [routerLink]="['/'+pageConfig.pageName+'/'+i.Id]">{{i.Id}}</a>
+					</div>
+					} @case ('FullName') {
+					<div (click)="nav('staff/'+i.Id,'forward')" class="col-name cell">
+						<ion-avatar class="avatar" slot="start">
+							<ion-img #img [src]="i.Avatar" (ionError)="img.src = 'assets/avartar-empty.jpg'"></ion-img>
+						</ion-avatar>
+						<div>
+							<span class="bold">{{i.FullName}}</span>
+							@if (i.Code) {
+							<small class="no-warp"> {{i.Code}}</small>
+							}
+							<br />
+							{{i.Email}}
+						</div>
+					</div>
+					} @case ('CreatedDate') { {{i.CreatedDate | date:'dd/MM/yyyy HH:mm'}} } @case ('ModifiedDate') { {{i.CreatedDate | date:'dd/MM/yyyy HH:mm'}} } @case
+					('IDJobTitle') {
+					<app-branch-breadcrumbs [Id]="i.IDJobTitle" [Items]="env.jobTitleList"> </app-branch-breadcrumbs>
+					}
+					<!-- defaut -->
+					@default { {{i[col.Code]}} } }
+				</ng-template>
+			</datatable-column>
+			}
 		</app-data-table>
 	</div>
 

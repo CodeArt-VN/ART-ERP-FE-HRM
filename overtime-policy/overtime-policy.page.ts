@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { Location } from '@angular/common';
@@ -10,6 +10,7 @@ import { lib } from 'src/app/services/static/global-functions';
 	selector: 'app-overtime-policy',
 	templateUrl: 'overtime-policy.page.html',
 	styleUrls: ['overtime-policy.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class OvertimePolicyPage extends PageBase {
@@ -25,7 +26,6 @@ export class OvertimePolicyPage extends PageBase {
 	) {
 		super();
 	}
-
 
 	loadedData(event?: any, ignoredFromGroup?: boolean): void {
 		this.items.forEach((i) => {

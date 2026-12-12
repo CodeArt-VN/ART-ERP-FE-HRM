@@ -4,7 +4,8 @@
 
 <ion-content [fullscreen]="true" appScrollbarTheme class="ion-padding">
 	<div id="ng-select-header" style="position: absolute; z-index: 30005"></div>
-	<div class="main-view" *ngIf="item && pageConfig.showSpinner==false">
+	@if (item && pageConfig.showSpinner==false) {
+	<div class="main-view">
 		<ion-grid fixed>
 			<form [formGroup]="formGroup">
 				<ion-row class="hr-group">
@@ -27,7 +28,6 @@
 							(change)="saveChange();"
 							[field]="{id: 'Status', label: 'Status', type: 'ng-select-status', dataSource: statusList, bindLabel: 'Name', bindValue: 'Code', form: formGroup}"
 						></app-form-control>
-
 						<app-form-control
 							[field]="{id:'EffectiveFrom', label: 'Effective from', type : 'datetime-local', placeholder: 'yyyy-MM-dd', form : formGroup }"
 							(change)="changeDate()"
@@ -40,7 +40,6 @@
 				</ion-row>
 			</form>
 		</ion-grid>
-
 		<div class="row-full shadow safe-max-width" style="max-width: 1760px">
 			<ion-toolbar color="primary">
 				<ion-segment scrollable="true" (ionChange)="segmentChanged($event)" [value]="segmentView">
@@ -51,31 +50,38 @@
 						<ion-label>{{'Other information' | translate}}</ion-label>
 					</ion-segment-button>
 				</ion-segment>
-				<ion-buttons slot="end" *ngIf="segmentView=='s1'"> </ion-buttons>
+				@if (segmentView=='s1') {
+				<ion-buttons slot="end"> </ion-buttons>
+				}
 			</ion-toolbar>
-			<div *ngIf="segmentView == 's1'">
+			@if (segmentView == 's1') {
+			<div>
 				<form [formGroup]="formGroup">
 					<ng-container formArrayName="Lines">
 						<app-data-table [rows]="formGroup.get('Lines')['controls']" [showSpinner]="pageConfig.showSpinner">
 							<datatable-empty-message subMessage="Please click add new to start...">
 								<ng-template datatable-empty-message-template>
 									<div>
-										<ion-button *ngIf="formGroup.controls.Id.value != null" size="small" (click)="addItemLine({}, true)">
+										@if (formGroup.controls.Id.value != null) {
+										<ion-button size="small" (click)="addItemLine({}, true)">
 											<ion-icon slot="start" name="add-circle-outline"></ion-icon>
 											{{ 'Add agreement' | translate }}
 										</ion-button>
+										}
 									</div>
 								</ng-template>
 							</datatable-empty-message>
-							<datatable-column [checkbox]="true" property="value" *ngIf="pageConfig.canEdit">
+							@if (pageConfig.canEdit) {
+							<datatable-column [checkbox]="true" property="value">
 								<ng-template datatable-header-template>
 									<input class="c-checkbox" type="checkbox" (change)="toggleSelectAll()" [checked]="isAllChecked" />
 								</ng-template>
 								<ng-template let-g="row" datatable-cell-template>
 									<!-- <app-input-control (change)="changeSelection(g, $event)"
-										[field]="{ id: 'IsChecked', label: 'Checked', type: 'checkbox', form: g }"></app-input-control> -->
+                      [field]="{ id: 'IsChecked', label: 'Checked', type: 'checkbox', form: g }"></app-input-control> -->
 								</ng-template>
 							</datatable-column>
+							}
 							<datatable-column class="col-id" name="No." property="#"></datatable-column>
 							<datatable-column class="col-code" name="Type" property="value">
 								<ng-template let-g="row" datatable-cell-template>
@@ -90,7 +96,6 @@
 									></app-input-control>
 								</ng-template>
 							</datatable-column>
-
 							<datatable-column class="col-code" name="SubType" property="value">
 								<ng-template let-g="row" datatable-cell-template>
 									@if(g.controls.Type.value =='Insurance'){
@@ -132,7 +137,6 @@
 									></app-input-control>
 								</ng-template>
 							</datatable-column>
-
 							<datatable-column class="col-name" name="Benefit name" property="value">
 								<ng-template let-g="row" datatable-cell-template>
 									@if(g.controls.Type.value =='Benefit'){
@@ -143,17 +147,14 @@
 											appendTo: '#ng-select-header' } "
 										(change)="saveChange()"
 									></app-input-control>
-
 									}
 								</ng-template>
 							</datatable-column>
-
 							<datatable-column class="col-name" name="Name" property="value">
 								<ng-template let-g="row" datatable-cell-template>
 									<app-input-control [field]="{ id: 'Name', label: 'Name', type: 'text', form: g } " (change)="saveChange()"></app-input-control>
 								</ng-template>
 							</datatable-column>
-
 							<datatable-column class="col-number" name="Company" property="value">
 								<ng-template let-g="row" datatable-cell-template>
 									@if(g.controls.Type.value =='Insurance'){
@@ -162,45 +163,48 @@
 										{ id: 'CoNewValue', label: 'CoNewValue', type: 'number', form: g}"
 										(change)="saveChange()"
 									></app-input-control>
-
 									}
 								</ng-template>
 							</datatable-column>
-
 							<datatable-column class="col-number" name="Employee" property="value">
 								<ng-template let-g="row" datatable-cell-template>
 									<app-input-control [field]="{ id: 'NewValue', label: 'NewValue', type: 'number', form: g}" (change)="saveChange()"></app-input-control>
 								</ng-template>
 							</datatable-column>
-
-							<datatable-column class="col-del" name="" property="value" *ngIf="pageConfig.canEdit">
+							@if (pageConfig.canEdit) {
+							<datatable-column class="col-del" name="" property="value">
 								<!-- <ng-template datatable-header-template>
-									<ion-icon
-										*ngIf="formGroup.get('Lines')['controls'].length > 0"
-										color="danger"
-										class="min-btn clickable"
-										name="trash-outline"
-										(click)="removeSelectedItems()"
-									></ion-icon>
-								</ng-template> -->
+                    <ion-icon
+                      *ngIf="formGroup.get('Lines')['controls'].length > 0"
+                      color="danger"
+                      class="min-btn clickable"
+                      name="trash-outline"
+                      (click)="removeSelectedItems()"
+                    ></ion-icon>
+                  </ng-template> -->
 								<ng-template let-g="row" let-idx="idx" datatable-cell-template>
 									<ion-icon color="danger" class="min-btn clickable" name="trash-outline" (click)="removeItem([g.controls.Id.value])"></ion-icon>
 								</ng-template>
 							</datatable-column>
+							}
 						</app-data-table>
 					</ng-container>
 				</form>
-				<div class="ion-padding" *ngIf="pageConfig.canEdit && formGroup.controls.Lines.value.length ">
+				@if (pageConfig.canEdit && formGroup.controls.Lines.value.length ) {
+				<div class="ion-padding">
 					<ion-button fill="clear" size="small" (click)="addItemLine({}, true)">
 						<ion-icon slot="start" name="add-circle-outline"></ion-icon>
 						{{ 'Add agreement' | translate }}
 					</ion-button>
 				</div>
+				}
 			</div>
-			<div *ngIf="segmentView == 's2'">
+			} @if (segmentView == 's2') {
+			<div>
 				<div class="ion-padding">
 					<ion-grid fixed>
-						<ion-row class="hr-group" *ngIf="item?.Id">
+						@if (item?.Id) {
+						<ion-row class="hr-group">
 							<ion-col size="12" size-sm="12" size-md="12" size-xl="3">
 								<ion-list-header class="ion-no-padding">
 									<ion-label color="primary">{{'Other information' | translate}}</ion-label>
@@ -220,22 +224,22 @@
 									[field]="{id: 'DocumentDate', label: 'Document date', type: 'datetime-local', form: formGroup}"
 									(change)="changeDate($event)"
 								></app-form-control>
-
 								<app-form-control
 									[field]="{id: 'PostingDate', label: 'Posting date', type: 'datetime-local', form: formGroup}"
 									(change)="changeDate($event)"
 								></app-form-control>
-
 								<app-form-control [field]="{id: 'DueDate', label: 'Due date', type: 'datetime-local', form: formGroup}" (change)="changeDate($event)">
 								</app-form-control>
-
 								<app-form-control [field]="{id: 'Remark', type: 'textarea', form: formGroup }" (change)="saveChange()"></app-form-control>
 							</ion-col>
 						</ion-row>
+						}
 					</ion-grid>
 				</div>
 			</div>
+			}
 		</div>
 	</div>
+	}
 	<app-page-message [itemsLength]="item? 1: 0" [showSpinner]="pageConfig.showSpinner"></app-page-message>
 </ion-content>

@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Location } from '@angular/common';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { SortConfig } from 'src/app/interfaces/options-interface';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -12,6 +12,7 @@ import { SYS_ConfigService } from 'src/app/services/custom/system-config.service
 	selector: 'app-staff-time-off-request',
 	templateUrl: 'staff-time-off-request.page.html',
 	styleUrls: ['staff-time-off-request.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffTimeOffRequestPage extends PageBase {
@@ -36,10 +37,10 @@ export class StaffTimeOffRequestPage extends PageBase {
 		this.pageConfig.sort = sorted;
 		Promise.all([this.env.getStatus('StandardApprovalStatus'), this.sysConfigService.getConfig(this.env.selectedBranch, ['TimeOffUsedApprovalModule'])]).then((values: any) => {
 			this.statusList = values[0];
-			if(values[1]){
+			if (values[1]) {
 				this.pageConfig = {
 					...this.pageConfig,
-					...values[1]
+					...values[1],
 				};
 			}
 			super.preLoadData();

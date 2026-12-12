@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -14,6 +14,7 @@ import { StaffPickerEnrollmentPage } from '../staff-picker-enrollment/staff-pick
 	selector: 'app-staff-benefit-enrollment-detail',
 	templateUrl: './staff-benefit-enrollment-detail.page.html',
 	styleUrls: ['./staff-benefit-enrollment-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffBenefitEnrollmentDetailPage extends PageBase {
@@ -63,7 +64,7 @@ export class StaffBenefitEnrollmentDetailPage extends PageBase {
 			EnrollmentDate: ['', Validators.required],
 			StaffPolBenefitEnrollmentDetails: this.formBuilder.array([]),
 			DeletedLines: [],
-			DeletedUDF:[]
+			DeletedUDF: [],
 		});
 	}
 	preLoadData(event?: any): void {

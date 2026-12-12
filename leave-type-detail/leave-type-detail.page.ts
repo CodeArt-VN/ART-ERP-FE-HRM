@@ -1,7 +1,7 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, Validators, FormControl } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { NavController, LoadingController, AlertController } from '@ionic/angular';
+import { NavController, LoadingController, AlertController } from '@ionic/angular/lazy';
 
 import { PageBase } from 'src/app/page-base';
 import { CommonService } from 'src/app/services/core/common.service';
@@ -12,6 +12,7 @@ import { BRA_BranchProvider, HRM_LeaveTypeProvider } from 'src/app/services/stat
 	selector: 'app-leave-type-detail',
 	templateUrl: './leave-type-detail.page.html',
 	styleUrls: ['./leave-type-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class LeaveTypeDetailPage extends PageBase {
@@ -54,9 +55,9 @@ export class LeaveTypeDetailPage extends PageBase {
 			MaxAge: [null],
 			BeforeHoliday: [null],
 			AfterHoliday: [null],
-			BadgeColor:[''],
-			Icon:[''],
-			Color:['']
+			BadgeColor: [''],
+			Icon: [''],
+			Color: [''],
 		});
 	}
 	_genderdataSource = [

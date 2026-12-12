@@ -1,15 +1,16 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, LoadingController, AlertController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
-import { FormBuilder, Validators, FormControl,FormArray } from '@angular/forms';
+import { FormBuilder, Validators, FormControl, FormArray } from '@angular/forms';
 import { CommonService } from 'src/app/services/core/common.service';
 import { HRM_PolOvertimeProvider } from 'src/app/services/static/services.service';
 @Component({
 	selector: 'app-overtime-policy-detail',
 	templateUrl: './overtime-policy-detail.page.html',
 	styleUrls: ['./overtime-policy-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class OvertimePolicyDetailPage extends PageBase {
@@ -40,49 +41,50 @@ export class OvertimePolicyDetailPage extends PageBase {
 			End: ['', Validators.required],
 			IsOvernightShift: [false],
 			MaxMinuteOfOTInCycle: [''],
-			EffectiveDate:[''],
-			ConvertToPTO:[''],
-			PolRateOvertimes: this.formBuilder.array([])
-
+			EffectiveDate: [''],
+			ConvertToPTO: [''],
+			PolRateOvertimes: this.formBuilder.array([]),
 		});
 	}
 
 	preLoadData(event?: any): void {
 		this.branchList = [...this.env.user.BranchList];
-		this.branchList.filter(d=> d.disabled).forEach(b=>{
-			b.disabled = false;
-		})
+		this.branchList
+			.filter((d) => d.disabled)
+			.forEach((b) => {
+				b.disabled = false;
+			});
 		this.env.getType('OvertimeType').then((data) => {
 			this.typeList = data;
 			super.preLoadData(event);
 		});
 	}
-	loadedData(){
+	loadedData() {
 		this.patchPolRateOvertime();
 		super.loadedData();
 	}
-	patchPolRateOvertime(){
+	patchPolRateOvertime() {
 		let groups = this.formGroup.get('PolRateOvertimes') as FormArray;
 		groups.clear();
-		if(this.item.PolRateOvertimes){
-			this.item.PolRateOvertimes.forEach(i=>{
+		if (this.item.PolRateOvertimes) {
+			this.item.PolRateOvertimes.forEach((i) => {
 				this.addPolRateOverTime(i);
-			})
+			});
 		}
-		if(!this.pageConfig.canEdit) groups.disable();
+		if (!this.pageConfig.canEdit) groups.disable();
 	}
-	addPolRateOverTime(line){
+	addPolRateOverTime(line) {
 		let groups = this.formGroup.get('PolRateOvertimes') as FormArray;
 		let group = this.formBuilder.group({
-			Id : [line?.Id],
-			Rate:[line?.Rate,Validators.required],
-			IsAddBonusBenefit:[line?.IsAddBonusBenefit],
-			BonusPercentage:[line?.BonusPercentage,Validators.required],
-			ApplyBranches : [line?.ApplyBranches]
+			Id: [line?.Id],
+			Rate: [line?.Rate, Validators.required],
+			IsAddBonusBenefit: [line?.IsAddBonusBenefit],
+			BonusPercentage: [line?.BonusPercentage, Validators.required],
+			ApplyBranches: [line?.ApplyBranches],
 		});
 		groups.push(group);
 	}
-	
+
 	async saveChange() {
 		super.saveChange2();
 	}

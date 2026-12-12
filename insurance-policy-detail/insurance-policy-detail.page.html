@@ -4,7 +4,8 @@
 
 <ion-content [fullscreen]="true" appScrollbarTheme class="ion-padding">
 	<div id="ng-select-header" style="position: absolute; z-index: 30005"></div>
-	<div class="main-view" *ngIf="item && pageConfig.showSpinner==false">
+	@if (item && pageConfig.showSpinner==false) {
+	<div class="main-view">
 		<ion-grid fixed>
 			<form [formGroup]="formGroup">
 				<ion-row class="hr-group">
@@ -22,12 +23,10 @@
 						</app-form-control>
 						<app-form-control (change)="saveChange()" [field]="{id: 'DateOfExpiry', label: 'Date of expiry', type: 'datetime-local', form: formGroup}">
 						</app-form-control>
-					
 					</ion-col>
 				</ion-row>
 			</form>
 		</ion-grid>
-
 		<div class="row-full shadow full-screen">
 			<ion-toolbar color="primary">
 				<ion-segment scrollable="true" (ionChange)="segmentChanged($event)" [value]="segmentView">
@@ -39,8 +38,8 @@
 					</ion-segment-button>
 				</ion-segment>
 			</ion-toolbar>
-
-			<div *ngIf="segmentView == 's1'">
+			@if (segmentView == 's1') {
+			<div>
 				<app-data-table
 					class="box-shadow responsive padding-number-right"
 					[rows]="item.Lines ?? []"
@@ -57,29 +56,31 @@
 					<datatable-column class="col-id" name="#" property="Id"></datatable-column>
 					<datatable-column class="col-name" name="Type" property="Type"></datatable-column>
 					<datatable-column class="col-name" name="Calculation method type" property="CalculationMethodType"></datatable-column>
-					<datatable-column class="col-number"  format="1.0-0" name="Rate co" property="RateCo"></datatable-column>
-					<datatable-column class="col-number" format="1.0-0"  name="Rate em" property="RateEm"></datatable-column>
-					<datatable-column class="col-icon" name="" property="Id" *ngIf="pageConfig.canEdit">
+					<datatable-column class="col-number" format="1.0-0" name="Rate co" property="RateCo"></datatable-column>
+					<datatable-column class="col-number" format="1.0-0" name="Rate em" property="RateEm"></datatable-column>
+					@if (pageConfig.canEdit) {
+					<datatable-column class="col-icon" name="" property="Id">
 						<!-- <ng-template datatable-header-template >
-							<ion-icon *ngIf="selectedItems.length>0" color="danger" class="min-btn clickable" name="pencil-outline" (click)="showModal()"></ion-icon>
-						</ng-template> -->
+                  <ion-icon *ngIf="selectedItems.length>0" color="danger" class="min-btn clickable" name="pencil-outline" (click)="showModal()"></ion-icon>
+                </ng-template> -->
 						<ng-template let-i="row" datatable-cell-template>
 							<ion-icon color="danger" class="min-btn clickable" name="pencil-outline" (click)="editLine(i)"></ion-icon>
 						</ng-template>
 					</datatable-column>
-
-					<datatable-column class="col-icon" name="" property="Id" *ngIf="pageConfig.canEdit">
+					} @if (pageConfig.canEdit) {
+					<datatable-column class="col-icon" name="" property="Id">
 						<!-- <ng-template datatable-header-template>
-							<ion-icon  *ngIf="selectedItems.length>0" color="danger" class="min-btn clickable" name="trash-outline" (click)="removeLine()"></ion-icon>
-						</ng-template> -->
-						
+                <ion-icon  *ngIf="selectedItems.length>0" color="danger" class="min-btn clickable" name="trash-outline" (click)="removeLine()"></ion-icon>
+              </ng-template> -->
 						<ng-template let-i="row" datatable-cell-template>
 							<ion-icon color="danger" class="min-btn clickable" name="trash-outline" (click)="removeLine(i)"></ion-icon>
 						</ng-template>
 					</datatable-column>
+					}
 				</app-data-table>
 				<div class="table-contain">
-					<div class="row" *ngIf="pageConfig.canEdit">
+					@if (pageConfig.canEdit) {
+					<div class="row">
 						<div class="cell">
 							<ion-button fill="clear" size="small" (click)="openModal = true;addLine({},true)">
 								<ion-icon slot="start" name="add-circle-outline"></ion-icon>
@@ -87,14 +88,18 @@
 							</ion-button>
 						</div>
 					</div>
+					}
 				</div>
 			</div>
+			}
 			<!-- Order information -->
-			<div *ngIf="segmentView == 's2'">
+			@if (segmentView == 's2') {
+			<div>
 				<ion-grid fixed>
 					<form [formGroup]="formGroup">
 						<!-- Other information -->
-						<ion-row class="hr-group" *ngIf="item.Id">
+						@if (item.Id) {
+						<ion-row class="hr-group">
 							<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
 								<ion-list-header class="ion-no-padding">
 									<ion-label color="primary">{{'Other information' | translate}}</ion-label>
@@ -110,10 +115,13 @@
 								<app-form-control [field]="{id: 'Remark', type: 'textarea', form: formGroup }" (change)="saveChange()"></app-form-control>
 							</ion-col>
 						</ion-row>
+						}
 					</form>
 				</ion-grid>
 			</div>
+			}
 		</div>
 	</div>
+	}
 	<app-page-message [itemsLength]="item? 1: 0" [showSpinner]="pageConfig.showSpinner"></app-page-message>
 </ion-content>

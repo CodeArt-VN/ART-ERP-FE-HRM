@@ -1,7 +1,7 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, Validators, FormControl } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { NavController, LoadingController, AlertController } from '@ionic/angular';
+import { NavController, LoadingController, AlertController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { CommonService } from 'src/app/services/core/common.service';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -12,6 +12,7 @@ import { BRA_BranchProvider, HRM_StaffProvider, HRM_StaffTimeOffRequestProvider,
 	selector: 'app-staff-time-off-request-detail',
 	templateUrl: './staff-time-off-request-detail.page.html',
 	styleUrls: ['./staff-time-off-request-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffTimeOffRequestDetailPage extends PageBase {
@@ -134,7 +135,7 @@ export class StaffTimeOffRequestDetailPage extends PageBase {
 			Take: 20,
 			Skip: 0,
 			IDDepartment: this.env.selectedBranchAndChildren,
-			Keyword: term ,
+			Keyword: term,
 			Id_ne: replacementId ? replacementId : null,
 		});
 	});

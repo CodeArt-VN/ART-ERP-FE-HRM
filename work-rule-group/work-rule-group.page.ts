@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
-import { BRA_BranchProvider,HRM_WorkRuleGroupProvider } from 'src/app/services/static/services.service';
+import { BRA_BranchProvider, HRM_WorkRuleGroupProvider } from 'src/app/services/static/services.service';
 import { Location } from '@angular/common';
 import { SortConfig } from 'src/app/interfaces/options-interface';
 import { WorkRuleGroupDetailPage } from '../work-rule-group-detail/work-rule-group-detail.page';
@@ -11,6 +11,7 @@ import { WorkRuleGroupDetailPage } from '../work-rule-group-detail/work-rule-gro
 	selector: 'app-work-rule-group',
 	templateUrl: 'work-rule-group.page.html',
 	styleUrls: ['work-rule-group.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class WorkRuleGroupPage extends PageBase {
@@ -57,5 +58,4 @@ export class WorkRuleGroupPage extends PageBase {
 		};
 		this.showModal(newItem);
 	}
-
 }

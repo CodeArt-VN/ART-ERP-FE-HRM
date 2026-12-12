@@ -1,5 +1,5 @@
-import { Component, ViewChild } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController } from '@ionic/angular';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import {
@@ -13,15 +13,16 @@ import {
 } from 'src/app/services/static/services.service';
 import { ActivatedRoute } from '@angular/router';
 import { FullCalendarComponent } from '@fullcalendar/angular'; // useful for typechecking
-import resourceTimelinePlugin from '@fullcalendar/resource-timeline';
+import resourceTimelinePlugin from 'fullcalendar-scheduler/resource-timeline';
 import { lib } from 'src/app/services/static/global-functions';
 import { PointModalPage } from '../point-modal/point-modal.page';
 import { StaffPayrollModalPage } from '../staff-payroll-modal/staff-payroll-modal.page';
-import dayGridPlugin from '@fullcalendar/daygrid';
+import dayGridPlugin from '@fullcalendar/angular/daygrid';
 @Component({
 	selector: 'app-timesheet-cycle-detail',
 	templateUrl: './timesheet-cycle-detail.page.html',
 	styleUrls: ['./timesheet-cycle-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class TimesheetCycleDetailPage extends PageBase {
@@ -125,16 +126,18 @@ export class TimesheetCycleDetailPage extends PageBase {
 		this.clearData();
 		if (this.IDTimesheet) {
 			this.query.CC = true;
-			this.staffTimesheetEnrollmentProvider.read({ IDTimesheet: this.IDTimesheet }).then((resp) => {
-				let resources = resp['data'];
-				//resources.unshift({FullName: 'OPEN SHIFT', Code:'', Department: '', JobTitle: ''})
-				this.calendarOptions.resources = resources;
-				this.getCalendar();
-				this.fc?.gotoDate(this.item.Start);
-			}).finally(()=>{
-				super.loadData(event);
-
-			});
+			this.staffTimesheetEnrollmentProvider
+				.read({ IDTimesheet: this.IDTimesheet })
+				.then((resp) => {
+					let resources = resp['data'];
+					//resources.unshift({FullName: 'OPEN SHIFT', Code:'', Department: '', JobTitle: ''})
+					this.calendarOptions.resources = resources;
+					this.getCalendar();
+					this.fc?.gotoDate(this.item.Start);
+				})
+				.finally(() => {
+					super.loadData(event);
+				});
 		} else {
 			this.loadedData(event);
 		}

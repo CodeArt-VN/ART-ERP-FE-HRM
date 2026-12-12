@@ -1,15 +1,16 @@
 <ion-header [translucent]="true">
 	<app-toolbar [page]="this">
 		<!-- <ion-button class="clickable" title="{{'Apply contract' | translate}}" (click)="applyPolicyFromContract()">
-			<ion-icon name="checkmark-outline" color="success" slot="icon-only"></ion-icon>
-		</ion-button> -->
+    <ion-icon name="checkmark-outline" color="success" slot="icon-only"></ion-icon>
+  </ion-button> -->
 	</app-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" appScrollbarTheme class="ion-padding">
 	<div id="ng-select-header" style="position: absolute; z-index: 30005"></div>
 
-	<div class="main-view" *ngIf="item && pageConfig.showSpinner==false">
+	@if (item && pageConfig.showSpinner==false) {
+	<div class="main-view">
 		<ion-grid fixed>
 			<form [formGroup]="formGroup">
 				<ion-row class="hr-group">
@@ -43,7 +44,6 @@
 				</ion-row>
 			</form>
 		</ion-grid>
-
 		<div class="row-full shadow full-screen">
 			<ion-toolbar color="primary">
 				<ion-segment scrollable="true" (ionChange)="segmentChanged($event)" [value]="segmentView">
@@ -61,8 +61,8 @@
 					</ion-segment-button>
 				</ion-segment>
 			</ion-toolbar>
-
-			<div class="ion-padding" *ngIf="segmentView == 's1'">
+			@if (segmentView == 's1') {
+			<div class="ion-padding">
 				<ion-grid fixed>
 					<form [formGroup]="formGroup">
 						<!-- Other information -->
@@ -72,7 +72,6 @@
 									<ion-label color="primary">{{'General information' | translate}}</ion-label>
 								</ion-list-header>
 							</ion-col>
-
 							<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="4">
 								<app-form-control
 									(change)="saveChange()"
@@ -97,8 +96,8 @@
 								></app-form-control>
 							</ion-col>
 						</ion-row>
-
-						<ion-row *ngIf="formGroup.get('PolTax')?.get('Id')?.value" class="hr-group">
+						@if (formGroup.get('PolTax')?.get('Id')?.value) {
+						<ion-row class="hr-group">
 							<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
 								<ion-list-header class="ion-no-padding">
 									<ion-label color="primary">{{'Tax policy' | translate}}</ion-label>
@@ -112,16 +111,17 @@
 								</app-form-control>
 							</ion-col>
 							<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="4">
+								@if (formGroup.get('PolTax')?.get('Type')?.value == 'FixedTax') {
 								<app-form-control
-									*ngIf="formGroup.get('PolTax')?.get('Type')?.value == 'FixedTax'"
 									(change)="saveConfig()"
 									[field]="{id: 'ContributionRate', label: 'Contribution rate', type: 'number', form: $any(formGroup.get('PolTax'))}"
 								>
 								</app-form-control>
+								}
 							</ion-col>
 						</ion-row>
-
-						<ion-row *ngIf="formGroup.get('PolInsurance')?.value?.length" class="hr-group">
+						} @if (formGroup.get('PolInsurance')?.value?.length) {
+						<ion-row class="hr-group">
 							<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
 								<ion-list-header class="ion-no-padding">
 									<ion-label color="primary">{{'Insurance policy' | translate}}</ion-label>
@@ -145,29 +145,30 @@
 									<datatable-column class="col-remark" name="Calculation method type" property="CalculationMethodType"></datatable-column>
 									<datatable-column class="col-remark" name="Rate co" property="RateCo"></datatable-column>
 									<datatable-column class="col-remark" name="Rate em" property="RateEm"></datatable-column>
-									<datatable-column class="col-icon" name="" property="Id" *ngIf="pageConfig.canEdit">
+									@if (pageConfig.canEdit) {
+									<datatable-column class="col-icon" name="" property="Id">
 										<!-- <ng-template datatable-header-template >
-										<ion-icon *ngIf="selectedItems.length>0" color="danger" class="min-btn clickable" name="pencil-outline" (click)="showModal()"></ion-icon>
-									</ng-template> -->
+                            <ion-icon *ngIf="selectedItems.length>0" color="danger" class="min-btn clickable" name="pencil-outline" (click)="showModal()"></ion-icon>
+                          </ng-template> -->
 										<ng-template let-i="row" datatable-cell-template>
 											<ion-icon color="danger" class="min-btn clickable" name="pencil-outline" (click)="editInsuranceLine(i)"></ion-icon>
 										</ng-template>
 									</datatable-column>
-
-									<datatable-column class="col-icon" name="" property="Id" *ngIf="pageConfig.canEdit">
+									} @if (pageConfig.canEdit) {
+									<datatable-column class="col-icon" name="" property="Id">
 										<!-- <ng-template datatable-header-template>
-										<ion-icon  *ngIf="selectedItems.length>0" color="danger" class="min-btn clickable" name="trash-outline" (click)="removeLine()"></ion-icon>
-									</ng-template> -->
-
+                          <ion-icon  *ngIf="selectedItems.length>0" color="danger" class="min-btn clickable" name="trash-outline" (click)="removeLine()"></ion-icon>
+                        </ng-template> -->
 										<ng-template let-i="row" datatable-cell-template>
 											<ion-icon color="danger" class="min-btn clickable" name="trash-outline" (click)="removeInsuranceLine(i)"></ion-icon>
 										</ng-template>
 									</datatable-column>
+									}
 								</app-data-table>
 							</ion-col>
 						</ion-row>
-
-						<ion-row *ngIf="formGroup.get('PolBenefit')?.value?.length" class="hr-group">
+						} @if (formGroup.get('PolBenefit')?.value?.length) {
+						<ion-row class="hr-group">
 							<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
 								<ion-list-header class="ion-no-padding">
 									<ion-label color="primary">{{'Allowance & welfare policy' | translate}}</ion-label>
@@ -175,67 +176,82 @@
 							</ion-col>
 							<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8">
 								<ion-row>
-									<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="6" *ngFor="let g of $any(formGroup.get('PolBenefit')).controls">
+									@for (g of $any(formGroup.get('PolBenefit')).controls; track g) {
+									<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="6">
 										<app-form-control
 											(change)="saveConfig()"
-											[field]="{id:g.get('Code')?.value, label: g.get('Label')?.value, type:g.get('ControlType')?.value, form: g }"
+											[field]="{id:$safeNavigationMigration(g.get('Code')?.value), label: $safeNavigationMigration(g.get('Label')?.value), type:$safeNavigationMigration(g.get('ControlType')?.value), form: g }"
 										>
 										</app-form-control>
 									</ion-col>
+									}
 								</ion-row>
 							</ion-col>
 						</ion-row>
-
-						<ion-row *ngFor="let gr of arrayUDFGroup" class="hr-group">
+						} @for (gr of arrayUDFGroup; track gr) {
+						<ion-row class="hr-group">
 							<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
 								<ion-list-header class="ion-no-padding">
 									<ion-label color="primary">{{gr.Name | translate}}</ion-label>
 								</ion-list-header>
 							</ion-col>
 							<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8">
-								<div class="main-view" *ngIf="pageConfig.showSpinner == false">
+								@if (pageConfig.showSpinner == false) {
+								<div class="main-view">
 									<ion-accordion-group [multiple]="true" [value]="openedFields" (ionChange)="accordionGroupChange($event)">
-										<ion-accordion [value]="sub.Key" *ngFor="let sub of gr.SubGroups" class="ion-accordion-bg">
+										@for (sub of gr.SubGroups; track sub) {
+										<ion-accordion [value]="sub.Key" class="ion-accordion-bg">
 											<div slot="header" class="bold header-ion-accordion clickable"><ion-text color="primary">{{sub.Name | translate}}</ion-text></div>
 											<div class="row" slot="content" class="ion-accordion-bg">
 												<ion-grid fixed style="padding: 0px">
 													<ion-row>
-														<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="6" *ngFor="let i of sub.Items">
+														@for (i of sub.Items; track i) {
+														<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="6">
 															<app-form-control
 																(change)="saveConfig()"
 																[field]="{ id: i.Code,dataSource:UDFList, type: i.ControlType, label: i.Name, form: $any(formGroup.controls.UDFConfig) }"
 															></app-form-control>
 														</ion-col>
+														}
 													</ion-row>
 												</ion-grid>
 											</div>
 										</ion-accordion>
+										}
 									</ion-accordion-group>
 								</div>
+								}
 							</ion-col>
 						</ion-row>
+						}
 					</form>
 				</ion-grid>
 			</div>
-
-			<div *ngIf="segmentView == 's2'">
+			} @if (segmentView == 's2') {
+			<div>
 				<ion-grid fixed>
 					<form [formGroup]="formGroup">
 						<!-- Other information -->
-						<ion-row class="hr-group" *ngIf="item.Id">
+						@if (item.Id) {
+						<ion-row class="hr-group">
 							<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="12">
 								<ion-toolbar>
 									<ion-buttons slot="end">
-										<ion-button title="{{'Update' | translate}}" *ngIf="pageConfig.canEdit && !isCustomTemplate" (click)="edit()">
+										@if (pageConfig.canEdit && !isCustomTemplate) {
+										<ion-button title="{{'Update' | translate}}" (click)="edit()">
 											<ion-icon size="medium" color="success" slot="icon-only" name="create-outline"></ion-icon>
 										</ion-button>
-										<ion-button title="{{'Preview' | translate}}" *ngIf="isCustomTemplate" (click)="preView()">
+										} @if (isCustomTemplate) {
+										<ion-button title="{{'Preview' | translate}}" (click)="preView()">
 											<ion-icon size="medium" name="eye-outline"></ion-icon>
 										</ion-button>
+										}
 									</ion-buttons>
 								</ion-toolbar>
-								<div *ngIf="!isCustomTemplate" [innerHtml]="formGroup.controls._ContractContent.value| safeHtml" class="ql-editor"></div>
-								<form *ngIf="isCustomTemplate" [formGroup]="formGroup" id="screenEditor">
+								@if (!isCustomTemplate) {
+								<div [innerHtml]="formGroup.controls._ContractContent.value| safeHtml" class="ql-editor"></div>
+								} @if (isCustomTemplate) {
+								<form [formGroup]="formGroup" id="screenEditor">
 									<!-- Create the editor container -->
 									<app-input-control
 										[field]="{
@@ -248,43 +264,47 @@
 										(change)="onTemplateChange($event)"
 									>
 									</app-input-control>
-									
 								</form>
-								<div class="c-control ion-text-right" *ngIf="pageConfig.canEdit && isCustomTemplate">
+								} @if (pageConfig.canEdit && isCustomTemplate) {
+								<div class="c-control ion-text-right">
 									<label class="c-label" for=""></label>
 									<ion-button (click)="saveContractContent()">{{'Save' | translate}}</ion-button>
 								</div>
+								}
 							</ion-col>
 						</ion-row>
+						}
 					</form></ion-grid
 				>
 			</div>
-
-			<div *ngIf="segmentView == 's3'">
-				<ion-row *ngIf="formGroup.get('PolEmployee')?.get('Id')?.value" class="hr-group">
+			} @if (segmentView == 's3') {
+			<div>
+				@if (formGroup.get('PolEmployee')?.get('Id')?.value) {
+				<ion-row class="hr-group">
 					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="12">
-						<div
-							*ngIf="formGroup.get('PolEmployee')?.get('Remark')?.value"
-							[innerHtml]="formGroup.get('PolEmployee')?.get('Remark')?.value | safeHtml"
-							class="ql-editor"
-						></div>
+						@if (formGroup.get('PolEmployee')?.get('Remark')?.value) {
+						<div [innerHtml]="$safeNavigationMigration(formGroup.get('PolEmployee')?.get('Remark')?.value) | safeHtml" class="ql-editor"></div>
+						}
 						<!-- <form *ngIf="showEditorContent" [formGroup]="formGroup" id="screenEditor">
-							<div #quillEditor style="min-height: calc(100vh - 400px)" id="editor" [innerHTML]="contractValue?.PolEmployee?.Remark ?? '' | safeHtml"></div>
-							<div class="c-control ion-text-right">
-								<label class="c-label" for=""></label>
-								<ion-button (click)="saveConfig()">{{'Save' | translate}}</ion-button>
-							</div>
-						</form> -->
+                <div #quillEditor style="min-height: calc(100vh - 400px)" id="editor" [innerHTML]="contractValue?.PolEmployee?.Remark ?? '' | safeHtml"></div>
+                <div class="c-control ion-text-right">
+                  <label class="c-label" for=""></label>
+                  <ion-button (click)="saveConfig()">{{'Save' | translate}}</ion-button>
+                </div>
+              </form> -->
 					</ion-col>
 				</ion-row>
+				}
 			</div>
-
+			}
 			<!-- Order information -->
-			<div *ngIf="segmentView == 's4'">
+			@if (segmentView == 's4') {
+			<div>
 				<ion-grid fixed>
 					<form [formGroup]="formGroup">
 						<!-- Other information -->
-						<ion-row class="hr-group" *ngIf="item.Id">
+						@if (item.Id) {
+						<ion-row class="hr-group">
 							<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
 								<ion-list-header class="ion-no-padding">
 									<ion-label color="primary">{{'Other information' | translate}}</ion-label>
@@ -300,10 +320,13 @@
 								<app-form-control [field]="{id: 'Remark', type: 'textarea', form: formGroup }" (change)="saveChange()"></app-form-control>
 							</ion-col>
 						</ion-row>
+						}
 					</form>
 				</ion-grid>
 			</div>
+			}
 		</div>
 	</div>
+	}
 	<app-page-message [itemsLength]="item? 1: 0" [showSpinner]="pageConfig.showSpinner"></app-page-message>
 </ion-content>

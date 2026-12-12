@@ -1,5 +1,5 @@
 <ion-header [translucent]="true">
-	<app-toolbar [page]="this" >
+	<app-toolbar [page]="this">
 		<ng-container startTitle>
 			<div style="margin: 0">
 				<ng-select
@@ -14,19 +14,21 @@
 					placeholder="{{'Select working schedule' | translate}}"
 				>
 					<ng-template ng-option-tmp let-i="item" let-search="searchTerm">
-						<div *ngIf="i">
+						@if (i) {
+						<div>
 							<div>
-								<span *ngFor="let l of i.levels">&nbsp;&nbsp;&nbsp;</span>
+								@for (l of i.levels; track l) {
+								<span>&nbsp;&nbsp;&nbsp;</span>
+								}
 								<span [ngOptionHighlight]="search">{{i.Name}}</span>
 							</div>
 						</div>
+						}
 					</ng-template>
 				</ng-select>
 			</div>
-		
 		</ng-container>
 
-		
 		<ion-segment segment class="segment-hide-down" (ionChange)="segmentChanged($event)" [value]="segmentView">
 			<ion-segment-button value="s1">
 				<ion-label>{{'Scheduler' | translate}}</ion-label>
@@ -39,97 +41,89 @@
 			</ion-segment-button>
 		</ion-segment>
 
-		<ng-container *ngIf="id">
-			<ion-button (click)="fcPrev()" title="{{'Previous week' | translate}}">
-				<ion-icon slot="icon-only" name="chevron-back"></ion-icon>
-			</ion-button>
-			<ion-button (click)="openJumpDate($event)" title="{{'Select date' | translate}}">
-				<ion-icon slot="icon-only" name="calendar-outline"></ion-icon>
-			</ion-button>
-			<ion-button (click)="fcNext()" title="{{'Next week' | translate}}">
-				<ion-icon slot="icon-only" name="chevron-forward"></ion-icon>
-			</ion-button>
-		</ng-container>
-
-		<ng-container *ngIf="segmentView == 's1'">
-			<!-- <ion-button *ngIf="id" (click)="fcToday()" title="{{'Move to current date' | translate}}"> {{'Today' | translate}} </ion-button> -->
-			<span class="split ion-hide-sm-down">|</span>
-
-			<ion-button *ngIf="id" (click)="calculationTimeOff()" title="{{'Calculation time off' | translate}}">
-					<ion-icon slot="icon-only" name="calculator-outline"></ion-icon>
-			</ion-button>
-
-			<ion-button *ngIf="id" (click)="massShiftAssignment()" title="{{'Mass shift allocation' | translate}}">
-				<ion-icon slot="icon-only" name="trail-sign-outline"></ion-icon>
-			</ion-button>
-			<ion-button *ngIf="id" (click)="massOTAssignment()" title="{{'Register overtime' | translate}}">
-				<ion-icon slot="icon-only" name="flash-outline"></ion-icon>
-			</ion-button>
-			<ion-button *ngIf="id" (click)="showStaffPickerModal()" title="{{'Add staff into working schedule' | translate}}">
-				<ion-icon slot="icon-only" name="person-add-outline"></ion-icon>
-			</ion-button>
-			<ion-button (click)="showFilter()" title="{{'show-filter' | translate}}">
-				<ion-icon slot="icon-only" [name]="pageConfig.isShowFeature? 'funnel':'funnel-outline' "></ion-icon>
-			</ion-button>
-
-			<ion-button *ngIf="id" title="{{'Over time' | translate}}" (click)="presentPopover($event)">
-				<ion-icon slot="icon-only" name="document-attach-outline"></ion-icon>
-			</ion-button>
-
-			<ion-popover #Popover [isOpen]="isOpenPopover" (didDismiss)="isOpenPopover = false">
-				<ng-template>
-					<ion-content scroll-y="false">
-						<ion-list lines="none">
-							<ion-item (click)="onClickImport()" [button]="true" [detail]="false" title="{{'Import' | translate}}">
-								<ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
-								<ion-label> {{'Import' | translate}}</ion-label>
-								<input class="hide-all" #importfile type="file" accept=".xlsx" (change)="importOvertimeRecords($event)" />
-							</ion-item>
-							<ion-item (click)="exportOvertimeRecords()" [button]="true" [detail]="false" title="{{'Export' | translate}}">
-								<ion-icon slot="start" name="cloud-download-outline"></ion-icon>
-								<ion-label> {{'Export' | translate}}</ion-label>
-							</ion-item>
-						</ion-list>
-					</ion-content>
-				</ng-template>
-				<!-- <ion-button *ngIf="!pageConfig.showSpinner" title="{{'Export' | translate}}" (click)="exportPayrollRecords()">
-					<ion-icon slot="icon-only" name="cog-outline"></ion-icon>
-				</ion-button> -->
-			</ion-popover>
-		</ng-container>
-
-		<ng-container *ngIf="segmentView == 's2' && 0">
-			<ion-button *ngIf="id" (click)="openCheckinLogListModal()" title="{{'Open timesheet log' | translate}}">
-				{{'Open timesheet log' |translate}}
-			</ion-button>
-
-			<span class="split ion-hide-sm-down">|</span>
-			<ion-button (click)="showFilter()" title="{{'Filter' | translate}}">
-				<ion-icon slot="icon-only" [name]="pageConfig.isShowFeature? 'funnel':'funnel-outline' "></ion-icon>
-			</ion-button>
-		</ng-container>
-
-		<ng-container *ngIf="segmentView == 's3'">
-			<span class="split ion-hide-sm-down">|</span>
-			<ion-button *ngIf="id" (click)="calculateTimesheet()" title="{{'Calculate timesheet' | translate}}">
-				<ion-icon name="calculator-outline" slot="icon-only"></ion-icon>
-			</ion-button>
-		</ng-container>
+		@if (id) {
+		<ion-button (click)="fcPrev()" title="{{'Previous week' | translate}}">
+			<ion-icon slot="icon-only" name="chevron-back"></ion-icon>
+		</ion-button>
+		<ion-button (click)="openJumpDate($event)" title="{{'Select date' | translate}}">
+			<ion-icon slot="icon-only" name="calendar-outline"></ion-icon>
+		</ion-button>
+		<ion-button (click)="fcNext()" title="{{'Next week' | translate}}">
+			<ion-icon slot="icon-only" name="chevron-forward"></ion-icon>
+		</ion-button>
+		} @if (segmentView == 's1') {
+		<!-- <ion-button *ngIf="id" (click)="fcToday()" title="{{'Move to current date' | translate}}"> {{'Today' | translate}} </ion-button> -->
+		<span class="split ion-hide-sm-down">|</span>
+		@if (id) {
+		<ion-button (click)="calculationTimeOff()" title="{{'Calculation time off' | translate}}">
+			<ion-icon slot="icon-only" name="calculator-outline"></ion-icon>
+		</ion-button>
+		} @if (id) {
+		<ion-button (click)="massShiftAssignment()" title="{{'Mass shift allocation' | translate}}">
+			<ion-icon slot="icon-only" name="trail-sign-outline"></ion-icon>
+		</ion-button>
+		} @if (id) {
+		<ion-button (click)="massOTAssignment()" title="{{'Register overtime' | translate}}">
+			<ion-icon slot="icon-only" name="flash-outline"></ion-icon>
+		</ion-button>
+		} @if (id) {
+		<ion-button (click)="showStaffPickerModal()" title="{{'Add staff into working schedule' | translate}}">
+			<ion-icon slot="icon-only" name="person-add-outline"></ion-icon>
+		</ion-button>
+		}
+		<ion-button (click)="showFilter()" title="{{'show-filter' | translate}}">
+			<ion-icon slot="icon-only" [name]="pageConfig.isShowFeature? 'funnel':'funnel-outline' "></ion-icon>
+		</ion-button>
+		@if (id) {
+		<ion-button title="{{'Over time' | translate}}" (click)="presentPopover($event)">
+			<ion-icon slot="icon-only" name="document-attach-outline"></ion-icon>
+		</ion-button>
+		}
+		<ion-popover #Popover [isOpen]="isOpenPopover" (didDismiss)="isOpenPopover = false">
+			<ng-template>
+				<ion-content scroll-y="false">
+					<ion-list lines="none">
+						<ion-item (click)="onClickImport()" [button]="true" [detail]="false" title="{{'Import' | translate}}">
+							<ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
+							<ion-label> {{'Import' | translate}}</ion-label>
+							<input class="hide-all" #importfile type="file" accept=".xlsx" (change)="importOvertimeRecords($event)" />
+						</ion-item>
+						<ion-item (click)="exportOvertimeRecords()" [button]="true" [detail]="false" title="{{'Export' | translate}}">
+							<ion-icon slot="start" name="cloud-download-outline"></ion-icon>
+							<ion-label> {{'Export' | translate}}</ion-label>
+						</ion-item>
+					</ion-list>
+				</ion-content>
+			</ng-template>
+			<!-- <ion-button *ngIf="!pageConfig.showSpinner" title="{{'Export' | translate}}" (click)="exportPayrollRecords()">
+        <ion-icon slot="icon-only" name="cog-outline"></ion-icon>
+      </ion-button> -->
+		</ion-popover>
+		} @if (segmentView == 's2' && 0) { @if (id) {
+		<ion-button (click)="openCheckinLogListModal()" title="{{'Open timesheet log' | translate}}"> {{'Open timesheet log' |translate}} </ion-button>
+		}
+		<span class="split ion-hide-sm-down">|</span>
+		<ion-button (click)="showFilter()" title="{{'Filter' | translate}}">
+			<ion-icon slot="icon-only" [name]="pageConfig.isShowFeature? 'funnel':'funnel-outline' "></ion-icon>
+		</ion-button>
+		} @if (segmentView == 's3') {
+		<span class="split ion-hide-sm-down">|</span>
+		@if (id) {
+		<ion-button (click)="calculateTimesheet()" title="{{'Calculate timesheet' | translate}}">
+			<ion-icon name="calculator-outline" slot="icon-only"></ion-icon>
+		</ion-button>
+		} }
 
 		<span class="split ion-hide-sm-down">|</span>
 	</app-toolbar>
 	<ion-popover class="scheduler-jump-date" [isOpen]="isOpenJumpDate" [event]="jumpDateEvent" (didDismiss)="isOpenJumpDate = false">
 		<ng-template>
-			<ion-datetime
-				presentation="date"
-				[firstDayOfWeek]="1"
-				[value]="jumpDate"
-				(ionChange)="jumpToDate($event)"
-			></ion-datetime>
+			<ion-datetime presentation="date" [firstDayOfWeek]="1" [value]="jumpDate" (ionChange)="jumpToDate($event)"></ion-datetime>
 		</ng-template>
 	</ion-popover>
-	<ion-toolbar *ngIf="id" style="--padding-start: 4px" class="segment-hide-up">
-		<ion-segment  (ionChange)="segmentChanged($event)" [value]="segmentView">
+	@if (id) {
+	<ion-toolbar style="--padding-start: 4px" class="segment-hide-up">
+		<ion-segment (ionChange)="segmentChanged($event)" [value]="segmentView">
 			<ion-segment-button value="s1">
 				<ion-label>{{'Scheduler' | translate}}</ion-label>
 			</ion-segment-button>
@@ -141,19 +135,20 @@
 			</ion-segment-button>
 		</ion-segment>
 	</ion-toolbar>
+	}
 </ion-header>
 
 <ion-content [fullscreen]="true" appScrollbarTheme class="_left" [ngClass]="{withFeature: pageConfig.isShowFeature}">
 	<div id="ng-select-main-page" style="position: absolute"></div>
-	<ion-fab *ngIf="pageConfig.isShowFeature" class="feature no-print" vertical="top" horizontal="end" slot="fixed">
+	@if (pageConfig.isShowFeature) {
+	<ion-fab class="feature no-print" vertical="top" horizontal="end" slot="fixed">
 		<div id="order-detail-page" style="position: absolute"></div>
 		<ion-list>
 			<ion-list-header lines="full">
 				<ion-label color="dark">{{'Working schedule' | translate}}</ion-label>
-
 				<!-- <ion-button size="small" (click)="toggleDateFilter()">
-					<ion-icon slot="icon-only" [name]="query.IDStatus=='[301]' ? 'calendar-outline' : 'calendar'"></ion-icon>
-				</ion-button> -->
+          <ion-icon slot="icon-only" [name]="query.IDStatus=='[301]' ? 'calendar-outline' : 'calendar'"></ion-icon>
+        </ion-button> -->
 			</ion-list-header>
 			<ion-item lines="full">
 				<div class="c-control">
@@ -168,12 +163,16 @@
 						placeholder="{{'Select working schedule' | translate}}"
 					>
 						<ng-template ng-option-tmp let-i="item" let-search="searchTerm">
-							<div *ngIf="i">
+							@if (i) {
+							<div>
 								<div>
-									<span *ngFor="let l of i.levels">&nbsp;&nbsp;&nbsp;</span>
+									@for (l of i.levels; track l) {
+									<span>&nbsp;&nbsp;&nbsp;</span>
+									}
 									<span [ngOptionHighlight]="search">{{i.Name}}</span>
 								</div>
 							</div>
+							}
 						</ng-template>
 					</ng-select>
 				</div>
@@ -186,19 +185,22 @@
 					<ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
 				</ion-button>
 			</ion-list-header>
-			<ion-item lines="full" *ngFor="let i of shiftList">
+			@for (i of shiftList; track i) {
+			<ion-item lines="full">
 				<ion-checkbox slot="start" [(ngModel)]="i.isChecked" (ionChange)="changeFilter()"></ion-checkbox>
 				<ion-label class="ion-text-wrap">
 					<ion-text [color]="i.Color">
 						<h3>{{i.Name}} <small>{{i.Start}}-{{i.End}}</small></h3>
 					</ion-text>
-					<p *ngIf="i.Remark">
+					@if (i.Remark) {
+					<p>
 						<small>{{i.ShiftType}}</small>
 					</p>
+					}
 				</ion-label>
 			</ion-item>
+			}
 		</ion-list>
-
 		<ion-list>
 			<ion-list-header class="filter-reset-header" lines="full">
 				<ion-label color="dark">{{'Location' | translate}}</ion-label>
@@ -206,41 +208,43 @@
 					<ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
 				</ion-button>
 			</ion-list-header>
-			<ion-item lines="full" *ngFor="let i of officeList">
+			@for (i of officeList; track i) {
+			<ion-item lines="full">
 				<ion-checkbox slot="start" [(ngModel)]="i.isChecked" (ionChange)="changeFilter()"></ion-checkbox>
 				<ion-label class="ion-text-wrap">
 					<ion-text>
 						<h3>{{i.Name}}</h3>
 					</ion-text>
-					<p *ngIf="i.Remark">
+					@if (i.Remark) {
+					<p>
 						<small>{{i.Remark}}</small>
 					</p>
+					}
 				</ion-label>
 			</ion-item>
+			}
 		</ion-list>
-
 		<!-- <ion-list>
-			<ion-list-header lines="full">
-				<ion-label color="dark">Loại ca</ion-label>
-			</ion-list-header>
-			<ion-item lines="full" *ngFor="let i of shifTypeList">
-				<ion-checkbox slot="start" [(ngModel)]="i.isChecked" (ionChange)="changeFilter()"></ion-checkbox>
-				<ion-label class="ion-text-wrap">
-					<ion-text [color]="i.Color">
-						<h3>{{i.Name}}</h3>
-					</ion-text>
-					<p *ngIf="i.Remark">
-						<small>{{i.Remark}}</small>
-					</p>
-				</ion-label>
-			</ion-item>
-		</ion-list> -->
+    <ion-list-header lines="full">
+      <ion-label color="dark">Loại ca</ion-label>
+    </ion-list-header>
+    <ion-item lines="full" *ngFor="let i of shifTypeList">
+      <ion-checkbox slot="start" [(ngModel)]="i.isChecked" (ionChange)="changeFilter()"></ion-checkbox>
+      <ion-label class="ion-text-wrap">
+        <ion-text [color]="i.Color">
+          <h3>{{i.Name}}</h3>
+        </ion-text>
+        <p *ngIf="i.Remark">
+          <small>{{i.Remark}}</small>
+        </p>
+      </ion-label>
+    </ion-item>
+  </ion-list> -->
 	</ion-fab>
-
+	} @if (!id) {
 	<app-page-message
 		message="Chưa chọn lịch làm việc"
 		subMessage="{{'Please select working schedule to begin' | translate}}"
-		*ngIf="!id"
 		[itemsLength]="id"
 		[showSpinner]="pageConfig.showSpinner"
 	>
@@ -257,16 +261,20 @@
 				placeholder="{{'Select working schedule' | translate}}"
 			>
 				<ng-template ng-option-tmp let-i="item" let-search="searchTerm">
-					<div *ngIf="i">
+					@if (i) {
+					<div>
 						<div>
-							<span *ngFor="let l of i.levels">&nbsp;&nbsp;&nbsp;</span>
+							@for (l of i.levels; track l) {
+							<span>&nbsp;&nbsp;&nbsp;</span>
+							}
 							<span [ngOptionHighlight]="search">{{i.Name}}</span>
 						</div>
 					</div>
+					}
 				</ng-template>
 			</ng-select>
 		</div>
 	</app-page-message>
+	}
 	<full-calendar #calendar [options]="calendarOptions"></full-calendar>
-
 </ion-content>

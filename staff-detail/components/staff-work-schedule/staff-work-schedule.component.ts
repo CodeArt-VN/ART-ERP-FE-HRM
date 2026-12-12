@@ -1,7 +1,7 @@
-import { ChangeDetectorRef, Component, Input } from '@angular/core';
-import { FormBuilder} from '@angular/forms';
+import { ChangeDetectorRef, Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { FormBuilder } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { AlertController, LoadingController, NavController } from '@ionic/angular';
+import { AlertController, LoadingController, NavController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { lib } from 'src/app/services/static/global-functions';
@@ -10,7 +10,8 @@ import { HRM_StaffLeaveBalanceHistoryProvider } from 'src/app/services/static/se
 	selector: 'app-staff-work-schedule',
 	templateUrl: './staff-work-schedule.component.html',
 	styleUrls: ['./staff-work-schedule.component.scss'],
-	standalone: false
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false,
 })
 export class StaffWorkScheduleComponent extends PageBase {
 	@Input() set sfId(value) {
@@ -40,7 +41,7 @@ export class StaffWorkScheduleComponent extends PageBase {
 					if (Math.abs(mins) < 600) {
 						return null;
 					}
-					return  lib.dateFormat(record.CreatedDate, 'dd/mm/yyyy') ;
+					return lib.dateFormat(record.CreatedDate, 'dd/mm/yyyy');
 				},
 			},
 		];

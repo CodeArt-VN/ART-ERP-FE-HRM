@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, LoadingController, AlertController, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, PopoverController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -11,6 +11,7 @@ import { conflictingShiftLabel, isReservedShiftCode } from './shift-code.rules';
 	selector: 'app-shift-detail',
 	templateUrl: './shift-detail.page.html',
 	styleUrls: ['./shift-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class ShiftDetailPage extends PageBase {
@@ -60,8 +61,7 @@ export class ShiftDetailPage extends PageBase {
 	}
 
 	applyTimeOffCodeValidator() {
-		const reserved: ValidatorFn = (control: AbstractControl): ValidationErrors | null =>
-			isReservedShiftCode(control.value, this.timeOffCodes) ? { timeOffCode: true } : null;
+		const reserved: ValidatorFn = (control: AbstractControl): ValidationErrors | null => (isReservedShiftCode(control.value, this.timeOffCodes) ? { timeOffCode: true } : null);
 		const code = this.formGroup.get('Code');
 		const name = this.formGroup.get('Name');
 		code?.setValidators(reserved);

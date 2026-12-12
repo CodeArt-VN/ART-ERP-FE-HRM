@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -22,6 +22,7 @@ import { StaffPolicyEnrollmentDetailModalPage } from './staff-policy-enrollment-
 	selector: 'app-staff-policy-enrollment-detail',
 	templateUrl: './staff-policy-enrollment-detail.page.html',
 	styleUrls: ['./staff-policy-enrollment-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffPolicyEnrollmentDetailPage extends PageBase {

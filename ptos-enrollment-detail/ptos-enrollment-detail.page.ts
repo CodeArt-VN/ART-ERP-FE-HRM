@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, LoadingController, AlertController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -13,6 +13,7 @@ import { catchError, distinctUntilChanged, switchMap, tap } from 'rxjs/operators
 	selector: 'app-ptos-enrollment-detail',
 	templateUrl: './ptos-enrollment-detail.page.html',
 	styleUrls: ['./ptos-enrollment-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class PTOsEnrollmentDetailPage extends PageBase {
@@ -75,13 +76,12 @@ export class PTOsEnrollmentDetailPage extends PageBase {
 		this.segmentView = ev.detail.value;
 	}
 
-
 	staffDataSource = this.buildSelectDataSource((term) => {
 		return this.staffProvider.search({
 			Take: 20,
 			Skip: 0,
 			IDDepartment: this.env.selectedBranchAndChildren,
-			Keyword: term 
+			Keyword: term,
 		});
 	});
 

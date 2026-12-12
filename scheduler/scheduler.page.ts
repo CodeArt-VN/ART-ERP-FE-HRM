@@ -1,5 +1,5 @@
-import { Component, ViewChild } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import {
@@ -23,8 +23,8 @@ import { FullCalendarComponent } from '@fullcalendar/angular'; // useful for typ
 import { StaffPickerPage } from '../staff-picker/staff-picker.page';
 import { SchedulerGeneratorPage } from '../scheduler-generator/scheduler-generator.page';
 import { lib } from 'src/app/services/static/global-functions';
-import resourceTimelinePlugin from '@fullcalendar/resource-timeline';
-import interactionPlugin from '@fullcalendar/interaction';
+import resourceTimelinePlugin from 'fullcalendar-scheduler/resource-timeline';
+import interactionPlugin from '@fullcalendar/angular/interaction';
 
 import { OvertimeRequestDetailPage } from '../overtime-request-detail/overtime-request-detail.page';
 import { AdvanceFilterModalComponent } from 'src/app/modals/advance-filter-modal/advance-filter-modal.component';
@@ -39,8 +39,22 @@ import { resolveTimesheetPointCard } from '../point-modal/point-modal.staff';
 import { TimesheetLogPage } from './timesheet-log/timesheet-log.page';
 import { StaffPayrollModalPage } from '../staff-payroll-modal/staff-payroll-modal.page';
 import { TranslateService } from '@ngx-translate/core';
-import { el, ew } from '@fullcalendar/core/internal-common';
-import { buildCheckinLogEventHtml, buildStaffResourceLabelHtml, buildTimesheetChipHtml, calendarViewDateRange, canShowStaffUnenrollButton, eventInkVar, ionicColorToken, isNightShift, buildSchedulerShiftEventHtml, shouldShowTimesheetPointModal, tintEventColor, visibleCalendarStartDate, restoreCheckedById, clearChecked } from './scheduler-display.util';
+import {
+	buildCheckinLogEventHtml,
+	buildStaffResourceLabelHtml,
+	buildTimesheetChipHtml,
+	calendarViewDateRange,
+	canShowStaffUnenrollButton,
+	eventInkVar,
+	ionicColorToken,
+	isNightShift,
+	buildSchedulerShiftEventHtml,
+	shouldShowTimesheetPointModal,
+	tintEventColor,
+	visibleCalendarStartDate,
+	restoreCheckedById,
+	clearChecked,
+} from './scheduler-display.util';
 import { buildTimesheetCalculationByDatePayload, buildTimesheetCalculationPromptMessage } from '../staff-timesheet/staff-timesheet.columns';
 import { officesForAssignment, readTimesheetOption } from '../timesheet-detail/timesheet-detail.option';
 
@@ -48,6 +62,7 @@ import { officesForAssignment, readTimesheetOption } from '../timesheet-detail/t
 	selector: 'app-scheduler',
 	templateUrl: 'scheduler.page.html',
 	styleUrls: ['scheduler.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class SchedulerPage extends PageBase {
@@ -227,30 +242,30 @@ export class SchedulerPage extends PageBase {
 		this.subscriptions.push(
 			this.route.queryParams.subscribe((params) => {
 				this.navigateObj = this.router.getCurrentNavigation()?.extras.state;
-			if (this.navigateObj) {
-				this.id = this.navigateObj?.id;
-				this.idCycle = this.navigateObj?.IDCycle;
-				this.segmentView = 's3';
-				this.timesheetCycleProvider.getAnItem(this.idCycle).then((result) => {
-					this.cycle = result;
-				});
-				this.env
-					.showLoading('Loading...', this.staffTimesheetEnrollmentProvider.read({ IDTimesheet: this.id }))
-					.then((resp) => {
-						this.allResources = resp['data'];
-						//resources.unshift({FullName: 'OPEN SHIFT', Code:'', Department: '', JobTitle: ''})
-						this.staffList = this.allResources.map((m) => m.IDStaff);
-					})
-					.catch((err) => {
-						console.log(err);
-						this.env.showMessage('Error loading staff timesheet enrollment data', 'danger');
-					})
-					.finally(() => {
-						if (this.segmentView == 's1' && !this.navigateObj) {
-							super.loadData(event);
-						}
+				if (this.navigateObj) {
+					this.id = this.navigateObj?.id;
+					this.idCycle = this.navigateObj?.IDCycle;
+					this.segmentView = 's3';
+					this.timesheetCycleProvider.getAnItem(this.idCycle).then((result) => {
+						this.cycle = result;
 					});
-			}
+					this.env
+						.showLoading('Loading...', this.staffTimesheetEnrollmentProvider.read({ IDTimesheet: this.id }))
+						.then((resp) => {
+							this.allResources = resp['data'];
+							//resources.unshift({FullName: 'OPEN SHIFT', Code:'', Department: '', JobTitle: ''})
+							this.staffList = this.allResources.map((m) => m.IDStaff);
+						})
+						.catch((err) => {
+							console.log(err);
+							this.env.showMessage('Error loading staff timesheet enrollment data', 'danger');
+						})
+						.finally(() => {
+							if (this.segmentView == 's1' && !this.navigateObj) {
+								super.loadData(event);
+							}
+						});
+				}
 			})
 		);
 
@@ -967,7 +982,6 @@ export class SchedulerPage extends PageBase {
 			return false;
 		}
 	}
-	
 
 	private async preloadCheckinMap(): Promise<void> {
 		this.checkinKeySet = new Set<string>();
@@ -1848,10 +1862,7 @@ export class SchedulerPage extends PageBase {
 		}
 
 		this.env
-			.showLoading(
-				'Loading...',
-				this.timesheetCycleService.calculationTimesheet(data)
-			)
+			.showLoading('Loading...', this.timesheetCycleService.calculationTimesheet(data))
 			.then(() => this.refresh())
 			.catch((err) => this.env.showErrorMessage(err));
 	}

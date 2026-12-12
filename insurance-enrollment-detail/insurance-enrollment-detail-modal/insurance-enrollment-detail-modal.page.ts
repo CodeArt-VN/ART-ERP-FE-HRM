@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef, Input } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, Input, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -11,6 +11,7 @@ import { CommonService } from 'src/app/services/core/common.service';
 	selector: 'app-insurance-enrollment-detail-modal',
 	templateUrl: './insurance-enrollment-detail-modal.page.html',
 	styleUrls: ['./insurance-enrollment-detail-modal.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class InsuranceEnrollmentDetailModalPage extends PageBase {
@@ -37,8 +38,8 @@ export class InsuranceEnrollmentDetailModalPage extends PageBase {
 		super();
 		this.formGroup = formBuilder.group({
 			IDStaffList: [],
-			InsuranceSalary:['',Validators.required],
-			Remark:['']
+			InsuranceSalary: ['', Validators.required],
+			Remark: [''],
 		});
 	}
 	preLoadData(event?: any): void {

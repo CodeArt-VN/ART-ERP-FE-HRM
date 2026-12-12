@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { HRM_TimesheetCycleProvider, HRM_TimesheetRecordProvider } from 'src/app/services/static/services.service';
@@ -32,6 +32,7 @@ import {
 	selector: 'app-staff-timesheet',
 	templateUrl: 'staff-timesheet.page.html',
 	styleUrls: ['staff-timesheet.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffTimesheetPage extends PageBase {
@@ -85,10 +86,7 @@ export class StaffTimesheetPage extends PageBase {
 		this.query.SortBy = 'WorkingDate_desc';
 
 		this.env
-			.showLoading(
-				'Loading...',
-				this.timesheetCycleProvider.read({ SortBy: 'Id_desc', Take: 200 })
-			)
+			.showLoading('Loading...', this.timesheetCycleProvider.read({ SortBy: 'Id_desc', Take: 200 }))
 			.then((resp: any) => {
 				this.cycleList = resp?.data || [];
 				if (this.cycleList.length) {
@@ -320,10 +318,7 @@ export class StaffTimesheetPage extends PageBase {
 		}
 
 		this.env
-			.showLoading(
-				'Loading...',
-				this.timesheetCycleService.calculationTimesheet(data)
-			)
+			.showLoading('Loading...', this.timesheetCycleService.calculationTimesheet(data))
 			.then(() => this.refresh())
 			.catch((err) => {
 				console.log(err);

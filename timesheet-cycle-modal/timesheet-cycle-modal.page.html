@@ -26,13 +26,10 @@
 				<ion-col size="12" size-sm="12" size-md="12">
 					<div class="c-control">
 						<label class="c-label" for="Name"
-							>{{'Period name' | translate}}
-							<span
-								*ngIf="!formGroup.controls.Name.valid && !formGroup.controls.Name.pending && (formGroup.controls.Name.dirty || submitAttempt)"
-								ion-text
-								color="danger"
-								>(*)</span
-							>
+							>{{'Period name' | translate}} @if (!formGroup.controls.Name.valid && !formGroup.controls.Name.pending && (formGroup.controls.Name.dirty ||
+							submitAttempt)) {
+							<span ion-text color="danger">(*)</span>
+							}
 						</label>
 						<input class="c-input" id="Name" formControlName="Name" type="text" />
 					</div>
@@ -43,13 +40,9 @@
 				<ion-col size="12" size-sm="12" size-md="6">
 					<div class="c-control">
 						<label class="c-label" for="End"
-							>{{'To date' | translate}}
-							<span
-								*ngIf="!formGroup.controls.End.valid && !formGroup.controls.End.pending && (formGroup.controls.End.dirty || submitAttempt)"
-								ion-text
-								color="danger"
-								>(*)</span
-							>
+							>{{'To date' | translate}} @if (!formGroup.controls.End.valid && !formGroup.controls.End.pending && (formGroup.controls.End.dirty || submitAttempt)) {
+							<span ion-text color="danger">(*)</span>
+							}
 						</label>
 						<input class="c-input" id="End" formControlName="End" type="date" />
 					</div>
@@ -60,16 +53,14 @@
 						[field]="{id:'IsCheckAllTimesheet', label :'All timesheet', type : 'checkbox', form:formGroup}"
 					></app-form-control>
 				</ion-col>
-				<ion-col size="12" size-sm="12" size-md="12" *ngIf="!formGroup.get('IsCheckAllTimesheet').value">
+				@if (!formGroup.get('IsCheckAllTimesheet').value) {
+				<ion-col size="12" size-sm="12" size-md="12">
 					<div class="c-control">
 						<label class="c-label" for="Timesheets"
-							>{{'Working schedule' | translate}}
-							<span
-								*ngIf="!formGroup.controls.Timesheets.valid && !formGroup.controls.Timesheets.pending && (formGroup.controls.Timesheets.dirty || submitAttempt)"
-								ion-text
-								color="danger"
-								>(*)</span
-							>
+							>{{'Working schedule' | translate}} @if (!formGroup.controls.Timesheets.valid && !formGroup.controls.Timesheets.pending &&
+							(formGroup.controls.Timesheets.dirty || submitAttempt)) {
+							<span ion-text color="danger">(*)</span>
+							}
 						</label>
 						<ng-select
 							class="c-input"
@@ -82,15 +73,18 @@
 							placeholder="{{'Search' | translate}}"
 						>
 							<ng-template ng-option-tmp let-i="item" let-search="searchTerm">
-								<div *ngIf="i">
+								@if (i) {
+								<div>
 									<div>
 										<b [ngOptionHighlight]="search">{{i.Name}}</b>
 									</div>
 								</div>
+								}
 							</ng-template>
 						</ng-select>
 					</div>
 				</ion-col>
+				}
 			</ion-row>
 		</ion-grid>
 	</form>

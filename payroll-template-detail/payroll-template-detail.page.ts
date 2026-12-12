@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { ChangeDetectorRef, Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { HRM_PayrollTemplateProvider, HRM_PolSalaryProvider, HRM_UDFProvider } from 'src/app/services/static/services.service';
@@ -11,6 +11,7 @@ import { ActivatedRoute } from '@angular/router';
 	selector: 'app-payroll-template-detail',
 	templateUrl: 'payroll-template-detail.page.html',
 	styleUrls: ['payroll-template-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class PayrollTemplateDetailPage extends PageBase {
@@ -45,7 +46,7 @@ export class PayrollTemplateDetailPage extends PageBase {
 			IDPolSalary: ['', Validators.required],
 			SalaryCalculationMethod: [''],
 			Code: [''],
-			Name: ['',Validators.required],
+			Name: ['', Validators.required],
 			Remark: [''],
 			Status: ['Draft'],
 			PayrollTemplateDetails: this.formBuilder.array([]),

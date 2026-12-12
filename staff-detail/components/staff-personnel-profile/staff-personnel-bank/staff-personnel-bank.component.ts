@@ -1,8 +1,7 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { s } from '@fullcalendar/core/internal-common';
-import { AlertController, LoadingController, NavController } from '@ionic/angular';
+import { AlertController, LoadingController, NavController } from '@ionic/angular/lazy';
 import { concat, of, Subject } from 'rxjs';
 import { catchError, distinctUntilChanged, switchMap, tap } from 'rxjs/operators';
 import { HRM_StaffIdentityCardAndPIT } from 'src/app/models/model-list-interface';
@@ -14,6 +13,7 @@ import { HRM_StaffBankProvider, LIST_CountryProvider } from 'src/app/services/st
 	selector: 'app-staff-personnel-bank',
 	templateUrl: './staff-personnel-bank.component.html',
 	styleUrls: ['./staff-personnel-bank.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffPersonnelBankComponent extends PageBase {
@@ -45,10 +45,10 @@ export class StaffPersonnelBankComponent extends PageBase {
 			Remark: [row.Remark],
 			Sort: [row.Sort],
 			IDStaff: [this.idStaff],
-			Bank:[row.Bank,Validators.required],
-			BankBranch:[row.BankBranch,Validators.required],
-			AccountNumber:[row.AccountNumber,Validators.required],
-			IsPayrollAccount:[row.IsPayrollAccount],
+			Bank: [row.Bank, Validators.required],
+			BankBranch: [row.BankBranch, Validators.required],
+			AccountNumber: [row.AccountNumber, Validators.required],
+			IsPayrollAccount: [row.IsPayrollAccount],
 		});
 	}
 
@@ -77,7 +77,6 @@ export class StaffPersonnelBankComponent extends PageBase {
 		}
 	}
 
-
 	addRow() {
 		this.buildFormGroup({});
 		this.formGroup.controls.IDStaff.markAsDirty();
@@ -98,9 +97,8 @@ export class StaffPersonnelBankComponent extends PageBase {
 		this.env.showPrompt(null, 'Are you sure you want to delete?').then((_) => {
 			this.pageProvider.delete(Ids).then((resp) => {
 				this.items.splice(this.items.indexOf(row), 1);
-				this.env.showMessage('Deleted','success');
+				this.env.showMessage('Deleted', 'success');
 			});
 		});
 	}
-
 }

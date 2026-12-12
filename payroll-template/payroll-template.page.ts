@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { ChangeDetectorRef, Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { Location } from '@angular/common';
@@ -10,6 +10,7 @@ import { HRM_PayrollTemplateService } from '../.services/hrm-payroll-template.se
 	selector: 'app-payroll-template',
 	templateUrl: 'payroll-template.page.html',
 	styleUrls: ['payroll-template.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class PayrollTemplatePage extends PageBase {
@@ -28,15 +29,11 @@ export class PayrollTemplatePage extends PageBase {
 		super();
 	}
 
-
-	
 	async copy() {
 		let ids = this.selectedItems.map((i) => i.Id);
-		this.pageProvider
-			.copyPayrollTemplate(ids)
-			.then((res) => {
-				this.env.showMessage('Copy succesfully', 'success');
-				super.refresh();
-			});
+		this.pageProvider.copyPayrollTemplate(ids).then((res) => {
+			this.env.showMessage('Copy succesfully', 'success');
+			super.refresh();
+		});
 	}
 }

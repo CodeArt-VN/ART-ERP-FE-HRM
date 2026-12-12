@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef, Input } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController, NavParams } from '@ionic/angular';
+import { Component, ChangeDetectorRef, Input, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, ModalController, NavParams } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { HRM_ShiftProvider, HRM_TimesheetCycleProvider, HRM_TimesheetLogProvider, OST_OfficeGateProvider, OST_OfficeProvider } from 'src/app/services/static/services.service';
@@ -11,6 +11,7 @@ import { formatWorkdayPoint, pointModalAccent, pointModalCalcFields, pointModalL
 	selector: 'app-point-modal',
 	templateUrl: './point-modal.page.html',
 	styleUrls: ['./point-modal.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class PointModalPage extends PageBase {
@@ -85,7 +86,7 @@ export class PointModalPage extends PageBase {
 	loadedData(event?: any): void {
 		this.formGroup.controls.IDStaff.setValue(this.item.IDStaff);
 		this.formGroup.controls.IDStaff.markAsDirty();
-		let timesheets = this.cycles?.map(s=> s.Timesheets).flat();
+		let timesheets = this.cycles?.map((s) => s.Timesheets).flat();
 		let timesheet = timesheets?.find((d) => d.IDTimesheet == this.IDTimesheet);
 		if (timesheet?.Status == 'Approved') {
 			this.canCreateCheckinLog = false;

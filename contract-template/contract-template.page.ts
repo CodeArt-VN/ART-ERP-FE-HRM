@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { BRA_BranchProvider, HRM_ContractTemplateProvider, SYS_ActionProvider, SYS_IntegrationProviderProvider } from 'src/app/services/static/services.service';
@@ -10,6 +10,7 @@ import { SortConfig } from 'src/app/interfaces/options-interface';
 	selector: 'app-contract-template',
 	templateUrl: 'contract-template.page.html',
 	styleUrls: ['contract-template.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class ContractTemplatePage extends PageBase {
@@ -34,8 +35,6 @@ export class ContractTemplatePage extends PageBase {
 		super.preLoadData(event);
 	}
 	loadedData(event) {
-
 		super.loadedData(event);
 	}
-
 }

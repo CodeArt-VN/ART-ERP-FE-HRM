@@ -1,5 +1,5 @@
-import { Component, Input, ViewChild } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController } from '@ionic/angular';
+import { Component, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import {
@@ -13,7 +13,7 @@ import {
 } from 'src/app/services/static/services.service';
 import { ActivatedRoute } from '@angular/router';
 import { FullCalendarComponent } from '@fullcalendar/angular'; // useful for typechecking
-import resourceTimelinePlugin from '@fullcalendar/resource-timeline';
+import resourceTimelinePlugin from 'fullcalendar-scheduler/resource-timeline';
 import { lib } from 'src/app/services/static/global-functions';
 import { PointModalPage } from '../../point-modal/point-modal.page';
 import { StaffPayrollModalPage } from '../../staff-payroll-modal/staff-payroll-modal.page';
@@ -21,6 +21,7 @@ import { StaffPayrollModalPage } from '../../staff-payroll-modal/staff-payroll-m
 	selector: 'app-timesheet-cycle-detail-component',
 	templateUrl: './timesheet-cycle-detail.page.html',
 	styleUrls: ['./timesheet-cycle-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class TimesheetCycleDetailComponent extends PageBase {
@@ -142,20 +143,23 @@ export class TimesheetCycleDetailComponent extends PageBase {
 		}
 		if (this.IDTimesheet) {
 			this.query.CC = true;
-			this.env.showLoading('Loading staff timesheet enrollment data...',this.staffTimesheetEnrollmentProvider.read({ IDTimesheet: this.IDTimesheet }))
-			.then((resp) => {
-				let resources = resp['data'];
-				//resources.unshift({FullName: 'OPEN SHIFT', Code:'', Department: '', JobTitle: ''})
-				this.allResources = resources;
-				this.getCalendar();
-				if (!this.pickedDate) this.fc?.gotoDate(this.item.Start);
-				else this.fc?.gotoDate(this.pickedDate);
-			}).catch((err)=>{
-				console.log(err);
-				this.env.showMessage('Error loading staff timesheet enrollment data', 'danger');
-			}).finally(()=>{
-				super.loadData(event);
-			});
+			this.env
+				.showLoading('Loading staff timesheet enrollment data...', this.staffTimesheetEnrollmentProvider.read({ IDTimesheet: this.IDTimesheet }))
+				.then((resp) => {
+					let resources = resp['data'];
+					//resources.unshift({FullName: 'OPEN SHIFT', Code:'', Department: '', JobTitle: ''})
+					this.allResources = resources;
+					this.getCalendar();
+					if (!this.pickedDate) this.fc?.gotoDate(this.item.Start);
+					else this.fc?.gotoDate(this.pickedDate);
+				})
+				.catch((err) => {
+					console.log(err);
+					this.env.showMessage('Error loading staff timesheet enrollment data', 'danger');
+				})
+				.finally(() => {
+					super.loadData(event);
+				});
 		} else {
 			this.loadedData(event);
 		}

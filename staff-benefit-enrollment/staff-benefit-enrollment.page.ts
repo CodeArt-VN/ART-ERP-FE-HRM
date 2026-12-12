@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import {
@@ -19,6 +19,7 @@ import { NavigationExtras } from '@angular/router';
 	selector: 'app-staff-benefit-enrollment',
 	templateUrl: 'staff-benefit-enrollment.page.html',
 	styleUrls: ['staff-benefit-enrollment.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffBenefitEnrollmentPage extends PageBase {
@@ -74,10 +75,10 @@ export class StaffBenefitEnrollmentPage extends PageBase {
 		const { data } = await modal.onWillDismiss();
 		if (data) {
 			let navigationExtras: NavigationExtras = {
-				state:{
+				state: {
 					IDPol: data.IDPol,
-					StaffList: data.StaffList
-				}
+					StaffList: data.StaffList,
+				},
 			};
 			this.nav('/staff-benefit-enrollment/0', 'forward', navigationExtras);
 		}

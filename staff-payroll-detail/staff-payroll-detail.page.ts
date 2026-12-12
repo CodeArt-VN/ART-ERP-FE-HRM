@@ -1,6 +1,6 @@
 //TODO: payslip
-import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { ChangeDetectorRef, Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import {
@@ -22,6 +22,7 @@ import { HRM_TimesheetCycleService } from '../.services/hrm-timesheet-cycle.serv
 	selector: 'app-staff-payroll-detail',
 	templateUrl: 'staff-payroll-detail.page.html',
 	styleUrls: ['staff-payroll-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffPayrollDetailPage extends PageBase {
@@ -184,9 +185,9 @@ export class StaffPayrollDetailPage extends PageBase {
 	calcSalary() {
 		let data = {
 			IDTimesheet: this.item.IDTimesheet,
-			IDTimesheetCycle : this.item.IDTimesheetCycle,
-			IDPayrollTemplate : this.item.IDPayrollTemplate,
-		}
+			IDTimesheetCycle: this.item.IDTimesheetCycle,
+			IDPayrollTemplate: this.item.IDPayrollTemplate,
+		};
 		this.env
 			.showLoading('Loading...', this.timesheetCycleService.calculationPayroll(data))
 			.then((resp) => {

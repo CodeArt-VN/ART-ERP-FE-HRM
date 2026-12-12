@@ -14,10 +14,14 @@
 					placeholder="{{'Select timesheet cycle' | translate}}"
 				>
 					<ng-template ng-option-tmp let-i="item" let-search="searchTerm">
-						<div *ngIf="i">
+						@if (i) {
+						<div>
 							<span [ngOptionHighlight]="search">{{i.Name}}</span>
-							<small *ngIf="i.Start"> ({{i.Start | date:'dd/MM/yyyy'}} - {{i.End | date:'dd/MM/yyyy'}})</small>
+							@if (i.Start) {
+							<small> ({{i.Start | date:'dd/MM/yyyy'}} - {{i.End | date:'dd/MM/yyyy'}})</small>
+							}
 						</div>
+						}
 					</ng-template>
 				</ng-select>
 
@@ -33,9 +37,11 @@
 					placeholder="{{'Select timesheet' | translate}}"
 				>
 					<ng-template ng-option-tmp let-i="item" let-search="searchTerm">
-						<div *ngIf="i">
+						@if (i) {
+						<div>
 							<span [ngOptionHighlight]="search">{{i.Name}}</span>
 						</div>
+						}
 					</ng-template>
 				</ng-select>
 			</div>
@@ -50,18 +56,21 @@
 					<ion-label>{{'Detail timesheet' | translate}}</ion-label>
 				</ion-segment-button>
 			</ion-segment>
-
 		</ng-container>
 
-		<ion-button *ngIf="selectedTimesheet?.IDDetail" (click)="openCycleConfig()" title="{{'UDF columns' | translate}}">
+		@if (selectedTimesheet?.IDDetail) {
+		<ion-button (click)="openCycleConfig()" title="{{'UDF columns' | translate}}">
 			<ion-icon slot="icon-only" name="cog-outline"></ion-icon>
 		</ion-button>
-		<ion-button *ngIf="selectedTimesheet?.IDDetail" title="{{'Calculation timesheet' | translate}}" (click)="calculateTimesheet()">
+		} @if (selectedTimesheet?.IDDetail) {
+		<ion-button title="{{'Calculation timesheet' | translate}}" (click)="calculateTimesheet()">
 			<ion-icon slot="icon-only" name="calculator-outline"></ion-icon>
 		</ion-button>
+		}
 	</app-toolbar>
 
-	<ion-toolbar *ngIf="selectedCycle" style="--padding-start: 4px">
+	@if (selectedCycle) {
+	<ion-toolbar style="--padding-start: 4px">
 		<ion-segment (ionChange)="segmentChanged($event)" [value]="segmentView">
 			<ion-segment-button value="summary">
 				<ion-label>{{'Summary timesheet' | translate}}</ion-label>
@@ -71,14 +80,18 @@
 			</ion-segment-button>
 		</ion-segment>
 		<ion-buttons slot="end">
-			<ion-button *ngIf="segmentView === 'summary' && selectedTimesheet" (click)="exportSummary()" title="{{ 'Export summary timesheet' | translate }}">
+			@if (segmentView === 'summary' && selectedTimesheet) {
+			<ion-button (click)="exportSummary()" title="{{ 'Export summary timesheet' | translate }}">
 				<ion-icon slot="icon-only" name="cloud-download-outline"></ion-icon>
 			</ion-button>
-			<ion-button *ngIf="segmentView === 'detail' && selectedTimesheet" (click)="exportDetail()" title="{{ 'Export detail timesheet' | translate }}">
+			} @if (segmentView === 'detail' && selectedTimesheet) {
+			<ion-button (click)="exportDetail()" title="{{ 'Export detail timesheet' | translate }}">
 				<ion-icon slot="icon-only" name="cloud-download-outline"></ion-icon>
 			</ion-button>
+			}
 		</ion-buttons>
 	</ion-toolbar>
+	}
 </ion-header>
 
 <ion-content [fullscreen]="true" appScrollbarTheme class="scrollx">
@@ -101,29 +114,26 @@
 		<datatable-empty-message subMessage="Please select timesheet cycle and timesheet, then calculate if needed...">
 			<ng-template datatable-empty-message-template>
 				<div>
-					<ion-button size="small" (click)="calculateTimesheet()" *ngIf="selectedTimesheet">
+					@if (selectedTimesheet) {
+					<ion-button size="small" (click)="calculateTimesheet()">
 						<ion-icon slot="start" name="calculator-outline"></ion-icon>
 						{{ 'Calculation timesheet' | translate }}
 					</ion-button>
+					}
 				</div>
 			</ng-template>
 		</datatable-empty-message>
 		<datatable-column class="col-name bold" name="Code" property="_Staff.Code" [width]="150" [sticky]="true"></datatable-column>
 		<datatable-column class="col-name bold" name="Full name" property="_Staff.FullName" [width]="staffColumnWidth"></datatable-column>
-		<ng-container *ngFor="let c of columns">
-			<datatable-column [minWidth]="150" [maxWidth]="200" [class]="isNumericColumn(c) ? 'col-number' : 'col-remark'" [name]="c.Name" property="_ListUDFValue">
-				<ng-template let-i="row" datatable-cell-template>
-					<ng-container *ngIf="isDateColumn(c); else dateTimeOrOther"> {{ formatDate(i._ListUDFValue?.[c.Code] ?? c.UDFValue) }} </ng-container>
-					<ng-template #dateTimeOrOther>
-						<ng-container *ngIf="isDateTimeColumn(c); else numberOrText"> {{ formatDateTime(i._ListUDFValue?.[c.Code] ?? c.UDFValue) }} </ng-container>
-						<ng-template #numberOrText>
-							<ng-container *ngIf="isNumericColumn(c); else textTemplate"> {{ formatNumber(i._ListUDFValue?.[c.Code] ?? c.UDFValue) }} </ng-container>
-							<ng-template #textTemplate> {{ i._ListUDFValue?.[c.Code] ?? c.UDFValue }} </ng-template>
-						</ng-template>
-					</ng-template>
-				</ng-template>
-			</datatable-column>
-		</ng-container>
+		@for (c of columns; track c) {
+		<datatable-column [minWidth]="150" [maxWidth]="200" [class]="isNumericColumn(c) ? 'col-number' : 'col-remark'" [name]="c.Name" property="_ListUDFValue">
+			<ng-template let-i="row" datatable-cell-template>
+				@if (isDateColumn(c)) { {{ formatDate(i._ListUDFValue?.[c.Code] ?? c.UDFValue) }} } @else { @if (isDateTimeColumn(c)) { {{ formatDateTime(i._ListUDFValue?.[c.Code]
+				?? c.UDFValue) }} } @else { @if (isNumericColumn(c)) { {{ formatNumber(i._ListUDFValue?.[c.Code] ?? c.UDFValue) }} } @else { {{ i._ListUDFValue?.[c.Code] ??
+				c.UDFValue }} } } }
+			</ng-template>
+		</datatable-column>
+		}
 	</app-data-table>
 
 	<div class="ion-padding"></div>

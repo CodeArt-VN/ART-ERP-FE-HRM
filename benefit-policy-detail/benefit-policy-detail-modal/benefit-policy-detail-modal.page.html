@@ -10,7 +10,8 @@
 </ion-header>
 
 <ion-content appScrollbarTheme class="ion-padding" [fullscreen]="true">
-	<div class="main-view" *ngIf="pageConfig.showSpinner==false">
+	@if (pageConfig.showSpinner==false) {
+	<div class="main-view">
 		<div id="ng-select-modal" style="position: absolute; z-index: 30005"></div>
 		<ion-grid fixed>
 			<form [formGroup]="formGroup">
@@ -31,11 +32,10 @@
 							[field]="{id:'Type', label: 'Type', type : 'ng-select',dataSource:udfTypeList,bindLabel:'Name',bindValue:'Code',form : formGroup ,appendTo:'#ng-select-modal'}"
 						>
 						</app-form-control>
-						<app-form-control
-							*ngIf="formGroup.get('Type').value != 'Auto'"
-							[field]="{id:'Value', label: 'Value',  type : formGroup.get('ControlType').value,dataSource:UDFList, form : formGroup } "
-						>
+						@if (formGroup.get('Type').value != 'Auto') {
+						<app-form-control [field]="{id:'Value', label: 'Value',  type : formGroup.get('ControlType').value,dataSource:UDFList, form : formGroup } ">
 						</app-form-control>
+						}
 						<app-form-control
 							[field]="{id:'Frequency', type: 'ng-select', dataSource:frequencyList, bindValue:'Code',bindLabel:'Name' ,form : formGroup, appendTo: '#ng-select-modal' }"
 						></app-form-control>
@@ -57,6 +57,7 @@
 			</form>
 		</ion-grid>
 	</div>
+	}
 </ion-content>
 <ion-footer [translucent]="true" collapse="fade">
 	<ion-toolbar>

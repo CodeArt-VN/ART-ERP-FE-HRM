@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, ModalController, NavParams, LoadingController, AlertController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, NavParams, LoadingController, AlertController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -10,6 +10,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 	selector: 'app-work-rule-group-detail',
 	templateUrl: './work-rule-group-detail.page.html',
 	styleUrls: ['./work-rule-group-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class WorkRuleGroupDetailPage extends PageBase {
@@ -44,14 +45,12 @@ export class WorkRuleGroupDetailPage extends PageBase {
 	preLoadData() {
 		if (this.navParams) {
 			this.item = JSON.parse(JSON.stringify(this.navParams.data.item));
-			
+
 			this.id = this.navParams.data.id;
 
 			this.cdr.detectChanges();
-
 		}
 		this.loadedData();
-
 	}
 	loadedData(event?: any, ignoredFromGroup?: boolean): void {
 		super.loadedData(event, ignoredFromGroup);
@@ -61,9 +60,7 @@ export class WorkRuleGroupDetailPage extends PageBase {
 		this.preLoadData();
 	}
 
-
 	async saveChange() {
 		super.saveChange2();
 	}
-
 }

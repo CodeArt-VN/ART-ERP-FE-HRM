@@ -1,7 +1,7 @@
 import { HRM_StaffService } from '../.services/hrm-staff.service';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Location } from '@angular/common';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { BRA_BranchProvider } from 'src/app/services/static/services.service';
@@ -10,6 +10,7 @@ import { environment } from 'src/environments/environment';
 	selector: 'app-leave-statistics',
 	templateUrl: 'leave-statistics.page.html',
 	styleUrls: ['leave-statistics.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class LeaveStatisticsPage extends PageBase {
@@ -27,7 +28,7 @@ export class LeaveStatisticsPage extends PageBase {
 		super();
 	}
 
-	loadData(event = null, forceReload = false) {	
+	loadData(event = null, forceReload = false) {
 		const currentYear = new Date().getFullYear();
 		this.query.FromDate = `${currentYear}-01-01`;
 		this.query.ToDate = `${currentYear}-12-31`;
@@ -36,17 +37,17 @@ export class LeaveStatisticsPage extends PageBase {
 
 		if (this.pageProvider && !this.pageConfig.isEndOfData) {
 			if (event == 'search') {
-				this.pageProvider.getLeaveStatistics(this.query)
-					.then((result: any) => {
-						if (result.data.length == 0) {
-							this.pageConfig.isEndOfData = true;
-						}
-						this.items = result.data;
-						this.loadedData(null);
-					});
+				this.pageProvider.getLeaveStatistics(this.query).then((result: any) => {
+					if (result.data.length == 0) {
+						this.pageConfig.isEndOfData = true;
+					}
+					this.items = result.data;
+					this.loadedData(null);
+				});
 			} else {
 				this.query.Skip = this.items.length;
-				this.pageProvider.getLeaveStatistics(this.query)
+				this.pageProvider
+					.getLeaveStatistics(this.query)
 					.then((result: any) => {
 						if (result.data.length == 0) {
 							this.pageConfig.isEndOfData = true;
@@ -89,7 +90,8 @@ export class LeaveStatisticsPage extends PageBase {
 			})
 			.then((loading) => {
 				loading.present();
-				this.pageProvider.exportLeaveBalance(this.query)
+				this.pageProvider
+					.exportLeaveBalance(this.query)
 					.then((response: any) => {
 						this.submitAttempt = false;
 						if (loading) loading.dismiss();
@@ -107,5 +109,4 @@ export class LeaveStatisticsPage extends PageBase {
 					});
 			});
 	}
-
 }

@@ -5,383 +5,379 @@
 	[title]="'Personnel profile'"
 	[remark]="'Personal, legal and background information'"
 ></app-page-title>
-<div class="main-view" *ngIf="pageConfig.showSpinner == false">
-	<div class="row-full shadow full-screen ion-padding">
-		<ion-grid fixed>
-			<form [formGroup]="formGroup">
-				<ion-row class="hr-group" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
-						<ion-list lines="none">
-							<ion-list-header class="ion-no-padding">
-								<ion-label color="primary"> {{ 'General information' | translate }} </ion-label>
-							</ion-list-header>
-						</ion-list>
-					</ion-col>
-					<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="4">
-						<app-form-control [field]="{ id: 'FullName', label: 'Full name', type: 'text', form: formGroup }" (change)="bindName()">
-							<small label *ngIf="item?.Id">ID: {{ item?.Id }}</small>
-						</app-form-control>
-						<app-form-control [field]="{ id: 'Code', label: 'Reference code', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
-						<app-form-control [field]="{ id: 'LeaveDaysAllocated', label: 'Leave days allocated', type: 'span-number', form: formGroup }"> </app-form-control>
-						<app-form-control [field]="{ id: 'LeaveDaysUsed', label: 'Leave days used', type: 'span-number', form: formGroup }"> </app-form-control>
-					</ion-col>
-					<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="4">
-						<app-form-control
-							[field]="{
-								branchConfig: {
-									showingType: 'ne_JobTitle',
-								},
-								id: 'IDDepartment',
-								label: 'Unit',
-								dataSource: departmentList,
-								bindLabel: 'Name',
-								bindValue: 'Id',
-								type: 'ng-select-branch',
-								form: formGroup,
-								placeholder: 'Select unit',
-							}"
-							(controlChange)="changeDepartment(true)"
-						>
-						</app-form-control>
-						<app-form-control
-							[field]="{
-								id: 'IDJobTitle',
-								label: 'Job title',
-								dataSource: formGroup.get('IDDepartment').value ? jobTitleList : [],
-								bindLabel: 'Name',
-								bindValue: 'Id',
-								type: 'ng-select-branch',
-								form: formGroup,
-								placeholder: 'Select job title',
-								branchConfig: {
-									selectedBranch: formGroup.get('IDDepartment').value,
-									showingType: 'TitlePosition',
-									showingKeepDisabled: true,
-								},
-							}"
-							(controlChange)="saveChange()"
-						>
-						</app-form-control>
-						<app-form-control
-							[field]="{
-								id: 'Area',
-								label: 'Area',
-								dataSource: workAreaList,
-								bindLabel: 'Name',
-								bindValue: 'Name',
-								type: 'ng-select',
-								form: formGroup,
-								placeholder: 'Select area',
-							}"
-							(change)="saveChange()"
-						>
-						</app-form-control>
-						<app-form-control [field]="{ id: 'LeaveDaysRemaining', label: 'Leave days remaining', type: 'span-number', form: formGroup }"> </app-form-control>
-					</ion-col>
-				</ion-row>
-				<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
-						<ion-list lines="none">
-							<ion-list-header class="ion-no-padding">
-								<ion-label color="primary"> {{ 'Extended Information' | translate }} </ion-label>
-							</ion-list-header>
-						</ion-list>
-					</ion-col>
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8">
-						<ion-row>
-							<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="12" class="ion-no-padding">
-								<!-- Component pass ID staff , personal-profile-udf -->
-								<app-staff-personnel-udf [group]="'EmployeeInformation'" [IDStaff]="item.Id"></app-staff-personnel-udf>
+@if (pageConfig.showSpinner == false) {
+	<div class="main-view">
+		<div class="row-full shadow full-screen ion-padding">
+			<ion-grid fixed>
+				<form [formGroup]="formGroup">
+					<ion-row class="hr-group" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
+							<ion-list lines="none">
+								<ion-list-header class="ion-no-padding">
+									<ion-label color="primary"> {{ 'General information' | translate }} </ion-label>
+								</ion-list-header>
+							</ion-list>
+						</ion-col>
+						<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="4">
+							<app-form-control [field]="{ id: 'FullName', label: 'Full name', type: 'text', form: formGroup }" (change)="bindName()">
+								@if (item?.Id) {
+									<small label>ID: {{ item?.Id }}</small>
+								}
+							</app-form-control>
+							<app-form-control [field]="{ id: 'Code', label: 'Reference code', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
+							<app-form-control [field]="{ id: 'LeaveDaysAllocated', label: 'Leave days allocated', type: 'span-number', form: formGroup }"> </app-form-control>
+							<app-form-control [field]="{ id: 'LeaveDaysUsed', label: 'Leave days used', type: 'span-number', form: formGroup }"> </app-form-control>
+						</ion-col>
+						<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="4">
+							<app-form-control
+								[field]="{
+									branchConfig: {
+										showingType: 'ne_JobTitle',
+									},
+									id: 'IDDepartment',
+									label: 'Unit',
+									dataSource: departmentList,
+									bindLabel: 'Name',
+									bindValue: 'Id',
+									type: 'ng-select-branch',
+									form: formGroup,
+									placeholder: 'Select unit',
+								}"
+								(controlChange)="changeDepartment(true)"
+							>
+							</app-form-control>
+							<app-form-control
+								[field]="{
+									id: 'IDJobTitle',
+									label: 'Job title',
+									dataSource: formGroup.get('IDDepartment').value ? jobTitleList : [],
+									bindLabel: 'Name',
+									bindValue: 'Id',
+									type: 'ng-select-branch',
+									form: formGroup,
+									placeholder: 'Select job title',
+									branchConfig: {
+										selectedBranch: formGroup.get('IDDepartment').value,
+										showingType: 'TitlePosition',
+										showingKeepDisabled: true,
+									},
+								}"
+								(controlChange)="saveChange()"
+							>
+							</app-form-control>
+							<app-form-control
+								[field]="{
+									id: 'Area',
+									label: 'Area',
+									dataSource: workAreaList,
+									bindLabel: 'Name',
+									bindValue: 'Name',
+									type: 'ng-select',
+									form: formGroup,
+									placeholder: 'Select area',
+								}"
+								(change)="saveChange()"
+							>
+							</app-form-control>
+							<app-form-control [field]="{ id: 'LeaveDaysRemaining', label: 'Leave days remaining', type: 'span-number', form: formGroup }"> </app-form-control>
+						</ion-col>
+					</ion-row>
+					<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
+							<ion-list lines="none">
+								<ion-list-header class="ion-no-padding">
+									<ion-label color="primary"> {{ 'Extended Information' | translate }} </ion-label>
+								</ion-list-header>
+							</ion-list>
+						</ion-col>
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8">
+							<ion-row>
+								<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="12" class="ion-no-padding">
+									<!-- Component pass ID staff , personal-profile-udf -->
+									<app-staff-personnel-udf [group]="'EmployeeInformation'" [IDStaff]="item.Id"></app-staff-personnel-udf>
+								</ion-col>
+							</ion-row>
+						</ion-col>
+					</ion-row>
+					<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
+							<ion-list lines="none">
+								<ion-list-header class="ion-no-padding">
+									<ion-label color="primary"> {{ 'National ID Card' | translate }} </ion-label>
+								</ion-list-header>
+							</ion-list>
+						</ion-col>
+						<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="4">
+							<app-form-control [field]="{ id: 'Domicile', label: 'Place of origin', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
+							<app-form-control [field]="{ id: 'IdentityCardNumber', label: 'National ID', type: 'text', form: formGroup }" (change)="saveChange()">
+							</app-form-control>
+						</ion-col>
+						<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="4">
+							<app-form-control [field]="{ id: 'DateOfIssueID', label: 'Date of issue', type: 'datetime-local', form: formGroup }" (change)="saveChange()">
+							</app-form-control>
+							<app-form-control [field]="{ id: 'IssuedBy', label: 'Place of issue', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
+						</ion-col>
+					</ion-row>
+					<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
+							<ion-list lines="none">
+								<ion-list-header class="ion-no-padding">
+									<ion-label color="primary"> {{ 'Personal information' | translate }} </ion-label>
+								</ion-list-header>
+							</ion-list>
+						</ion-col>
+						<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="4">
+							<app-form-control [field]="{ id: 'LastName', label: 'Last name', type: 'text', form: formGroup }" (change)="saveChange()"></app-form-control>
+							<app-form-control [field]="{ id: 'FirstName', label: 'Name', type: 'text', form: formGroup }" (change)="saveChange()"></app-form-control>
+							<app-form-control [field]="{ id: 'Name', label: 'Display name', type: 'text', form: formGroup }" (change)="saveChange()"></app-form-control>
+							<app-form-control [field]="{ id: 'Ethnic', label: 'Ethnic', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
+							<app-form-control [field]="{ id: 'MaritalStatus', label: 'Marital status', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
+							<app-form-control
+								[field]="{
+									id: 'Gender',
+									type: 'radio',
+									form: formGroup,
+									dataSource: [
+										{ Code: true, Name: 'Male' },
+										{ Code: false, Name: 'Female' },
+									],
+								}"
+								(change)="saveChange()"
+							></app-form-control>
+						</ion-col>
+						<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="4">
+							<app-form-control [field]="{ id: 'DOB', label: 'Date of birth', type: 'datetime-local', form: formGroup }" (change)="saveChange()"></app-form-control>
+							<app-form-control [field]="{ id: 'PhoneNumber', label: 'Phone number', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
+							<app-form-control [field]="{ id: 'POD', label: 'Place of birth', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
+							<app-form-control [field]="{ id: 'Religion', label: 'Religion', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
+							<app-form-control [field]="{ id: 'Remark', label: 'Remark', type: 'textarea', form: formGroup }" (change)="saveChange()"> </app-form-control>
+						</ion-col>
+					</ion-row>
+					<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
+							<ion-list lines="none">
+								<ion-list-header class="ion-no-padding">
+									<ion-label color="primary"> {{ 'Family information' | translate }} </ion-label>
+								</ion-list-header>
+							</ion-list>
+						</ion-col>
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
+							<app-staff-personnel-family [idStaff]="$safeNavigationMigration(item?.Id)"> </app-staff-personnel-family>
+						</ion-col>
+					</ion-row>
+					<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
+							<ion-list lines="none">
+								<ion-list-header class="ion-no-padding">
+									<ion-label color="primary"> {{ 'Personally identifiable information' | translate }} </ion-label>
+								</ion-list-header>
+							</ion-list>
+						</ion-col>
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
+							<app-staff-personnel-identity-card-and-PIT [idStaff]="$safeNavigationMigration(item?.Id)"> </app-staff-personnel-identity-card-and-PIT>
+						</ion-col>
+					</ion-row>
+					<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
+							<ion-list lines="none">
+								<ion-list-header class="ion-no-padding">
+									<ion-label color="primary"> {{ 'Personally bank information' | translate }} </ion-label>
+								</ion-list-header>
+							</ion-list>
+						</ion-col>
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
+							<app-staff-personnel-bank [idStaff]="$safeNavigationMigration(item?.Id)"> </app-staff-personnel-bank>
+						</ion-col>
+					</ion-row>
+					<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
+							<ion-list lines="none">
+								<ion-list-header class="ion-no-padding">
+									<ion-label color="primary"> {{ 'Specialized field' | translate }} </ion-label>
+								</ion-list-header>
+							</ion-list>
+						</ion-col>
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
+							<app-staff-specialized-field [IDStaff]="item.Id"></app-staff-specialized-field>
+						</ion-col>
+					</ion-row>
+					<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
+							<ion-list lines="none">
+								<ion-list-header class="ion-no-padding">
+									<ion-label color="primary"> {{ 'Specialized skill' | translate }} </ion-label>
+								</ion-list-header>
+							</ion-list>
+						</ion-col>
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
+							<app-staff-specialized-skill [IDStaff]="item.Id"></app-staff-specialized-skill>
+						</ion-col>
+					</ion-row>
+					<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
+							<ion-list lines="none">
+								<ion-list-header class="ion-no-padding">
+									<ion-label color="primary"> {{ 'Academic level' | translate }} </ion-label>
+								</ion-list-header>
+							</ion-list>
+						</ion-col>
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
+							<app-staff-academic-level [IDStaff]="item.Id"></app-staff-academic-level>
+						</ion-col>
+					</ion-row>
+					<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
+							<ion-list lines="none">
+								<ion-list-header class="ion-no-padding">
+									<ion-label color="primary"> {{ 'Foreign language' | translate }} </ion-label>
+								</ion-list-header>
+							</ion-list>
+						</ion-col>
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
+							<app-staff-foreign-language [IDStaff]="item.Id"></app-staff-foreign-language>
+						</ion-col>
+					</ion-row>
+					<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
+							<ion-list lines="none">
+								<ion-list-header class="ion-no-padding">
+									<ion-label color="primary"> {{ 'Another skill' | translate }} </ion-label>
+								</ion-list-header>
+							</ion-list>
+						</ion-col>
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
+							<app-staff-another-skill [IDStaff]="item.Id"></app-staff-another-skill>
+						</ion-col>
+					</ion-row>
+					<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
+							<ion-list lines="none">
+								<ion-list-header class="ion-no-padding">
+									<ion-label color="primary"> {{ 'Working experience' | translate }} </ion-label>
+								</ion-list-header>
+							</ion-list>
+						</ion-col>
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
+							<app-staff-working-experience [IDStaff]="item.Id"></app-staff-working-experience>
+						</ion-col>
+					</ion-row>
+					<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
+							<ion-list lines="none">
+								<ion-list-header class="ion-no-padding">
+									<ion-label color="primary"> {{ 'Address' | translate }} </ion-label>
+								</ion-list-header>
+							</ion-list>
+						</ion-col>
+						@if (formGroup.get('Addresses').value.length > 0) {
+							<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
+								@for (c of formGroup.get('Addresses')['controls']; track c) {
+									<app-address
+										[address]="c.value"
+										[canEdit]="pageConfig.canEdit"
+										[types]="hrAddressTypeList"
+										[loadingMap]="env.isMapLoaded"
+										(onChange)="changeAddress($event)"
+										(onDelete)="removeAddress($event)"
+									>
+									</app-address>
+								}
+								<!-- <ion-list-header lines="inset">
+                <ng-container *ngFor="let t of hrAddressTypeList" >
+                  <ion-label class="bold" *ngIf="t.Code == c.get('Type').value"> {{ t.Name | translate}} </ion-label>
+                </ng-container>
+                <ion-button (click)="removeAddress(c,j)" *ngIf="pageConfig.canEdit">
+                  <ion-icon slot="end" name="trash-outline" color="danger"></ion-icon>
+                </ion-button>
+              </ion-list-header> -->
+							</ion-col>
+						}
+						@if (formGroup.get('Addresses').value.length == 0 && pageConfig.canEdit && isShowAddAddress) {
+							<ion-col size="12" size-xl="4">
+								<ion-button (click)="addAddress({})">
+									{{ 'Add address' | translate }}
+								</ion-button>
+							</ion-col>
+						}
+					</ion-row>
+					@if (formGroup.get('Addresses').value.length > 0 && pageConfig.canEdit && isShowAddAddress) {
+						<ion-row class="hr-group border">
+							<ion-col size="0" size-md="0" size-lg="0" size-xl="3"></ion-col>
+							<ion-col size="12" size-xl="4">
+								<ion-button (click)="addAddress({})">
+									{{ 'Add address' | translate }}
+								</ion-button>
 							</ion-col>
 						</ion-row>
-					</ion-col>
-				</ion-row>
-
-				<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
-						<ion-list lines="none">
+					}
+					<ion-row style="border: none" class="hr-group">
+						<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
 							<ion-list-header class="ion-no-padding">
-								<ion-label color="primary"> {{ 'National ID Card' | translate }} </ion-label>
+								<ion-label color="primary">{{ 'Log in account' | translate }}</ion-label>
 							</ion-list-header>
-						</ion-list>
-					</ion-col>
-					<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="4">
-						<app-form-control [field]="{ id: 'Domicile', label: 'Place of origin', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
-						<app-form-control [field]="{ id: 'IdentityCardNumber', label: 'National ID', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
-					</ion-col>
-					<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="4">
-						<app-form-control [field]="{ id: 'DateOfIssueID', label: 'Date of issue', type: 'datetime-local', form: formGroup }" (change)="saveChange()">
-						</app-form-control>
-						<app-form-control [field]="{ id: 'IssuedBy', label: 'Place of issue', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
-					</ion-col>
-				</ion-row>
-				<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
-						<ion-list lines="none">
-							<ion-list-header class="ion-no-padding">
-								<ion-label color="primary"> {{ 'Personal information' | translate }} </ion-label>
-							</ion-list-header>
-						</ion-list>
-					</ion-col>
-					<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="4">
-						<app-form-control [field]="{ id: 'LastName', label: 'Last name', type: 'text', form: formGroup }" (change)="saveChange()"></app-form-control>
-						<app-form-control [field]="{ id: 'FirstName', label: 'Name', type: 'text', form: formGroup }" (change)="saveChange()"></app-form-control>
-						<app-form-control [field]="{ id: 'Name', label: 'Display name', type: 'text', form: formGroup }" (change)="saveChange()"></app-form-control>
-						<app-form-control [field]="{ id: 'Ethnic', label: 'Ethnic', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
-						<app-form-control [field]="{ id: 'MaritalStatus', label: 'Marital status', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
-						<app-form-control [field]="{ id: 'Gender', type: 'radio', form: formGroup, dataSource: [{ Code: true, Name: 'Male' }, { Code: false, Name: 'Female' }]}"(change)="saveChange()"></app-form-control>
-					</ion-col>
-					<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="4">
-						<app-form-control [field]="{ id: 'DOB', label: 'Date of birth', type: 'datetime-local', form: formGroup }" (change)="saveChange()"></app-form-control>
-						<app-form-control [field]="{ id: 'PhoneNumber', label: 'Phone number', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
-						<app-form-control [field]="{ id: 'POD', label: 'Place of birth', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
-						<app-form-control [field]="{ id: 'Religion', label: 'Religion', type: 'text', form: formGroup }" (change)="saveChange()"> </app-form-control>
-						<app-form-control [field]="{ id: 'Remark', label: 'Remark', type: 'textarea', form: formGroup }" (change)="saveChange()"> </app-form-control>
-					</ion-col>
-				</ion-row>
-
-				<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
-						<ion-list lines="none">
-							<ion-list-header class="ion-no-padding">
-								<ion-label color="primary"> {{ 'Family information' | translate }} </ion-label>
-							</ion-list-header>
-						</ion-list>
-					</ion-col>
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
-						<app-staff-personnel-family [idStaff]="item?.Id"> </app-staff-personnel-family>
-					</ion-col>
-				</ion-row>
-
-				<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
-						<ion-list lines="none">
-							<ion-list-header class="ion-no-padding">
-								<ion-label color="primary"> {{ 'Personally identifiable information' | translate }} </ion-label>
-							</ion-list-header>
-						</ion-list>
-					</ion-col>
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
-						<app-staff-personnel-identity-card-and-PIT [idStaff]="item?.Id"> </app-staff-personnel-identity-card-and-PIT>
-					</ion-col>
-				</ion-row>
-
-				<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
-						<ion-list lines="none">
-							<ion-list-header class="ion-no-padding">
-								<ion-label color="primary"> {{ 'Personally bank information' | translate }} </ion-label>
-							</ion-list-header>
-						</ion-list>
-					</ion-col>
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
-						<app-staff-personnel-bank [idStaff]="item?.Id"> </app-staff-personnel-bank>
-					</ion-col>
-				</ion-row>
-
-				<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
-						<ion-list lines="none">
-							<ion-list-header class="ion-no-padding">
-								<ion-label color="primary"> {{ 'Specialized field' | translate }} </ion-label>
-							</ion-list-header>
-						</ion-list>
-					</ion-col>
-
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
-						<app-staff-specialized-field [IDStaff]="item.Id"></app-staff-specialized-field>
-					</ion-col>
-				</ion-row>
-
-				<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
-						<ion-list lines="none">
-							<ion-list-header class="ion-no-padding">
-								<ion-label color="primary"> {{ 'Specialized skill' | translate }} </ion-label>
-							</ion-list-header>
-						</ion-list>
-					</ion-col>
-
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
-						<app-staff-specialized-skill [IDStaff]="item.Id"></app-staff-specialized-skill>
-					</ion-col>
-				</ion-row>
-
-				<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
-						<ion-list lines="none">
-							<ion-list-header class="ion-no-padding">
-								<ion-label color="primary"> {{ 'Academic level' | translate }} </ion-label>
-							</ion-list-header>
-						</ion-list>
-					</ion-col>
-
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
-						<app-staff-academic-level [IDStaff]="item.Id"></app-staff-academic-level>
-					</ion-col>
-				</ion-row>
-				<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
-						<ion-list lines="none">
-							<ion-list-header class="ion-no-padding">
-								<ion-label color="primary"> {{ 'Foreign language' | translate }} </ion-label>
-							</ion-list-header>
-						</ion-list>
-					</ion-col>
-
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
-						<app-staff-foreign-language [IDStaff]="item.Id"></app-staff-foreign-language>
-					</ion-col>
-				</ion-row>
-
-				<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
-						<ion-list lines="none">
-							<ion-list-header class="ion-no-padding">
-								<ion-label color="primary"> {{ 'Another skill' | translate }} </ion-label>
-							</ion-list-header>
-						</ion-list>
-					</ion-col>
-
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
-						<app-staff-another-skill [IDStaff]="item.Id"></app-staff-another-skill>
-					</ion-col>
-				</ion-row>
-
-				<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
-						<ion-list lines="none">
-							<ion-list-header class="ion-no-padding">
-								<ion-label color="primary"> {{ 'Working experience' | translate }} </ion-label>
-							</ion-list-header>
-						</ion-list>
-					</ion-col>
-
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
-						<app-staff-working-experience [IDStaff]="item.Id"></app-staff-working-experience>
-					</ion-col>
-				</ion-row>
-
-				<ion-row class="hr-group" [class]="hideBorder ? '' : 'border'" [ngStyle]="{ 'border-style': hideBorder ? 'none' : '' }">
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
-						<ion-list lines="none">
-							<ion-list-header class="ion-no-padding">
-								<ion-label color="primary"> {{ 'Address' | translate }} </ion-label>
-							</ion-list-header>
-						</ion-list>
-					</ion-col>
-
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding" *ngIf="formGroup.get('Addresses').value.length > 0">
-						<app-address
-							*ngFor="let c of formGroup.get('Addresses')['controls']"
-							[address]="c.value"
-							[canEdit]="pageConfig.canEdit"
-							[types]="hrAddressTypeList"
-							[loadingMap]="env.isMapLoaded"
-							(onChange)="changeAddress($event)"
-							(onDelete)="removeAddress($event)"
-						>
-						</app-address>
-
-						<!-- <ion-list-header lines="inset">
-            <ng-container *ngFor="let t of hrAddressTypeList" >
-              <ion-label class="bold" *ngIf="t.Code == c.get('Type').value"> {{ t.Name | translate}} </ion-label>
-            </ng-container>
-            <ion-button (click)="removeAddress(c,j)" *ngIf="pageConfig.canEdit">
-              <ion-icon slot="end" name="trash-outline" color="danger"></ion-icon>
-            </ion-button>
-          </ion-list-header> -->
-					</ion-col>
-					<ion-col size="12" size-xl="4" *ngIf="formGroup.get('Addresses').value.length == 0 && pageConfig.canEdit && isShowAddAddress">
-						<ion-button (click)="addAddress({})">
-							{{ 'Add address' | translate }}
-						</ion-button>
-					</ion-col>
-				</ion-row>
-				<ion-row class="hr-group border" *ngIf="formGroup.get('Addresses').value.length > 0 && pageConfig.canEdit && isShowAddAddress">
-					<ion-col size="0" size-md="0" size-lg="0" size-xl="3"></ion-col>
-					<ion-col size="12" size-xl="4">
-						<ion-button (click)="addAddress({})">
-							{{ 'Add address' | translate }}
-						</ion-button>
-					</ion-col>
-				</ion-row>
-
-				<ion-row style="border: none" class="hr-group">
-					<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
-						<ion-list-header class="ion-no-padding">
-							<ion-label color="primary">{{ 'Log in account' | translate }}</ion-label>
-						</ion-list-header>
-					</ion-col>
-
-					<ion-col size="12" size-xl="4">
-						<form [formGroup]="changePasswordForm">
-							<div class="c-control">
-								<label class="c-label" for="Email"
-									>{{ 'Email' | translate }}
-									<span
-										*ngIf="!formGroup.controls.Email.valid && !formGroup.controls.Email.pending && (formGroup.controls.Email.dirty || submitAttempt)"
-										ion-text
-										color="danger"
-										>(*)</span
-									>
-								</label>
-								<input [readonly]="userAccount.Id" class="c-input" id="Email" [(ngModel)]="userAccount.Email" formControlName="Email" type="text" />
-							</div>
-
-							<div class="c-control">
-								<label class="c-label" for="newPassword"
-									>{{ 'Enter password' | translate }}
-									<span
-										*ngIf="
+						</ion-col>
+						<ion-col size="12" size-xl="4">
+							<form [formGroup]="changePasswordForm">
+								<div class="c-control">
+									<label class="c-label" for="Email"
+										>{{ 'Email' | translate }}
+										@if (!formGroup.controls.Email.valid && !formGroup.controls.Email.pending && (formGroup.controls.Email.dirty || submitAttempt)) {
+											<span ion-text color="danger">(*)</span>
+										}
+									</label>
+									<input [readonly]="userAccount.Id" class="c-input" id="Email" [(ngModel)]="userAccount.Email" formControlName="Email" type="text" />
+								</div>
+								<div class="c-control">
+									<label class="c-label" for="newPassword"
+										>{{ 'Enter password' | translate }}
+										@if (
 											!changePasswordForm.controls.newPassword.valid &&
 											!changePasswordForm.controls.newPassword.pending &&
 											(changePasswordForm.controls.newPassword.dirty || submitAttempt)
-										"
-										ion-text
-										color="danger"
-										>(*)</span
-									>
-								</label>
-								<input class="c-input" id="newPassword" formControlName="newPassword" [type]="passwordViewType" />
-							</div>
-							<div class="c-control">
-								<label class="c-label" for="confirmPassword"
-									>{{ 'Confirm password' | translate }}
-									<span
-										*ngIf="
+										) {
+											<span ion-text color="danger">(*)</span>
+										}
+									</label>
+									<input class="c-input" id="newPassword" formControlName="newPassword" [type]="passwordViewType" />
+								</div>
+								<div class="c-control">
+									<label class="c-label" for="confirmPassword"
+										>{{ 'Confirm password' | translate }}
+										@if (
 											!changePasswordForm.controls.confirmPassword.valid &&
 											!changePasswordForm.controls.confirmPassword.pending &&
 											(changePasswordForm.controls.confirmPassword.dirty || submitAttempt)
-										"
-										ion-text
-										color="danger"
-										>(*)</span
-									>
-								</label>
-								<input class="c-input" id="confirmPassword" formControlName="confirmPassword" [type]="passwordViewType" />
-							</div>
-
-							<div class="c-control">
-								<ion-button size="small" *ngIf="userAccount.Id" (click)="resetPassword()">
-									{{ 'Change password' | translate }}
-								</ion-button>
-
-								<ion-button size="small" *ngIf="userAccount.Id && pageConfig.canDeleteAccount" (click)="changeEmail()">
-									{{ 'Change Email' | translate }}
-								</ion-button>
-
-								<ion-button size="small" *ngIf="!userAccount.Id" (click)="createAccount()">
-									{{ 'Create account' | translate }}
-								</ion-button>
-								<ion-button size="small" (click)="passwordViewType = passwordViewType == 'password' ? 'text' : 'password'" color="warning">
-									<ion-icon slot="icon-only" [name]="passwordViewType == 'password' ? 'eye' : 'eye-off'"></ion-icon>
-								</ion-button>
-							</div>
-						</form>
-					</ion-col>
-				</ion-row>
-			</form>
-		</ion-grid>
+										) {
+											<span ion-text color="danger">(*)</span>
+										}
+									</label>
+									<input class="c-input" id="confirmPassword" formControlName="confirmPassword" [type]="passwordViewType" />
+								</div>
+								<div class="c-control">
+									@if (userAccount.Id) {
+										<ion-button size="small" (click)="resetPassword()">
+											{{ 'Change password' | translate }}
+										</ion-button>
+									}
+									@if (userAccount.Id && pageConfig.canDeleteAccount) {
+										<ion-button size="small" (click)="changeEmail()">
+											{{ 'Change Email' | translate }}
+										</ion-button>
+									}
+									@if (!userAccount.Id) {
+										<ion-button size="small" (click)="createAccount()">
+											{{ 'Create account' | translate }}
+										</ion-button>
+									}
+									<ion-button size="small" (click)="passwordViewType = passwordViewType == 'password' ? 'text' : 'password'" color="warning">
+										<ion-icon slot="icon-only" [name]="passwordViewType == 'password' ? 'eye' : 'eye-off'"></ion-icon>
+									</ion-button>
+								</div>
+							</form>
+						</ion-col>
+					</ion-row>
+				</form>
+			</ion-grid>
+		</div>
 	</div>
-</div>
+}

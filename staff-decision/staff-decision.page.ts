@@ -1,5 +1,5 @@
-import { Component, ViewChild } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { BRA_BranchProvider, HRM_PolEmployeeProvider, HRM_StaffPolEmployeeDecisionProvider, SYS_IntegrationProviderProvider } from 'src/app/services/static/services.service';
@@ -12,6 +12,7 @@ import { NavigationExtras } from '@angular/router';
 	selector: 'app-staff-decision',
 	templateUrl: 'staff-decision.page.html',
 	styleUrls: ['staff-decision.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffDecisionPage extends PageBase {
@@ -59,26 +60,26 @@ export class StaffDecisionPage extends PageBase {
 		this.isOpenAddNewPopover = !this.isOpenAddNewPopover;
 	}
 	async HRPolicyTypeClick(type) {
-		this.polEmployeeProvider.read({ Type: type.Code }).then(async (res:any) => {
+		this.polEmployeeProvider.read({ Type: type.Code }).then(async (res: any) => {
 			const modal = await this.modalController.create({
-						component: StaffPickerEnrollmentPage,
-						backdropDismiss: false,
-						cssClass: 'modal90',
-						componentProps: {
-							dataSource: res.data,
-						},
-					});
-					await modal.present();
-					const { data } = await modal.onWillDismiss();
-					if (data) {
-						let navigationExtras: NavigationExtras = {
-							state:{
-								IDPol: data.IDPol,
-								StaffList: data.StaffList
-							}
-						};
-						this.nav('/staff-decision/0', 'forward', navigationExtras);
-					}
+				component: StaffPickerEnrollmentPage,
+				backdropDismiss: false,
+				cssClass: 'modal90',
+				componentProps: {
+					dataSource: res.data,
+				},
+			});
+			await modal.present();
+			const { data } = await modal.onWillDismiss();
+			if (data) {
+				let navigationExtras: NavigationExtras = {
+					state: {
+						IDPol: data.IDPol,
+						StaffList: data.StaffList,
+					},
+				};
+				this.nav('/staff-decision/0', 'forward', navigationExtras);
+			}
 		});
 	}
 

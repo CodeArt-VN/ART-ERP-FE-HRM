@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef, ViewChild } from '@angular/core';
-import { NavController, LoadingController, AlertController, PopoverController, IonAccordionGroup } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, PopoverController, IonAccordionGroup } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -18,6 +18,7 @@ import { HttpClient } from '@angular/common/http';
 	selector: 'app-staff-detail',
 	templateUrl: './staff-detail.page.html',
 	styleUrls: ['./staff-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffDetailPage extends PageBase {
@@ -162,9 +163,7 @@ export class StaffDetailPage extends PageBase {
 	}
 
 	loadedData(event) {
-		this.avatarURL = this.item?.Code
-			? environment.staffAvatarsServer + this.item.Code + '.jpg?t=' + new Date().getTime()
-			: 'assets/imgs/avartar-empty.jpg';
+		this.avatarURL = this.item?.Code ? environment.staffAvatarsServer + this.item.Code + '.jpg?t=' + new Date().getTime() : 'assets/imgs/avartar-empty.jpg';
 		super.loadedData(event);
 		if (this.formGroup.controls.IDDepartment.value) {
 			this.getCompany(this.formGroup.controls.IDDepartment.value);

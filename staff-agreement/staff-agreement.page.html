@@ -1,6 +1,5 @@
 <ion-header [translucent]="true">
-	<app-toolbar [page]="this">
-	</app-toolbar>
+	<app-toolbar [page]="this"> </app-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" appScrollbarTheme class="scrollx">
@@ -30,7 +29,9 @@
 						</ion-avatar>
 						<div>
 							<span class="bold">{{i._Staff.FullName}}</span>
-							<small *ngIf="i._Staff.Code" class="no-warp"> {{i._Staff.Code}}</small>
+							@if (i._Staff.Code) {
+							<small class="no-warp"> {{i._Staff.Code}}</small>
+							}
 							<br />
 							{{i._Staff.Email}}
 						</div>
@@ -42,7 +43,9 @@
 			<datatable-column class="col-name flex-break" name="Title" property="Name"></datatable-column>
 			<datatable-column class="col-status" name="Status" property="Status" filterControlType="ng-select" [filterDataSource]="statusList">
 				<ng-template let-i="row" datatable-cell-template>
-					<ion-badge [color]="i._Status?.Color" [title]="i._Status?.Name"> {{i._Status?.Name | translate}} </ion-badge>
+					<ion-badge [color]="$safeNavigationMigration(i._Status?.Color)" [title]="$safeNavigationMigration(i._Status?.Name)">
+						{{$safeNavigationMigration(i._Status?.Name) | translate}}
+					</ion-badge>
 				</ng-template>
 			</datatable-column>
 		</app-data-table>

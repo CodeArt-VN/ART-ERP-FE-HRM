@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef, OnInit } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController, NavParams, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, LoadingController, AlertController, ModalController, NavParams, PopoverController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { HRM_PayrollTemplateProvider, HRM_ShiftProvider, HRM_StaffPayrollProvider, HRM_TimesheetCycleProvider } from 'src/app/services/static/services.service';
@@ -10,6 +10,7 @@ import { lib } from 'src/app/services/static/global-functions';
 	selector: 'app-staff-timesheet-calculation-modal',
 	templateUrl: './staff-timesheet-calculation-modal.page.html',
 	styleUrls: ['./staff-timesheet-calculation-modal.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class StaffTimesheetCalculationModalPage implements OnInit {
@@ -25,7 +26,7 @@ export class StaffTimesheetCalculationModalPage implements OnInit {
 			FromDate: [this.formDate],
 			ToDate: [this.toDate],
 		});
-	} 
+	}
 
 	calculation() {
 		this.popoverCtrl.dismiss(this.formGroup.value);
