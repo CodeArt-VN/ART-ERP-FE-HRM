@@ -21,6 +21,7 @@ import { FullCalendarComponent } from '@fullcalendar/angular'; // useful for typ
 import dayGridPlugin from '@fullcalendar/angular/daygrid';
 import timeGridPlugin from '@fullcalendar/angular/timegrid';
 import listPlugin from '@fullcalendar/angular/list';
+import { fcClassicThemePlugin } from 'src/app/services/fullcalendar/fc-classic-theme';
 import { lib } from 'src/app/services/static/global-functions';
 import { PersonalSchedulerGeneratorPage } from '../personal-scheduler-generator/personal-scheduler-generator.page';
 import { PopoverPage } from '../../SYS/popover/popover.page';
@@ -306,7 +307,7 @@ export class PersonalSchedulerPage extends PageBase {
 	}
 
 	calendarOptions: any = {
-		plugins: [dayGridPlugin, timeGridPlugin, listPlugin],
+		plugins: [fcClassicThemePlugin, dayGridPlugin, timeGridPlugin, listPlugin],
 		initialView: 'dayGridMonth',
 		height: '100%',
 		timeZone: 'Asia/Ho_Chi_Minh',

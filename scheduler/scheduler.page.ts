@@ -23,8 +23,9 @@ import { FullCalendarComponent } from '@fullcalendar/angular'; // useful for typ
 import { StaffPickerPage } from '../staff-picker/staff-picker.page';
 import { SchedulerGeneratorPage } from '../scheduler-generator/scheduler-generator.page';
 import { lib } from 'src/app/services/static/global-functions';
-import resourceTimelinePlugin from 'fullcalendar-scheduler/resource-timeline';
+import resourceTimelinePlugin from '@fullcalendar/angular-scheduler/resource-timeline';
 import interactionPlugin from '@fullcalendar/angular/interaction';
+import { fcClassicThemePlugin } from 'src/app/services/fullcalendar/fc-classic-theme';
 
 import { OvertimeRequestDetailPage } from '../overtime-request-detail/overtime-request-detail.page';
 import { AdvanceFilterModalComponent } from 'src/app/modals/advance-filter-modal/advance-filter-modal.component';
@@ -818,7 +819,7 @@ export class SchedulerPage extends PageBase {
 	}
 
 	calendarOptions: any = {
-		plugins: [resourceTimelinePlugin, interactionPlugin],
+		plugins: [fcClassicThemePlugin, resourceTimelinePlugin, interactionPlugin],
 		schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
 		initialView: 'resourceTimelineWeek',
 		height: '100%',

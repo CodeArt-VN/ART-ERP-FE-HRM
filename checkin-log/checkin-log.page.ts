@@ -13,7 +13,8 @@ import {
 import { ActivatedRoute } from '@angular/router';
 import { FullCalendarComponent } from '@fullcalendar/angular'; // useful for typechecking
 import interactionPlugin from '@fullcalendar/angular/interaction';
-import resourceTimelinePlugin from 'fullcalendar-scheduler/resource-timeline';
+import { fcClassicThemePlugin } from 'src/app/services/fullcalendar/fc-classic-theme';
+import resourceTimelinePlugin from '@fullcalendar/angular-scheduler/resource-timeline';
 
 import { lib } from 'src/app/services/static/global-functions';
 import { LogGeneratorPage } from '../log-generator/log-generator.page';
@@ -117,7 +118,7 @@ export class CheckinLogPage extends PageBase {
 	}
 
 	calendarOptions: any = {
-		plugins: [resourceTimelinePlugin, interactionPlugin],
+		plugins: [fcClassicThemePlugin, resourceTimelinePlugin, interactionPlugin],
 
 		schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
 		initialView: 'resourceTimelineWeek',

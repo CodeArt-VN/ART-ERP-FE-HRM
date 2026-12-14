@@ -13,7 +13,8 @@ import {
 } from 'src/app/services/static/services.service';
 import { ActivatedRoute } from '@angular/router';
 import { FullCalendarComponent } from '@fullcalendar/angular'; // useful for typechecking
-import resourceTimelinePlugin from 'fullcalendar-scheduler/resource-timeline';
+import resourceTimelinePlugin from '@fullcalendar/angular-scheduler/resource-timeline';
+import { fcClassicThemePlugin } from 'src/app/services/fullcalendar/fc-classic-theme';
 import { lib } from 'src/app/services/static/global-functions';
 import { PointModalPage } from '../../point-modal/point-modal.page';
 import { StaffPayrollModalPage } from '../../staff-payroll-modal/staff-payroll-modal.page';
@@ -288,7 +289,7 @@ export class TimesheetCycleDetailComponent extends PageBase {
 	}
 
 	calendarOptions: any = {
-		plugins: [resourceTimelinePlugin], //[resourceTimelinePlugin],
+		plugins: [fcClassicThemePlugin, resourceTimelinePlugin], //[resourceTimelinePlugin],
 		schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
 		locale: 'vi',
 		initialView: 'resourceTimelineWeek',
