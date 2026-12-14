@@ -13,7 +13,8 @@ import {
 } from 'src/app/services/static/services.service';
 import { ActivatedRoute } from '@angular/router';
 import { FullCalendarComponent } from '@fullcalendar/angular'; // useful for typechecking
-import resourceTimelinePlugin from 'fullcalendar-scheduler/resource-timeline';
+import resourceTimelinePlugin from '@fullcalendar/angular-scheduler/resource-timeline';
+import { fcClassicThemePlugin } from 'src/app/services/fullcalendar/fc-classic-theme';
 import { lib } from 'src/app/services/static/global-functions';
 import { PointModalPage } from '../../point-modal/point-modal.page';
 import { StaffPayrollModalPage } from '../../staff-payroll-modal/staff-payroll-modal.page';
@@ -288,7 +289,7 @@ export class TimesheetCycleDetailComponent extends PageBase {
 	}
 
 	calendarOptions: any = {
-		plugins: [resourceTimelinePlugin], //[resourceTimelinePlugin],
+		plugins: [fcClassicThemePlugin, resourceTimelinePlugin], //[resourceTimelinePlugin],
 		schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
 		locale: 'vi',
 		initialView: 'resourceTimelineWeek',
@@ -334,7 +335,7 @@ export class TimesheetCycleDetailComponent extends PageBase {
 			},
 		},
 
-		slotLabelFormat: [
+		slotHeaderFormat: [
 			//{ week: "short" }, // top level of text
 			{
 				weekday: 'short',
@@ -344,12 +345,12 @@ export class TimesheetCycleDetailComponent extends PageBase {
 			}, // lower level of text
 		],
 		// resourceGroupField: 'JobTitle',
-		resourceAreaWidth: '352px',
+		resourceColumnsWidth: '352px',
 		// resourceAreaHeaderContent: {
 		//     html:
 		//         '<div class="d-flex flex-column align-items-start">' + 'a</div>'
 		// },
-		resourceAreaColumns: [
+		resourceColumns: [
 			{
 				fields: ['Code'],
 				headerContent: 'Mã NV',
@@ -374,7 +375,7 @@ export class TimesheetCycleDetailComponent extends PageBase {
 		],
 		eventMinWidth: 230,
 		eventColor: lib.getCssVariableValue('--ion-color-primary') + '22',
-		eventTextColor: lib.getCssVariableValue('--ion-color-dark'),
+		eventContrastColor: lib.getCssVariableValue('--ion-color-dark'),
 		displayEventTime: false,
 		editable: false,
 		selectable: false,

@@ -21,6 +21,7 @@ import { FullCalendarComponent } from '@fullcalendar/angular'; // useful for typ
 import dayGridPlugin from '@fullcalendar/angular/daygrid';
 import timeGridPlugin from '@fullcalendar/angular/timegrid';
 import listPlugin from '@fullcalendar/angular/list';
+import { fcClassicThemePlugin } from 'src/app/services/fullcalendar/fc-classic-theme';
 import { lib } from 'src/app/services/static/global-functions';
 import { PersonalSchedulerGeneratorPage } from '../personal-scheduler-generator/personal-scheduler-generator.page';
 import { PopoverPage } from '../../SYS/popover/popover.page';
@@ -306,7 +307,7 @@ export class PersonalSchedulerPage extends PageBase {
 	}
 
 	calendarOptions: any = {
-		plugins: [dayGridPlugin, timeGridPlugin, listPlugin],
+		plugins: [fcClassicThemePlugin, dayGridPlugin, timeGridPlugin, listPlugin],
 		initialView: 'dayGridMonth',
 		height: '100%',
 		timeZone: 'Asia/Ho_Chi_Minh',
@@ -377,18 +378,18 @@ export class PersonalSchedulerPage extends PageBase {
 				buttonText: 'List',
 				noEventsContent: 'There is no schedule',
 				eventTimeFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
-				listDaySideFormat: { weekday: 'long' }, // phải
+				listDayAltFormat: { weekday: 'long' }, // phải
 				listDayFormat: { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }, // trái
 				displayEventEnd: true, // Giờ kết thúc
 				eventOrder: 'title', // Sắp xếp
 			},
 		},
-		slotLabelFormat: {
+		slotHeaderFormat: {
 			hour: 'numeric',
 			minute: '2-digit',
 			hour12: false, // nếu muốn hiển thị 24h
 		},
-		// slotLabelFormat: [
+		// slotHeaderFormat: [
 		// 	//{ week: "short" }, // top level of text
 		// 	{
 		// 		weekday: 'short',
@@ -398,7 +399,7 @@ export class PersonalSchedulerPage extends PageBase {
 		// 	}, // lower level of text
 		// ],
 		eventColor: lib.getCssVariableValue('--ion-color-primary') + '22',
-		// eventTextColor: lib.getCssVariableValue('--ion-color-dark'),
+		// eventContrastColor: lib.getCssVariableValue('--ion-color-dark'),
 		eventDisplay: 'block',
 		displayEventTime: false,
 		editable: false,

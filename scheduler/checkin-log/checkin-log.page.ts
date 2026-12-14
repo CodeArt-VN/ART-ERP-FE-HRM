@@ -13,7 +13,8 @@ import {
 import { ActivatedRoute } from '@angular/router';
 import { FullCalendarComponent } from '@fullcalendar/angular'; // useful for typechecking
 import interactionPlugin from '@fullcalendar/angular/interaction';
-import resourceTimelinePlugin from 'fullcalendar-scheduler/resource-timeline';
+import { fcClassicThemePlugin } from 'src/app/services/fullcalendar/fc-classic-theme';
+import resourceTimelinePlugin from '@fullcalendar/angular-scheduler/resource-timeline';
 
 import { lib } from 'src/app/services/static/global-functions';
 import { LogGeneratorPage } from '../../log-generator/log-generator.page';
@@ -151,7 +152,7 @@ export class CheckinLogComponent extends PageBase {
 	}
 
 	calendarOptions: any = {
-		plugins: [resourceTimelinePlugin, interactionPlugin],
+		plugins: [fcClassicThemePlugin, resourceTimelinePlugin, interactionPlugin],
 
 		schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
 		initialView: 'resourceTimelineWeek',
@@ -206,7 +207,7 @@ export class CheckinLogComponent extends PageBase {
 			},
 		},
 
-		slotLabelFormat: [
+		slotHeaderFormat: [
 			//{ week: "short" }, // top level of text
 			{
 				weekday: 'short',
@@ -216,12 +217,12 @@ export class CheckinLogComponent extends PageBase {
 			}, // lower level of text
 		],
 		// resourceGroupField: 'JobTitle',
-		resourceAreaWidth: '352px',
+		resourceColumnsWidth: '352px',
 		// resourceAreaHeaderContent: {
 		//     html:
 		//         '<div class="d-flex flex-column align-items-start">' + 'a</div>'
 		// },
-		resourceAreaColumns: [
+		resourceColumns: [
 			{
 				fields: ['Code'],
 				headerContent: 'Mã NV',
@@ -241,13 +242,13 @@ export class CheckinLogComponent extends PageBase {
 		],
 
 		eventColor: lib.getCssVariableValue('--ion-color-primary') + '22',
-		eventTextColor: lib.getCssVariableValue('--ion-color-dark'),
+		eventContrastColor: lib.getCssVariableValue('--ion-color-dark'),
 		displayEventTime: false,
 		editable: false,
 		selectable: true,
 		eventDurationEditable: false,
 		eventOverlap: true,
-		slotLabelContent: function (arg) {
+		slotHeaderContent: function (arg) {
 			let texts = arg.text.split(' ');
 			let html = `<b>${texts[0].toUpperCase()}</b><br><small>${texts[1]}</small>`;
 			return { html: html };
