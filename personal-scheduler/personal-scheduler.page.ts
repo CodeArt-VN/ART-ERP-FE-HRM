@@ -377,18 +377,18 @@ export class PersonalSchedulerPage extends PageBase {
 				buttonText: 'List',
 				noEventsContent: 'There is no schedule',
 				eventTimeFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
-				listDaySideFormat: { weekday: 'long' }, // phải
+				listDayAltFormat: { weekday: 'long' }, // phải
 				listDayFormat: { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }, // trái
 				displayEventEnd: true, // Giờ kết thúc
 				eventOrder: 'title', // Sắp xếp
 			},
 		},
-		slotLabelFormat: {
+		slotHeaderFormat: {
 			hour: 'numeric',
 			minute: '2-digit',
 			hour12: false, // nếu muốn hiển thị 24h
 		},
-		// slotLabelFormat: [
+		// slotHeaderFormat: [
 		// 	//{ week: "short" }, // top level of text
 		// 	{
 		// 		weekday: 'short',
@@ -398,7 +398,7 @@ export class PersonalSchedulerPage extends PageBase {
 		// 	}, // lower level of text
 		// ],
 		eventColor: lib.getCssVariableValue('--ion-color-primary') + '22',
-		// eventTextColor: lib.getCssVariableValue('--ion-color-dark'),
+		// eventContrastColor: lib.getCssVariableValue('--ion-color-dark'),
 		eventDisplay: 'block',
 		displayEventTime: false,
 		editable: false,

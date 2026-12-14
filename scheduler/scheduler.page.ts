@@ -365,7 +365,7 @@ export class SchedulerPage extends PageBase {
 			resource.isDeleted = !isActiveInRange;
 			return isActiveInRange || hasData;
 		});
-		this.calendarOptions.resourceLabelContent = (arg) => {
+		this.calendarOptions.resourceCellContent = (arg) => {
 			return {
 				html: buildStaffResourceLabelHtml({
 					code: arg.resource.extendedProps.Code,
@@ -439,7 +439,7 @@ export class SchedulerPage extends PageBase {
 			};
 		};
 		this.calendarOptions.eventDidMount = this.eventDidMount.bind(this);
-		this.calendarOptions.eventTextColor = lib.getCssVariableValue('--ion-color-primary-contrast');
+		this.calendarOptions.eventContrastColor = lib.getCssVariableValue('--ion-color-primary-contrast');
 		this.calendarOptions.select = this.select.bind(this);
 		this.calendarOptions.dateClick = this.dateClick.bind(this); // bind is important!
 		this.calendarOptions.eventClick = null; //this.eventClick.bind(this),
@@ -522,7 +522,7 @@ export class SchedulerPage extends PageBase {
 	}
 
 	loadedCheckinLogData(event?: any, ignoredFromGroup?: boolean) {
-		this.calendarOptions.slotLabelContent = (arg) => {
+		this.calendarOptions.slotHeaderContent = (arg) => {
 			let texts = arg.text.split(' ');
 			let html = `<b>${texts[0].toUpperCase()}</b><br><small>${texts[1]}</small>`;
 			return { html: html };
@@ -672,7 +672,7 @@ export class SchedulerPage extends PageBase {
 			}
 			this.showPointModal(arg);
 		};
-		// this.calendarOptions.eventTextColor = lib.getCssVariableValue('--ion-color-dark');
+		// this.calendarOptions.eventContrastColor = lib.getCssVariableValue('--ion-color-dark');
 		this.calendarOptions.select = null;
 		this.calendarOptions.dateClick = null; // bind is important!
 		this.calendarOptions.eventChange = null;
@@ -862,7 +862,7 @@ export class SchedulerPage extends PageBase {
 			},
 		},
 
-		slotLabelFormat: [
+		slotHeaderFormat: [
 			//{ week: "short" }, // top level of text
 			{
 				weekday: 'short',
@@ -872,25 +872,25 @@ export class SchedulerPage extends PageBase {
 			}, // lower level of text
 		],
 		//resourceGroupField: 'JobTitle',
-		resourceAreaWidth: '256px',
+		resourceColumnsWidth: '256px',
 		// resourceAreaHeaderContent: {
 		//     html:
 		//         '<div class="d-flex flex-column align-items-start">' + 'a</div>'
 		// },
 		resourceOrder: 'JobTitle,Code',
 
-		resourceAreaColumns: [
+		resourceColumns: [
 			{
 				headerDidMount: this.headerDidMount.bind(this),
 				fields: ['Code'],
-				headerClassNames: 'Code',
+				headerClass: 'Code',
 				headerContent: 'Mã NV',
 				width: 100,
 			},
 			{
 				headerDidMount: this.headerDidMount.bind(this),
 				fields: ['FullName'],
-				headerClassNames: 'FullName',
+				headerClass: 'FullName',
 				headerContent: 'Họ và tên',
 				width: 200,
 				cellContent: (arg) => {
@@ -908,7 +908,7 @@ export class SchedulerPage extends PageBase {
 				//group: true,
 				headerDidMount: this.headerDidMount.bind(this),
 				field: 'JobTitle',
-				headerClassNames: 'JobTitle',
+				headerClass: 'JobTitle',
 				headerContent: 'Chức danh',
 				width: 150,
 			},
@@ -920,7 +920,7 @@ export class SchedulerPage extends PageBase {
 			},
 		],
 
-		resourceLabelDidMount: this.resourceLabelDidMount.bind(this),
+		resourceCellDidMount: this.resourceCellDidMount.bind(this),
 		// eventMinWidth: 200,
 		eventColor: lib.getCssVariableValue('--ion-color-primary'),
 		displayEventTime: false,
@@ -1052,7 +1052,7 @@ export class SchedulerPage extends PageBase {
 		};
 	}
 
-	resourceLabelDidMount(arg) {
+	resourceCellDidMount(arg) {
 		if (arg.resource.extendedProps.isDeleted) {
 			arg.el.style.color = lib.getCssVariableValue('--ion-color-danger');
 		}

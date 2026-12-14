@@ -278,7 +278,7 @@ export class TimesheetCycleDetailPage extends PageBase {
 			},
 		},
 
-		slotLabelFormat: [
+		slotHeaderFormat: [
 			//{ week: "short" }, // top level of text
 			{
 				weekday: 'short',
@@ -288,12 +288,12 @@ export class TimesheetCycleDetailPage extends PageBase {
 			}, // lower level of text
 		],
 		// resourceGroupField: 'JobTitle',
-		resourceAreaWidth: '352px',
+		resourceColumnsWidth: '352px',
 		// resourceAreaHeaderContent: {
 		//     html:
 		//         '<div class="d-flex flex-column align-items-start">' + 'a</div>'
 		// },
-		resourceAreaColumns: [
+		resourceColumns: [
 			{
 				fields: ['Code'],
 				headerContent: 'Mã NV',
@@ -318,7 +318,7 @@ export class TimesheetCycleDetailPage extends PageBase {
 		],
 		eventMinWidth: 230,
 		eventColor: lib.getCssVariableValue('--ion-color-primary') + '22',
-		eventTextColor: lib.getCssVariableValue('--ion-color-dark'),
+		eventContrastColor: lib.getCssVariableValue('--ion-color-dark'),
 		displayEventTime: false,
 		editable: false,
 		selectable: false,

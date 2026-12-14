@@ -172,7 +172,7 @@ export class CheckinLogPage extends PageBase {
 			},
 		},
 
-		slotLabelFormat: [
+		slotHeaderFormat: [
 			//{ week: "short" }, // top level of text
 			{
 				weekday: 'short',
@@ -182,12 +182,12 @@ export class CheckinLogPage extends PageBase {
 			}, // lower level of text
 		],
 		// resourceGroupField: 'JobTitle',
-		resourceAreaWidth: '352px',
+		resourceColumnsWidth: '352px',
 		// resourceAreaHeaderContent: {
 		//     html:
 		//         '<div class="d-flex flex-column align-items-start">' + 'a</div>'
 		// },
-		resourceAreaColumns: [
+		resourceColumns: [
 			{
 				fields: ['Code'],
 				headerContent: 'Mã NV',
@@ -207,13 +207,13 @@ export class CheckinLogPage extends PageBase {
 		],
 
 		eventColor: lib.getCssVariableValue('--ion-color-primary') + '22',
-		eventTextColor: lib.getCssVariableValue('--ion-color-dark'),
+		eventContrastColor: lib.getCssVariableValue('--ion-color-dark'),
 		displayEventTime: false,
 		editable: false,
 		selectable: true,
 		eventDurationEditable: false,
 		eventOverlap: true,
-		slotLabelContent: function (arg) {
+		slotHeaderContent: function (arg) {
 			let texts = arg.text.split(' ');
 			let html = `<b>${texts[0].toUpperCase()}</b><br><small>${texts[1]}</small>`;
 			return { html: html };
