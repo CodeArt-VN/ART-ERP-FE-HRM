@@ -211,8 +211,8 @@ export class ScanCheckinModalPage extends PageBase {
 								if (loading) loading.dismiss();
 								if (resp.Id) {
 									let i = resp;
-									i.Time = lib.dateFormat(i.LogTime, 'hh:MM');
-									i.Date = lib.dateFormat(i.LogTime, 'dd/mm/yyyy');
+									i.Time = lib.formatDisplayTime(i.LogTime);
+									i.Date = lib.formatDisplayDate(i.LogTime);
 									i.Gate = this.gateList.find((d) => d.Id == i.IDGate);
 									this.env.showMessage('Check-in completed', 'success');
 									this.showLog(i);

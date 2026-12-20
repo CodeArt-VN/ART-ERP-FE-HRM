@@ -50,7 +50,7 @@
 		<datatable-column class="col-remark" name="Log time" property="LogTime" filterControlType="date" [minWidth]="remarkMinWidth" [maxWidth]="remarkMaxWidth">
 			<ng-template let-i="row" datatable-cell-template>
 				<div class="log-note">
-					<span class="log-time">{{ i.LogTime | date: 'yyyy-MM-dd HH:mm:ss' }}</span>
+					<span class="log-time">{{ i.LogTime | erpDate: 'yyyy-MM-dd HH:mm:ss' }}</span>
 					@if (i.Remark) {
 					<span class="log-remark">{{ i.Remark }}</span>
 					}

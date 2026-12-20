@@ -123,7 +123,7 @@
 							{{i.Email}}
 						</div>
 					</div>
-					} @case ('CreatedDate') { {{i.CreatedDate | date:'dd/MM/yyyy HH:mm'}} } @case ('ModifiedDate') { {{i.CreatedDate | date:'dd/MM/yyyy HH:mm'}} } @case
+					} @case ('CreatedDate') { {{i.CreatedDate | erpDate:'dd/MM/yyyy HH:mm'}} } @case ('ModifiedDate') { {{i.CreatedDate | erpDate:'dd/MM/yyyy HH:mm'}} } @case
 					('IDJobTitle') {
 					<app-branch-breadcrumbs [Id]="i.IDJobTitle" [Items]="env.jobTitleList"> </app-branch-breadcrumbs>
 					}

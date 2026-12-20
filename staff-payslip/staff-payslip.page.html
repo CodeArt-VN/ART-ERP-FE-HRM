@@ -52,10 +52,10 @@
 				<ng-template let-i="row" datatable-cell-template> {{i._TimesheetCycle?.Name}} </ng-template>
 			</datatable-column>
 			<datatable-column class="col-date" format="dd-MM-yyyy" name="Start" property="Id" filterControlType="date">
-				<ng-template let-i="row" datatable-cell-template> {{$safeNavigationMigration(i._TimesheetCycle?.Start) | date:'yyyy-MM-dd'}} </ng-template>
+				<ng-template let-i="row" datatable-cell-template> {{$safeNavigationMigration(i._TimesheetCycle?.Start) | erpDate:'yyyy-MM-dd'}} </ng-template>
 			</datatable-column>
 			<datatable-column class="col-date" format="dd-MM-yyyy" name="End" property="Id" filterControlType="date">
-				<ng-template let-i="row" datatable-cell-template> {{$safeNavigationMigration(i._TimesheetCycle?.End) | date:'yyyy-MM-dd'}} </ng-template>
+				<ng-template let-i="row" datatable-cell-template> {{$safeNavigationMigration(i._TimesheetCycle?.End) | erpDate:'yyyy-MM-dd'}} </ng-template>
 			</datatable-column>
 			<datatable-column class="col-name" name="Timesheet" property="Id">
 				<ng-template let-i="row" datatable-cell-template> {{i._Timesheet?.Name}} </ng-template>

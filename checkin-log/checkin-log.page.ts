@@ -235,7 +235,7 @@ export class CheckinLogPage extends PageBase {
 		const gate = this.gateList.find((d) => d.Id == arg.event.extendedProps.IDGate);
 		return {
 			html: buildCheckinLogEventHtml({
-				logTimeText: lib.dateFormat(arg.event.extendedProps.LogTime, 'hh:MM'),
+				logTimeText: lib.formatDisplayTime(arg.event.extendedProps.LogTime),
 				gateName: gate?.Name,
 				canDelete: !!(this.pageConfig.canEditCheckinLog || this.pageConfig.canEdit),
 			}),

@@ -114,8 +114,8 @@ export class PersonalSchedulerPage extends PageBase {
 					s.TextColor = lib.getCssVariableValue('--ion-color-' + shiftType.Color?.toLowerCase() + '-contrast');
 				}
 
-				s.Start = lib.dateFormat('01-01-01 ' + s.Start, 'hh:MM');
-				s.End = lib.dateFormat('01-01-01 ' + s.End, 'hh:MM');
+				s.Start = lib.formatDisplayTime('01-01-01 ' + s.Start);
+				s.End = lib.formatDisplayTime('01-01-01 ' + s.End);
 			});
 			// if (this.id) {
 			// 	this.selectedTimesheet = this.timesheetList.find((d) => d.Id == this.id);
@@ -156,8 +156,8 @@ export class PersonalSchedulerPage extends PageBase {
 						ShiftName: 'OT',
 						IDStaff: i.IDStaff,
 						TimeOffType: null,
-						ShiftStart: lib.dateFormat(i.StartDate, 'hh:MM'),
-						ShiftEnd: lib.dateFormat(i.EndDate, 'hh:MM'),
+						ShiftStart: lib.formatDisplayTime(i.StartDate),
+						ShiftEnd: lib.formatDisplayTime(i.EndDate),
 						start: i.StartDate,
 						end: i.EndDate,
 						textColor: '#000000',
@@ -176,8 +176,8 @@ export class PersonalSchedulerPage extends PageBase {
 							end: i.LogTime,
 							IDStaff: i.IDStaff,
 							TimeOffType: null,
-							ShiftStart: lib.dateFormat(i.LogTime, 'hh:MM'),
-							ShiftEnd: lib.dateFormat(i.LogTime, 'hh:MM'),
+							ShiftStart: lib.formatDisplayTime(i.LogTime),
+							ShiftEnd: lib.formatDisplayTime(i.LogTime),
 							Remark: i.Remark,
 							IDGate: i.IDGate,
 							GateName: gateName,
@@ -239,8 +239,8 @@ export class PersonalSchedulerPage extends PageBase {
 									e.Shift = shift;
 									e.Timesheet = timesheet;
 									e.textColor = shift.TextColor;
-									e.Checkin = lib.dateFormat(i.Checkin, 'hh:MM');
-									e.Checkout = lib.dateFormat(i.Checkout, 'hh:MM');
+									e.Checkin = lib.formatDisplayTime(i.Checkin);
+									e.Checkout = lib.formatDisplayTime(i.Checkout);
 
 									if (new Date(i.WorkingDate) < new Date()) {
 										let point = 0;
@@ -749,8 +749,8 @@ export class PersonalSchedulerPage extends PageBase {
 								this.refresh();
 								if (resp.Id) {
 									let i = resp;
-									i.Time = lib.dateFormat(i.LogTime, 'hh:MM');
-									i.Date = lib.dateFormat(i.LogTime, 'dd/mm/yyyy');
+									i.Time = lib.formatDisplayTime(i.LogTime);
+									i.Date = lib.formatDisplayDate(i.LogTime);
 									i.Gate = this.gateList.find((d) => d.Id == i.IDGate);
 									this.env.showMessage('Check-in completed', 'success');
 									this.showLog(i);

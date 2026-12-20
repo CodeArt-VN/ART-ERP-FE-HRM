@@ -102,8 +102,8 @@ export class TimesheetCycleDetailComponent extends PageBase {
 					s.ShiftType = shiftType.Name;
 				}
 
-				s.Start = lib.dateFormat('2000-01-01 ' + s.Start, 'hh:MM');
-				s.End = lib.dateFormat('2000-01-01 ' + s.End, 'hh:MM');
+				s.Start = lib.formatDisplayTime('2000-01-01 ' + s.Start);
+				s.End = lib.formatDisplayTime('2000-01-01 ' + s.End);
 			});
 			// this.gateList = values[4]['data'];
 			// this.gateList.forEach(g=>{
@@ -183,8 +183,8 @@ export class TimesheetCycleDetailComponent extends PageBase {
 				e.Shift = shift;
 				e.Timesheet = timesheet;
 
-				e.Checkin = lib.dateFormat(e.Checkin, 'hh:MM');
-				e.Checkout = lib.dateFormat(e.Checkout, 'hh:MM');
+				e.Checkin = lib.formatDisplayTime(e.Checkin);
+				e.Checkout = lib.formatDisplayTime(e.Checkout);
 
 				if (new Date(e.WorkingDate) < new Date()) {
 					let point = 0;
@@ -228,9 +228,9 @@ export class TimesheetCycleDetailComponent extends PageBase {
 					e.Badge = `${shift.Start}→${shift.End}`;
 				}
 
-				e.StdTimeIn = lib.dateFormat(e.StdTimeIn, 'hh:MM dd/mm/yyyy');
-				e.StdTimeOut = lib.dateFormat(e.StdTimeOut, 'hh:MM dd/mm/yyyy');
-				e.WorkingDate = lib.dateFormat(e.WorkingDate, 'dd/mm/yyyy');
+				e.StdTimeIn = lib.formatDisplayDateTime(e.StdTimeIn);
+				e.StdTimeOut = lib.formatDisplayDateTime(e.StdTimeOut);
+				e.WorkingDate = lib.formatDisplayDate(e.WorkingDate);
 				e.html = `<ion-icon color="${e.Color}" name="${e.Icon}"></ion-icon> <span class="v-align-middle">${e.Title}</span><ion-badge color="${e.Color}" class="float-right">${e.Badge}</ion-badge>`;
 				e.color = lib.getCssVariableValue('--ion-color-' + e.Color) + '22';
 			} else if (e.TimeOffType) {

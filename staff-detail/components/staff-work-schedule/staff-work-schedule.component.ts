@@ -41,7 +41,7 @@ export class StaffWorkScheduleComponent extends PageBase {
 					if (Math.abs(mins) < 600) {
 						return null;
 					}
-					return lib.dateFormat(record.CreatedDate, 'dd/mm/yyyy');
+					return lib.formatDisplayDate(record.CreatedDate);
 				},
 			},
 		];

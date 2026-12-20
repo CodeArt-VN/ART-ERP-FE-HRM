@@ -40,8 +40,8 @@ export class ShiftPage extends PageBase {
 			if (t) {
 				i.Color = t.Color;
 			}
-			i.Start = lib.dateFormat('2000-01-01 ' + i.Start, 'hh:MM');
-			i.End = lib.dateFormat('2000-01-01 ' + i.End, 'hh:MM');
+			i.Start = lib.formatDisplayTime('2000-01-01 ' + i.Start);
+			i.End = lib.formatDisplayTime('2000-01-01 ' + i.End);
 		});
 		super.loadedData(event, ignoredFromGroup);
 	}

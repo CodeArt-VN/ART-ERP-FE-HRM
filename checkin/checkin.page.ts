@@ -48,7 +48,7 @@ export class CheckinPage extends PageBase {
 					if (Math.abs(mins) < 600) {
 						return null;
 					}
-					return lib.dateFormat(record.LogTime, 'dd/mm/yyyy');
+					return lib.formatDisplayDate(record.LogTime);
 				},
 			},
 		];
@@ -73,8 +73,8 @@ export class CheckinPage extends PageBase {
 
 	loadedData(event?: any, ignoredFromGroup?: boolean): void {
 		this.items.forEach((i, idx, arr) => {
-			i.Time = lib.dateFormat(i.LogTime, 'hh:MM');
-			i.Date = lib.dateFormat(i.LogTime, 'dd/mm/yyyy');
+			i.Time = lib.formatDisplayTime(i.LogTime);
+			i.Date = lib.formatDisplayDate(i.LogTime);
 			i.Gate = this.gateList.find((d) => d.Id == i.IDGate);
 		});
 
@@ -91,8 +91,8 @@ export class CheckinPage extends PageBase {
 		}
 		return record.Date;
 		// return {
-		//   CreatedTimeText: record.CreatedDate ? lib.dateFormat(record.CreatedDate, 'hh:MM') : '',
-		//   CreatedDateText: record.CreatedDate ? lib.dateFormat(record.CreatedDate, 'dd/mm/yy') : ''
+		//   CreatedTimeText: record.CreatedDate ? lib.formatDisplayTime(record.CreatedDate) : '',
+		//   CreatedDateText: record.CreatedDate ? lib.formatDisplayDate(record.CreatedDate) : ''
 		// }
 	}
 

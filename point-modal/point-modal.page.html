@@ -73,11 +73,11 @@
 				<div class="log-row">
 					@if (!i.IsValidLog) {
 					<ion-text color="danger">
-						{{ i.LogTime | date: 'dd/MM/yyyy HH:mm' }}
+						{{ i.LogTime | erpDate: 'dd/MM/yyyy HH:mm' }}
 						<ion-icon name="alert-circle-outline"></ion-icon>
 					</ion-text>
 					} @if (i.IsValidLog) {
-					<ion-text>{{ i.LogTime | date: 'dd/MM/yyyy HH:mm' }}</ion-text>
+					<ion-text>{{ i.LogTime | erpDate: 'dd/MM/yyyy HH:mm' }}</ion-text>
 					}
 				</div>
 				}

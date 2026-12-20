@@ -120,11 +120,11 @@
 					<ion-col size="12" size-sm="12" size-md="6">
 						<div class="c-control">
 							<label class="c-label">{{'Working hours counting start' | translate}}</label>
-							<span class="c-input">{{pointObject.StdTimeIn | date:'dd/MM/yyyy HH:mm'}}</span>
+							<span class="c-input">{{pointObject.StdTimeIn | erpDate:'dd/MM/yyyy HH:mm'}}</span>
 						</div>
 						<div class="c-control">
 							<label class="c-label">{{'Working hours counting end' | translate}}</label>
-							<span class="c-input">{{pointObject.StdTimeOut | date:'dd/MM/yyyy HH:mm'}}</span>
+							<span class="c-input">{{pointObject.StdTimeOut | erpDate:'dd/MM/yyyy HH:mm'}}</span>
 						</div>
 					</ion-col>
 					<ion-col size="12" size-sm="12" size-md="6">

@@ -18,7 +18,7 @@
 						<div>
 							<span [ngOptionHighlight]="search">{{i.Name}}</span>
 							@if (i.Start) {
-							<small> ({{i.Start | date:'dd/MM/yyyy'}} - {{i.End | date:'dd/MM/yyyy'}})</small>
+							<small> ({{i.Start | erpDate:'dd/MM/yyyy'}} - {{i.End | erpDate:'dd/MM/yyyy'}})</small>
 							}
 						</div>
 						}

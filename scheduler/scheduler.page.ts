@@ -316,8 +316,8 @@ export class SchedulerPage extends PageBase {
 					s.TextColor = lib.getCssVariableValue('--ion-color-' + shiftType.Color?.toLowerCase() + '-contrast');
 				}
 
-				s.Start = lib.dateFormat('2000-01-01 ' + s.Start, 'hh:MM');
-				s.End = lib.dateFormat('2000-01-01 ' + s.End, 'hh:MM');
+				s.Start = lib.formatDisplayTime('2000-01-01 ' + s.Start);
+				s.End = lib.formatDisplayTime('2000-01-01 ' + s.End);
 			});
 		});
 		this.env.showLoading('Loading...', this.staffTimesheetEnrollmentProvider.read({ IDTimesheet: this.id })).then((resp: any) => {
@@ -482,8 +482,8 @@ export class SchedulerPage extends PageBase {
 							TimeOffType: null,
 							color: tintEventColor(lib.getCssVariableValue('--ion-color-' + otColor)),
 							textColor: eventInkVar(otColor),
-							ShiftStart: lib.dateFormat(i.Start, 'hh:MM'),
-							ShiftEnd: lib.dateFormat(i.End, 'hh:MM'),
+							ShiftStart: lib.formatDisplayTime(i.Start),
+							ShiftEnd: lib.formatDisplayTime(i.End),
 						});
 					});
 				});
@@ -532,7 +532,7 @@ export class SchedulerPage extends PageBase {
 			const gate = this.gateList.find((d) => d.Id == arg.event.extendedProps.IDGate);
 			return {
 				html: buildCheckinLogEventHtml({
-					logTimeText: lib.dateFormat(arg.event.extendedProps.LogTime, 'hh:MM'),
+					logTimeText: lib.formatDisplayTime(arg.event.extendedProps.LogTime),
 					gateName: gate?.Name,
 					canDelete: !!(this.pageConfig.canEditCheckinLog || this.pageConfig.canEdit),
 					color: arg.event.extendedProps.Color,
@@ -690,8 +690,8 @@ export class SchedulerPage extends PageBase {
 				e.Shift = shift;
 				e.Timesheet = timesheet;
 				e.textColor = shift.TextColor;
-				e.Checkin = lib.dateFormat(e.Checkin, 'hh:MM');
-				e.Checkout = lib.dateFormat(e.Checkout, 'hh:MM');
+				e.Checkin = lib.formatDisplayTime(e.Checkin);
+				e.Checkout = lib.formatDisplayTime(e.Checkout);
 
 				if (new Date(e.WorkingDate) < new Date()) {
 					let point = 0;
@@ -739,9 +739,9 @@ export class SchedulerPage extends PageBase {
 					e.textColor = lib.getCssVariableValue('--ion-color-medium-contrast');
 				}
 
-				e.StdTimeIn = lib.dateFormat(e.StdTimeIn, 'hh:MM dd/mm/yyyy');
-				e.StdTimeOut = lib.dateFormat(e.StdTimeOut, 'hh:MM dd/mm/yyyy');
-				e.WorkingDate = lib.dateFormat(e.WorkingDate, 'dd/mm/yyyy');
+				e.StdTimeIn = lib.formatDisplayDateTime(e.StdTimeIn);
+				e.StdTimeOut = lib.formatDisplayDateTime(e.StdTimeOut);
+				e.WorkingDate = lib.formatDisplayDate(e.WorkingDate);
 				e.textColor = `var(--ion-color-${e.Color})`;
 				e.html = buildTimesheetChipHtml(e.Color, e.Icon, e.Title, e.Badge);
 				e.color = tintEventColor(lib.getCssVariableValue('--ion-color-' + e.Color));
@@ -757,7 +757,7 @@ export class SchedulerPage extends PageBase {
 					e.Icon = 'alert-circle-outline';
 					e.Title = `${e.TimeOffType}`;
 					e.Badge = `${point}`;
-					e.WorkingDate = lib.dateFormat(e.WorkingDate, 'dd/mm/yyyy');
+					e.WorkingDate = lib.formatDisplayDate(e.WorkingDate);
 					const card = resolveTimesheetPointCard(e, this.timesheetList, this.timeoffTypeList);
 					e.Timesheet = card.timesheet;
 					e.Shift = card.shift;

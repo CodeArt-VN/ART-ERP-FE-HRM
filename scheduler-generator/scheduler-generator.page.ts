@@ -145,7 +145,7 @@ export class SchedulerGeneratorPage extends PageBase {
 	// changeDate(){
 	//     this.dayList = lib.getStartEndDates(this.formGroup.controls.FromDate.value, this.formGroup.controls.ToDate.value);
 	//     this.dayList.forEach(d=>{
-	//         d.Text=''+lib.dateFormat(d.Date,'weekday') +'-'+ lib.dateFormat(d.Date, 'dd/mm') +'' ;
+	//         d.Text=''+lib.formatDisplayDate(d.Date,'weekday') +'-'+ lib.dateFormat(d.Date) +'' ;
 	//     })
 	// }
 
