@@ -101,6 +101,10 @@
 				'col-code'"
 				[name]="col.Name"
 				[property]="col.Code"
+				[filterControlType]="col.Code === 'IDJobTitle' ? 'ng-select-branch' : null"
+				[filterDataSource]="col.Code === 'IDJobTitle' ? branchList : null"
+				filterBindValue="Id"
+				filterBindLabel="Name"
 			>
 				<ng-template let-i="row" datatable-cell-template>
 					@switch (col.Code) {
