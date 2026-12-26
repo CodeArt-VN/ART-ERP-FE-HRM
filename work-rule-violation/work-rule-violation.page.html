@@ -25,7 +25,7 @@
 			<datatable-column class="col-name" name="Staff" property="_Staff">
 				<ng-template let-i="row" datatable-cell-template>
 					<ion-avatar slot="start">
-						<ion-img #img [src]="imgPath + i._Staff.Code + '.jpg'" (ionError)="img.src = 'assets/avartar-empty.jpg'"></ion-img>
+						<img #img [src]="imgPath + i._Staff.Code + '.jpg'" (error)="$any($event.target).src = './assets/avartar-empty.jpg'" />
 					</ion-avatar>
 					<div>
 						<span class="bold">{{i._Staff.FullName}}</span>

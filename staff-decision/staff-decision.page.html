@@ -47,7 +47,7 @@
 				<ng-template let-i="row" datatable-cell-template>
 					@if (i._Requester) {
 					<ion-avatar class="avatar" slot="start" [title]="i._Requester.FullName">
-						<ion-img #img [src]="imgPath + i._Requester.Code + '.jpg'" (ionError)="img.src = 'assets/avartar-empty.jpg'"></ion-img>
+						<img #img [src]="imgPath + i._Requester.Code + '.jpg'" (error)="$any($event.target).src = './assets/avartar-empty.jpg'" />
 					</ion-avatar>
 					} @if (i._Requester) {
 					<div>

@@ -1,4 +1,4 @@
-import { IonicModule } from '@ionic/angular/lazy';
+import { IonicStandaloneModule } from '@app/ionic-standalone';
 import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -8,7 +8,7 @@ import { BenefitPolicyDetailPage } from './benefit-policy-detail.page';
 import { BenefitPolicyDetailModalPage } from './benefit-policy-detail-modal/benefit-policy-detail-modal.page';
 
 @NgModule({
-	imports: [IonicModule, CommonModule, FormsModule, ShareModule, RouterModule.forChild([{ path: '', component: BenefitPolicyDetailPage }])],
+	imports: [IonicStandaloneModule, CommonModule, FormsModule, ShareModule, RouterModule.forChild([{ path: '', component: BenefitPolicyDetailPage }])],
 	declarations: [BenefitPolicyDetailPage,BenefitPolicyDetailModalPage],
 })
 export class BenefitPolicyDetailPageModule {}

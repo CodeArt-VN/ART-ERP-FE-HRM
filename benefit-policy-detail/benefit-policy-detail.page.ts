@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, Type, ChangeDetectionStrategy } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { HRM_PolBenefitDetailProvider, HRM_PolBenefitProvider, HRM_UDFProvider } from 'src/app/services/static/services.service';

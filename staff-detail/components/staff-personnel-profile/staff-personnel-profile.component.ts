@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { ChangeDetectorRef, Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { AlertController, LoadingController, NavController, PopoverController } from '@ionic/angular/lazy';
+import { AlertController, LoadingController, NavController, PopoverController } from '@ionic/angular';
 import { PageBase } from 'src/app/page-base';
 import { ApplicationUserService } from 'src/app/pages/ADMIN/.services/application-user.service';
 import { CommonService } from 'src/app/services/core/common.service';

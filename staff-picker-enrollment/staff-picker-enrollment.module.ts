@@ -1,4 +1,4 @@
-// import { IonicModule } from '@ionic/angular';
+// import { IonicStandaloneModule } from '@app/ionic-standalone';
 // import { RouterModule } from '@angular/router';
 // import { NgModule } from '@angular/core';
 // import { CommonModule } from '@angular/common';
@@ -8,7 +8,7 @@
 
 // @NgModule({
 //   imports: [
-//     IonicModule,
+//     IonicStandaloneModule,
 //     CommonModule,
 //     FormsModule,
 //     ShareModule,

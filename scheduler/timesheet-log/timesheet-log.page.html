@@ -29,7 +29,7 @@
 		<datatable-column class="col-name" name="Full name" property="_Staff.FullName" [width]="staffColumnWidth">
 			<ng-template let-i="row" datatable-cell-template>
 				<ion-avatar class="avatar" slot="start">
-					<ion-img #img [src]="i._Staff.Avatar" (ionError)="img.src = 'assets/avartar-empty.jpg'"></ion-img>
+					<img #img [src]="i._Staff.Avatar" (error)="$any($event.target).src = './assets/avartar-empty.jpg'" />
 				</ion-avatar>
 				<div class="staff-text">
 					<span>

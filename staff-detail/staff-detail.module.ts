@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Routes, RouterModule } from '@angular/router';
-import { IonicModule } from '@ionic/angular/lazy';
+import { IonicStandaloneModule } from '@app/ionic-standalone';
 import { ShareModule } from 'src/app/share.module';
 import { StaffDetailPage } from './staff-detail.page';
 import { StaffComponentsModule } from './components/staff-components.module';
@@ -15,7 +15,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-	imports: [IonicModule, CommonModule, FormsModule, ReactiveFormsModule, MapCompsModule, ShareModule, StaffComponentsModule ,RouterModule.forChild(routes)],
+	imports: [IonicStandaloneModule, CommonModule, FormsModule, ReactiveFormsModule, MapCompsModule, ShareModule, StaffComponentsModule ,RouterModule.forChild(routes)],
 	declarations: [StaffDetailPage],
 })
 export class StaffDetailPageModule {}

@@ -2,7 +2,7 @@
 // import { CommonModule } from '@angular/common';
 // import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 // import { Routes, RouterModule } from '@angular/router';
-// import { IonicModule } from '@ionic/angular';
+// import { IonicStandaloneModule } from '@app/ionic-standalone';
 // import { ShareModule } from 'src/app/share.module';
 // import { TimesheetCycleModalPage } from './timesheet-cycle-modal.page';
 //
@@ -17,7 +17,7 @@
 //   imports: [
 //     CommonModule,
 //     FormsModule,
-//     IonicModule,
+//     IonicStandaloneModule,
 //     ReactiveFormsModule,
 //     //     ShareModule,
 //     RouterModule.forChild(routes)

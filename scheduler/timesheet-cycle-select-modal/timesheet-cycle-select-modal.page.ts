@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { PopoverController } from '@ionic/angular/lazy';
+import { PopoverController } from '@ionic/angular';
 
 @Component({
 	selector: 'app-timesheet-cycle-select-modal',

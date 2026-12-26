@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { IonicModule } from '@ionic/angular/lazy';
+import { IonicStandaloneModule } from '@app/ionic-standalone';
 import { ShareModule } from 'src/app/share.module';
 import { PriceReportComponentsModule } from '../../BI/price-report/components/price-report-components.module';
 import { CheckinLogPage } from './checkin-log.page';
@@ -14,7 +14,7 @@ import { FullCalendarModule } from '@fullcalendar/angular';
 	imports: [
 		CommonModule,
 		FormsModule,
-		IonicModule,
+		IonicStandaloneModule,
 		ReactiveFormsModule,
 		FullCalendarModule,
 		PriceReportComponentsModule,

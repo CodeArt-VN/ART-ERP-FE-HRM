@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { AlertController, LoadingController, PopoverController, ModalController, NavController } from '@ionic/angular/lazy';
+import { AlertController, LoadingController, PopoverController, ModalController, NavController } from '@ionic/angular';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { BRA_BranchProvider, HRM_ShiftProvider, HRM_TimesheetProvider, HRM_TimesheetTemplateProvider, OST_OfficeProvider } from 'src/app/services/static/services.service';

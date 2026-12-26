@@ -1,4 +1,4 @@
-import { IonicModule } from '@ionic/angular/lazy';
+import { IonicStandaloneModule } from '@app/ionic-standalone';
 import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -16,7 +16,7 @@ import { ScanCheckinModalPage } from '../scan-checkin-modal/scan-checkin-modal.p
 	imports: [
 		CommonModule,
 		FormsModule,
-		IonicModule,
+		IonicStandaloneModule,
 		ReactiveFormsModule,
 		PriceReportComponentsModule,
 		ShareModule,

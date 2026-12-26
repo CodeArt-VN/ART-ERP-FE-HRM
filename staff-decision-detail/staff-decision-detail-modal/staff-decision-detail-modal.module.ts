@@ -1,4 +1,4 @@
-// import { IonicModule } from '@ionic/angular';
+// import { IonicStandaloneModule } from '@app/ionic-standalone';
 // import { RouterModule, Routes } from '@angular/router';
 // import { NgModule } from '@angular/core';
 // import { CommonModule } from '@angular/common';
@@ -14,7 +14,7 @@
 // ];
 
 // @NgModule({
-//     imports: [CommonModule, FormsModule, IonicModule, ReactiveFormsModule, ShareModule, RouterModule.forChild(routes)],
+//     imports: [CommonModule, FormsModule, IonicStandaloneModule, ReactiveFormsModule, ShareModule, RouterModule.forChild(routes)],
 //     declarations: [StaffDecisionDetailModal],
 // })
 // export class StaffDecisionDetailModalPageModule {}

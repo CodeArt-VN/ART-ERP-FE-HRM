@@ -80,11 +80,12 @@
 												<datatable-column class="col-name" name="FullName" property="FullName">
 													<ng-template let-i="row" datatable-cell-template>
 														<ion-avatar class="avatar" slot="start">
-															<ion-img
+															<img
 																#img
-																[src]="i.Code? (imgPath + i.Code + '.jpg') : 'assets/avartar-empty.jpg'"
-																(ionError)="img.src = 'assets/avartar-empty.jpg'"
-															></ion-img>
+																[src]="i.Code? (imgPath + i.Code + '.jpg') : './assets/avartar-empty.jpg'"
+																(error)="$any($event.target).src = './assets/avartar-empty.jpg'"
+																loading="lazy"
+															/>
 														</ion-avatar>
 														<div>
 															<span class="bold"> &nbsp;{{i.FullName}}</span>
@@ -104,7 +105,7 @@
 										<!--
                     <ng-container  *ngFor="let g of formGroup.controls.StaffDataSource.value">
                       <ion-chip >
-                        <ion-avatar><ion-img #img [src]="g.Code? (imgPath + g.Code + '.jpg') : 'assets/avartar-empty.jpg'" (ionError)="img.src = 'assets/avartar-empty.jpg'"></ion-img></ion-avatar>
+                        <ion-avatar><img #img [src]="g.Code? (imgPath + g.Code + '.jpg') : './assets/avartar-empty.jpg'" (error)="$any($event.target).src = './assets/avartar-empty.jpg'" /></ion-avatar>
                         <ion-label *ngIf="g.FullName">{{ g.FullName }}</ion-label>
                         <ion-icon *ngIf="this.pageConfig.canEdit"(click)="$event.stopPropagation();removeStaff(g)" name="close-circle"></ion-icon>
                       </ion-chip>

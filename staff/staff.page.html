@@ -112,7 +112,7 @@
 					} @case ('FullName') {
 					<div (click)="nav('staff/'+i.Id,'forward')" class="col-name cell">
 						<ion-avatar class="avatar" slot="start">
-							<ion-img #img [src]="i.Avatar" (ionError)="img.src = 'assets/avartar-empty.jpg'"></ion-img>
+							<img #img [src]="i.Avatar" (error)="$any($event.target).src = './assets/avartar-empty.jpg'" />
 						</ion-avatar>
 						<div>
 							<span class="bold">{{i.FullName}}</span>

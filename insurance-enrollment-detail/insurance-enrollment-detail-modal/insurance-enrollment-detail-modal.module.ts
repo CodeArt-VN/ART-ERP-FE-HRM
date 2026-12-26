@@ -2,7 +2,7 @@
 // import { CommonModule } from '@angular/common';
 // import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 // import { Routes, RouterModule } from '@angular/router';
-// import { IonicModule } from '@ionic/angular';
+// import { IonicStandaloneModule } from '@app/ionic-standalone';
 // import { ShareModule } from 'src/app/share.module';
 // import { InsuranceEnrollmentDetailModalPage } from './insurance-enrollment-detail-modal.page';
 
@@ -14,7 +14,7 @@
 // ];
 
 // @NgModule({
-// 	imports: [CommonModule, FormsModule, IonicModule, ReactiveFormsModule, ShareModule, RouterModule.forChild(routes)],
+// 	imports: [CommonModule, FormsModule, IonicStandaloneModule, ReactiveFormsModule, ShareModule, RouterModule.forChild(routes)],
 // 	declarations: [InsuranceEnrollmentDetailModalPage],
 // })
 // export class StaffBenefitEnrollmentDetailModalPageModule {}

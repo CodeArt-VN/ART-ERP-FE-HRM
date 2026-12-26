@@ -25,7 +25,7 @@
 				<ng-template let-i="row" datatable-cell-template>
 					<div (click)="nav('staff-agreement/'+i.Id,'forward')" class="col-name cell">
 						<ion-avatar class="avatar" slot="start">
-							<ion-img #img [src]="i.Avatar" (ionError)="img.src = 'assets/avartar-empty.jpg'"></ion-img>
+							<img #img [src]="i.Avatar" (error)="$any($event.target).src = './assets/avartar-empty.jpg'" />
 						</ion-avatar>
 						<div>
 							<span class="bold">{{i._Staff.FullName}}</span>

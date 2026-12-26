@@ -1,5 +1,5 @@
 import { Component, ChangeDetectorRef, Input, ChangeDetectionStrategy } from '@angular/core';
-import { NavController, LoadingController, AlertController, ModalController, NavParams } from '@ionic/angular/lazy';
+import { NavController, LoadingController, AlertController, ModalController, NavParams } from '@ionic/angular';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { HRM_ShiftProvider, HRM_TimesheetCycleProvider, HRM_TimesheetLogProvider, OST_OfficeGateProvider, OST_OfficeProvider } from 'src/app/services/static/services.service';

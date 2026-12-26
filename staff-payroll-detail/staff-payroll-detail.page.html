@@ -78,7 +78,7 @@
 			<datatable-column class="col-name flex-break" name="Staff" property="_Staff">
 				<ng-template let-i="row" datatable-cell-template>
 					<ion-avatar class="avatar" slot="start">
-						<ion-img #img [src]="i._Staff.Avatar" (ionError)="img.src = 'assets/avartar-empty.jpg'"></ion-img>
+						<img #img [src]="i._Staff.Avatar" (error)="$any($event.target).src = './assets/avartar-empty.jpg'" />
 					</ion-avatar>
 					<div>
 						<span class="bold">{{i._Staff.FullName}}</span>

@@ -41,7 +41,7 @@
 					<div (click)="nav('staff/'+i._Staff.Id,'forward')" class="cell col-name staff-mobile">
 						<span class="staff-label">Staff:</span>
 						<ion-avatar class="avatar" slot="start">
-							<ion-img #img [src]="i._Staff.Avatar" (ionError)="img.src = 'assets/avartar-empty.jpg'"></ion-img>
+							<img #img [src]="i._Staff.Avatar" (error)="$any($event.target).src = './assets/avartar-empty.jpg'" />
 						</ion-avatar>
 						<div>
 							<span class="bold">{{i._Staff.FullName}}</span>
@@ -61,7 +61,7 @@
 					<div (click)="nav('staff/'+i._ReplacementStaff.Id,'forward')" class="cell col-name staff-mobile">
 						<span class="staff-label">Replacement staff:</span>
 						<ion-avatar class="avatar" slot="start">
-							<ion-img #img [src]="i._ReplacementStaff.Avatar" (ionError)="img.src = 'assets/avartar-empty.jpg'"></ion-img>
+							<img #img [src]="i._ReplacementStaff.Avatar" (error)="$any($event.target).src = './assets/avartar-empty.jpg'" />
 						</ion-avatar>
 						<div>
 							<span class="bold">{{i._ReplacementStaff.FullName}}</span>

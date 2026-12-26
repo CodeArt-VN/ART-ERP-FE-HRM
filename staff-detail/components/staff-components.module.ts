@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { IonicModule } from '@ionic/angular/lazy';
+import { IonicStandaloneModule } from '@app/ionic-standalone';
 import { CommonModule } from '@angular/common';
 import { ShareModule } from 'src/app/share.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -31,7 +31,7 @@ import { StaffPersonnelUDFComponent } from './staff-personnel-profile/staff-pers
 import { FullCalendarModule } from '@fullcalendar/angular'; // must go before plugins
 @NgModule({
 	imports: [
-		IonicModule,
+		IonicStandaloneModule,
 		CommonModule,
 		ShareModule,
 		RouterModule,

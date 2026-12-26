@@ -1,6 +1,6 @@
 import { Location } from '@angular/common';
 import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { AlertController, ItemReorderEventDetail, LoadingController, ModalController, NavController, PopoverController } from '@ionic/angular/lazy';
+import { AlertController, ItemReorderEventDetail, LoadingController, ModalController, NavController, PopoverController } from '@ionic/angular';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import {
