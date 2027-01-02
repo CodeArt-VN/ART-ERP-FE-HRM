@@ -3,13 +3,13 @@
 @if (pageConfig.showSpinner == false) {
 <div class="main-view">
 	<ion-accordion-group [multiple]="true" [value]="openedFields" (ionChange)="accordionGroupChange($event)">
-		@for (gr of subGroup; track gr) {
+		@for (gr of subGroup; track gr?.Id ?? $index) {
 		<ion-accordion [value]="gr.Code" class="ion-accordion-bg">
 			<div slot="header" class="bold header-ion-accordion clickable"><ion-text color="primary">{{gr.Name}}</ion-text></div>
 			<div class="row" slot="content" class="ion-accordion-bg">
 				<ion-grid fixed style="padding: 0px">
 					<ion-row>
-						@for (i of gr.items; track i) {
+						@for (i of gr.items; track i?.Id ?? $index) {
 						<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="6">
 							<app-form-control
 								(change)="saveChange(i._formGroup)"

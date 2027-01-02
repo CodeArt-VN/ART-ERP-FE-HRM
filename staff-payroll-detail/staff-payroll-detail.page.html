@@ -100,7 +100,7 @@
           </ng-template>
         </datatable-column>
       </ng-container> -->
-			@for (c of item.StaffPayrollConfig ; track c; let idx = $index) {
+			@for (c of item.StaffPayrollConfig ; track c?.Id ?? $index; let idx = $index) {
 			<datatable-column class="col-remark" [name]="c.Name" property="_ListUDFValue">
 				<ng-template let-i="row" datatable-cell-template>
 					@if (c.DataType == 'int' || c.DataType == 'number' || c.DataType == 'decimal' ) { {{i._ListUDFValue[c.Code] || c.UDFValue | number:'1.0-0'}} } @else { {{

@@ -31,7 +31,7 @@
 						<input style="display: none" #importfile type="file" accept="image/*" />
 						<ion-label>
 							<h1 class="bold">{{formGroup.get('FullName').value}}</h1>
-							@for (t of jobTitleList; track t) { @if (formGroup.controls.IDJobTitle == t.Id) {
+							@for (t of jobTitleList; track t?.Id ?? $index) { @if (formGroup.controls.IDJobTitle == t.Id) {
 							<h2 color="medium text-center">{{ t.Name }}</h2>
 							} @if (formGroup.get('IsDisabled').value) {
 							<p color="danger">{{ 'Resigned staff' | translate}}</p>
@@ -72,7 +72,7 @@
 				<!-- <ion-list-header>
           <ion-label>{{'Details' | translate}}</ion-label>
         </ion-list-header> -->
-				@for (i of optionGroup; track i) {
+				@for (i of optionGroup; track i.Code ?? $index) {
 				<ion-item [color]="segmentView.Page == i.Code? 'primary': '' " button detail="true" class="clickable" (click)="loadNode(i)">
 					<ion-icon slot="start" aria-hidden="true" [name]="i.Icon"></ion-icon>
 					<ion-label class="ion-text-wrap">

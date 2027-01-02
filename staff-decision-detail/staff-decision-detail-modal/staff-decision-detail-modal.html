@@ -46,7 +46,7 @@
 					</app-form-control>
 				</ion-col>
 			</ion-row>
-			@for (gr of UDFList; track gr) {
+			@for (gr of UDFList; track gr?.Id ?? $index) {
 			<ion-row class="hr-group">
 				<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="3">
 					<ion-list-header class="ion-no-padding">
@@ -57,13 +57,13 @@
 					@if (pageConfig.showSpinner == false) {
 					<div class="main-view">
 						<ion-accordion-group [multiple]="true" [value]="openedFields" (ionChange)="accordionGroupChange($event)">
-							@for (sub of gr.SubGroups; track sub) {
+							@for (sub of gr.SubGroups; track sub?.Id ?? $index) {
 							<ion-accordion [value]="sub.Key" class="ion-accordion-bg">
 								<div slot="header" class="bold header-ion-accordion clickable"><ion-text color="primary">{{sub.Name | translate}}</ion-text></div>
 								<div class="row" slot="content" class="ion-accordion-bg">
 									<ion-grid fixed style="padding: 0px">
 										<ion-row>
-											@for (i of sub.Items; track i) {
+											@for (i of sub.Items; track i?.Id ?? $index) {
 											<ion-col size-xs="12" size-sm="6" size-md="12" size-lg="6" size-xl="6">
 												<app-form-control
 													(change)="saveConfig()"

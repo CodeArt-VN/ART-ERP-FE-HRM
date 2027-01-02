@@ -18,7 +18,7 @@
 		<app-page-message [itemsLength]="(items?.length > 0 || canScanQRCode )? 1: 0" [showSpinner]="pageConfig.showSpinner"></app-page-message>
 		@if (items && items.length>0 && !pageConfig.showSpinner) {
 		<ion-radio-group [(ngModel)]="selectedGateId" (ionChange)="onGateSelectionChanged()">
-			@for (i of items; track i) {
+			@for (i of items; track i?.Id ?? $index) {
 			<ion-item button lines="full" (click)="changeGate(i)">
 				<ion-label class="ion-text-wrap">
 					<ion-text [color]="i.Color">

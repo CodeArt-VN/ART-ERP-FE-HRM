@@ -147,7 +147,7 @@
 							</ng-template>
 						</datatable-column>
 						<datatable-column class="col-checkbox" name="Concurrent position" property="IsConcurrentPosition"> </datatable-column>
-						@for (udf of UDFList; track udf) {
+						@for (udf of UDFList; track udf?.Id ?? $index) {
 						<datatable-column class="col-code" [name]="udf.Name" property="IDStaff">
 							<ng-template let-i="row" datatable-cell-template>
 								<span>{{i.EmployeePolicyConfig[udf.Code]}}</span>

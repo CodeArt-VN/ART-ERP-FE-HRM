@@ -271,7 +271,7 @@
 						</ion-col>
 						@if (formGroup.get('Addresses').value.length > 0) {
 							<ion-col size-xs="12" size-sm="12" size-md="12" size-lg="12" size-xl="8" class="ion-no-padding">
-								@for (c of formGroup.get('Addresses')['controls']; track c) {
+								@for (c of formGroup.get('Addresses')['controls']; track c.get('Id')?.value ?? $index) {
 									<app-address
 										[address]="c.value"
 										[canEdit]="pageConfig.canEdit"

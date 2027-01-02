@@ -89,7 +89,7 @@
 							</div>
 						</ng-template>
 					</datatable-column>
-					@if (UDFUsedList.length > 0) { @for (v of UDFUsedList; track v) {
+					@if (UDFUsedList.length > 0) { @for (v of UDFUsedList; track v?.Id ?? $index) {
 					<datatable-column [class]="v.ControlType =='number' ? 'col-number' :'col-name' " [name]="v.UDFName" property="_Staff">
 						<ng-template let-i="row" datatable-cell-template>
 							@if (i.BenefitEnrollmentConfig) { @if (v.ControlType === 'number') {

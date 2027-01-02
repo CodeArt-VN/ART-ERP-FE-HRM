@@ -54,7 +54,7 @@
 							</ion-list-header>
 							<ion-accordion-group [multiple]="true" [value]="openedFields" (ionChange)="accordionGroupChange($event)">
 								<ion-reorder-group [disabled]="isDisabled" (ionItemReorder)="doReorder($event, formGroup.get('Lines')['controls'])">
-									@for (g of formGroup.get('Lines')['controls']; track g; let idx = $index) {
+									@for (g of formGroup.get('Lines')['controls']; track g.get('Id')?.value ?? $index; let idx = $index) {
 									<ion-accordion [value]="g.get('Id').value">
 										<ion-item class="clickable" slot="header" [style.order]="g.get('Sort').value" lines="full">
 											<!-- <ion-icon [name]="g.get('Icon').value" slot="start" [color]="g.get('Color').value || 'primary'"></ion-icon> -->

@@ -126,7 +126,7 @@
 								</ion-list-header>
 							</ion-col>
 							<ion-col size="12" size-md="12" size-lg="12" size-xl="8">
-								@for (g of $any(formGroup.get('TimeFrames')).controls; track g; let j = $index) {
+								@for (g of $any(formGroup.get('TimeFrames')).controls; track g.get('Id')?.value ?? $index; let j = $index) {
 								<ion-row class="hr-group">
 									<ion-col size="12" size-md="12" size-lg="12" size-xl="6">
 										<app-form-control [field]="{id:'Start', label:'Start date', type:'datetime-local', form: g}"></app-form-control>

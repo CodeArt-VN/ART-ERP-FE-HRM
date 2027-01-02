@@ -138,7 +138,7 @@
 			</header>
 		</form>
 		<app-page-message [itemsLength]="items.length" [showSpinner]="pageConfig.showSpinner"></app-page-message>
-		@for (i of items; track i; let j = $index) {
+		@for (i of items; track i?.Id ?? $index; let j = $index) {
 		<div class="row" [ngClass]="{odd: j % 2 != 0}" [ngClass]="{selected: i.checked}">
 			<div class="col-checkbox cell">
 				<input (click)="changeSelection(i, $event)" class="c-checkbox" [(ngModel)]="i.checked" type="checkbox" />

@@ -29,7 +29,7 @@
 							@if (i) {
 							<div>
 								<div>
-									@for (l of i.levels; track l) {
+									@for (l of i.levels; track $index) {
 									<span>&nbsp;&nbsp;&nbsp;</span>
 									}
 									<span [ngOptionHighlight]="search">{{i.Name}}</span>
@@ -50,7 +50,7 @@
 				</ion-button>
 				}
 			</ion-list-header>
-			@for (i of gateList; track i) {
+			@for (i of gateList; track i?.Id ?? $index) {
 			<ion-item lines="full" button detail="true" class="clickable" (click)="changeGate(i)" [color]="i.Id == id? 'primary': '' ">
 				<ion-label class="ion-text-wrap">
 					<ion-text [color]="i.Color">

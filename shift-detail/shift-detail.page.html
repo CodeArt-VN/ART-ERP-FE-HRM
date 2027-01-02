@@ -51,7 +51,7 @@
 											@if (i) {
 											<div>
 												<div>
-													@for (l of i.levels; track l) {
+													@for (l of i.levels; track $index) {
 													<span>&nbsp;&nbsp;&nbsp;</span>
 													}
 													<span [ngOptionHighlight]="search">{{i.Name | translate}}</span>

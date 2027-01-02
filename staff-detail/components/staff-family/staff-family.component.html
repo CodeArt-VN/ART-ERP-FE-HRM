@@ -60,7 +60,7 @@
 							}
 						</header>
 						<ng-container formArrayName="FamilyMembers">
-							@for (c of formGroup.get('FamilyMembers')['controls']; track c; let j = $index) {
+							@for (c of formGroup.get('FamilyMembers')['controls']; track c.get('Id')?.value ?? $index; let j = $index) {
 								<div class="row" [ngClass]="{ odd: j % 2 != 0 }">
 									<ng-container [formGroup]="c">
 										<div class="col-name cell">

@@ -125,7 +125,7 @@
 		</datatable-empty-message>
 		<datatable-column class="col-name bold" name="Code" property="_Staff.Code" [width]="150" [sticky]="true"></datatable-column>
 		<datatable-column class="col-name bold" name="Full name" property="_Staff.FullName" [width]="staffColumnWidth"></datatable-column>
-		@for (c of columns; track c) {
+		@for (c of columns; track c.Code ?? $index) {
 		<datatable-column [minWidth]="150" [maxWidth]="200" [class]="isNumericColumn(c) ? 'col-number' : 'col-remark'" [name]="c.Name" property="_ListUDFValue">
 			<ng-template let-i="row" datatable-cell-template>
 				@if (isDateColumn(c)) { {{ formatDate(i._ListUDFValue?.[c.Code] ?? c.UDFValue) }} } @else { @if (isDateTimeColumn(c)) { {{ formatDateTime(i._ListUDFValue?.[c.Code]

@@ -21,7 +21,7 @@
     <span class="split ion-hide-sm-down">|</span> -->
 			<div class="c-control" style="margin: 0">
 				<select class="c-input c-dropdown no-check-dirty" [(ngModel)]="idPol">
-					@for (t of dataSource; track t) {
+					@for (t of dataSource; track t?.Id ?? $index) {
 					<option [value]="t.Id">{{t.Name | translate}}</option>
 					}
 				</select>
@@ -115,7 +115,7 @@
 						class="c-input c-dropdown"
 						[ngClass]="{active: query.IDDepartment}"
 					>
-						@for (t of departmentList; track t) {
+						@for (t of departmentList; track t?.Id ?? $index) {
 						<option [disabled]="t.Flag" [value]="t.Query">{{t.NamePadding}}</option>
 						}
 					</select>
@@ -131,7 +131,7 @@
 						class="c-input c-dropdown"
 						[ngClass]="{active: query.IDJobTitle}"
 					>
-						@for (t of branchList; track t) {
+						@for (t of branchList; track t?.Id ?? $index) {
 						<option [disabled]="!t.Flag" [value]="t.Id">{{t.NamePadding}}</option>
 						}
 					</select>
@@ -151,7 +151,7 @@
 			</header>
 		</form>
 		<app-page-message [itemsLength]="items.length" [showSpinner]="pageConfig.showSpinner"></app-page-message>
-		@for (i of items; track i; let j = $index) {
+		@for (i of items; track i?.Id ?? $index; let j = $index) {
 		<div class="row" [ngClass]="{odd: j % 2 != 0}" [ngClass]="{selected: i.checked}">
 			<div class="col-checkbox cell">
 				<input (click)="changeSelection(i, $event)" class="c-checkbox" [(ngModel)]="i.checked" type="checkbox" />

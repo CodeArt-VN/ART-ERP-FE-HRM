@@ -16,7 +16,7 @@
 		</ion-list-header>
 		<ion-list>
 			<ng-container>
-				@for (i of groupRender; track i) {
+				@for (i of groupRender; track i?.Id ?? $index) {
 				<ion-item [color]="currentTab == i.Code? 'primary': '' " [button]="true" (click)="loadNode(i)">
 					<ion-label>{{i.Name | translate}}</ion-label>
 					<ion-note slot="end">{{i.Count}}</ion-note>

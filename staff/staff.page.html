@@ -3,7 +3,7 @@
 	@if (segmentView.viewList.length) {
 	<ion-toolbar>
 		<ion-segment scrollable="true" (ionChange)="segmentChanged($event)" [value]="activeViewIndex">
-			@for (v of segmentView.viewList; track v; let idx = $index) {
+			@for (v of segmentView.viewList; track v?.Id ?? $index; let idx = $index) {
 			<ion-segment-button [value]="idx">
 				<ion-label>{{ v.Name | translate }}</ion-label>
 			</ion-segment-button>
@@ -34,7 +34,7 @@
 			<form [formGroup]="editView._formGroup">
 				<app-form-control [field]="{id:'ViewName', type : 'text', label: 'View name', form : editView._formGroup }" (change)="saveView(editView)"></app-form-control>
 				<ng-container>
-					@for (group of groupView; track group) {
+					@for (group of groupView; track group?.Id ?? $index) {
 					<ion-list lines="none">
 						<ion-list-header>
 							<ion-label>
@@ -47,7 +47,7 @@
 							}
 						</ion-list-header>
 						<ion-reorder-group [disabled]="group.Name !== 'Shown'" (ionItemReorder)="doReorder($event, groupView[0].Fields, group.Name)">
-							@for (field of group.Fields; track field) {
+							@for (field of group.Fields; track field?.Id ?? $index) {
 							<ion-item class="item-status">
 								@if (group.Name === 'Shown') {
 								<ion-reorder slot="start"></ion-reorder>
@@ -91,7 +91,7 @@
 			(sort)="onSort($event)"
 		>
 			<datatable-column class="col-checkbox cell" [checkbox]="true"></datatable-column>
-			@for (col of viewStaffConfig?.Fields; track col) {
+			@for (col of viewStaffConfig?.Fields; track col?.Id ?? $index) {
 			<datatable-column
 				[class]="
 				col.Code === 'Id' ? 'col-id' :

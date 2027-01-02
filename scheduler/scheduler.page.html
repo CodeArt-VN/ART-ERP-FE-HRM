@@ -17,7 +17,7 @@
 						@if (i) {
 						<div>
 							<div>
-								@for (l of i.levels; track l) {
+								@for (l of i.levels; track $index) {
 								<span>&nbsp;&nbsp;&nbsp;</span>
 								}
 								<span [ngOptionHighlight]="search">{{i.Name}}</span>
@@ -166,7 +166,7 @@
 							@if (i) {
 							<div>
 								<div>
-									@for (l of i.levels; track l) {
+									@for (l of i.levels; track $index) {
 									<span>&nbsp;&nbsp;&nbsp;</span>
 									}
 									<span [ngOptionHighlight]="search">{{i.Name}}</span>
@@ -185,7 +185,7 @@
 					<ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
 				</ion-button>
 			</ion-list-header>
-			@for (i of shiftList; track i) {
+			@for (i of shiftList; track i?.Id ?? $index) {
 			<ion-item lines="full">
 				<ion-checkbox slot="start" [(ngModel)]="i.isChecked" (ionChange)="changeFilter()"></ion-checkbox>
 				<ion-label class="ion-text-wrap">
@@ -208,7 +208,7 @@
 					<ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
 				</ion-button>
 			</ion-list-header>
-			@for (i of officeList; track i) {
+			@for (i of officeList; track i?.Id ?? $index) {
 			<ion-item lines="full">
 				<ion-checkbox slot="start" [(ngModel)]="i.isChecked" (ionChange)="changeFilter()"></ion-checkbox>
 				<ion-label class="ion-text-wrap">
@@ -264,7 +264,7 @@
 					@if (i) {
 					<div>
 						<div>
-							@for (l of i.levels; track l) {
+							@for (l of i.levels; track $index) {
 							<span>&nbsp;&nbsp;&nbsp;</span>
 							}
 							<span [ngOptionHighlight]="search">{{i.Name}}</span>

@@ -32,7 +32,7 @@
 					<span (click)="toggleRowAll()">{{'Name' | translate}}</span>
 				</ng-template>
 				<ng-template let-i="row" datatable-cell-template>
-					@for (w of i.levels; track w; let k = $index) { @if (k>0) {
+					@for (w of i.levels; track $index; let k = $index) { @if (k>0) {
 					<span class="spacing"></span>
 					} } @if (i.HasChild) {
 					<ion-icon (click)="toggleRow(items, i, true);" class="min-btn clickable" [name]="!i.showdetail? 'chevron-forward-outline':'chevron-down-outline'"></ion-icon>

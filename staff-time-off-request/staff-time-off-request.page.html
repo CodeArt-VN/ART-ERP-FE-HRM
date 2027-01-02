@@ -95,9 +95,9 @@
 			<datatable-column class="col-status" name="Status" property="Status">
 				<ng-template let-i="row" datatable-cell-template>
 					<span class="bar-holder">
-						@for (s of statusList; track s) { @if (s.Code==i.Status) {
+						@for (s of statusList; track s?.Id ?? $index) { @if (s.Code==i.Status) {
 						<ion-text class="bar-title" [color]="s.Color">{{s.Name}}</ion-text>
-						} } @for (s of statusList; track s) {
+						} } @for (s of statusList; track s?.Id ?? $index) {
 						<span class="bar" [ngClass]="{active: s.Code==i.Status}" [ngStyle]="{'background-color': 'var(--ion-color-'+s.Color+')'}" [title]="s.Name"></span>
 						}
 					</span>

@@ -115,7 +115,7 @@
 														}
 													</header>
 													<ion-reorder-group (ionItemReorder)="doReorder($event, formGroup.get('Lines')['controls'])" [disabled]="!pageConfig.canEdit">
-														@for (g of formGroup.get('Lines')['controls']; track g; let idx = $index) {
+														@for (g of formGroup.get('Lines')['controls']; track g.get('Id')?.value ?? $index; let idx = $index) {
 														<ng-container [formGroup]="g">
 															<div class="row">
 																<ion-reorder slot="start"></ion-reorder>

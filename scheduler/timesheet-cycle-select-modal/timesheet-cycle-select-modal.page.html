@@ -2,7 +2,7 @@
 	<div class="c-control">
 		<label class="c-label">{{"Timesheet cycle" | translate}}</label>
 		<select class="c-input c-dropdown" [(ngModel)]="idCycle" [ngModelOptions]="{standalone: true}">
-			@for (t of timesheetCycleList; track t) {
+			@for (t of timesheetCycleList; track t?.Id ?? $index) {
 			<option [value]="t.Id">{{t.Name}}</option>
 			}
 		</select>

@@ -222,7 +222,7 @@
 						} @if (pageConfig.canEdit && segmentView == 'TimeOff') {
 						<div class="c-control">
 							<label class="c-label">{{'Leaves classification' | translate}}</label>
-							@for (t of timeoffTypeList; track t) {
+							@for (t of timeoffTypeList; track t?.Id ?? $index) {
 							<ion-button
 								size="small"
 								[disabled]="!(pageConfig.canEdit || !submitAttempt)"

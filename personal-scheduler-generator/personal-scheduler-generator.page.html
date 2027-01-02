@@ -68,7 +68,7 @@
 					<div class="c-control">
 						<label class="c-label">{{'Leave type' | translate}}</label>
 
-						@for (t of timeoffTypeList; track t) {
+						@for (t of timeoffTypeList; track t?.Id ?? $index) {
 						<ion-button
 							size="small"
 							[disabled]="true"
